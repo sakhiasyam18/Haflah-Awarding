@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8" />
+<title>Opening — UKM ASC DAQ 2026 Recap</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #0B121E; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #FFFFFF; }
+  .stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+
+  /* Phase 1 Dark Tech Search Backdrop (0.00 - 2.65s) */
+  .dark-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at 50% 48%, #132238 0%, #090E17 75%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    z-index: 30;
+  }
+  .chev-row { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 18px 0; opacity: 0.45; }
+  .chev { width: 22px; height: 22px; border-right: 3px solid #34D399; border-bottom: 3px solid #34D399; transform: rotate(45deg); }
+
+  .search-pill {
+    height: 92px; border-radius: 999px;
+    background: rgba(255, 255, 255, 0.96);
+    box-shadow: 0 28px 70px rgba(16, 185, 129, 0.25), 0 0 0 6px rgba(52, 211, 153, 0.16);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 18px 0 34px; overflow: hidden;
+    position: relative;
+  }
+  .search-txt {
+    font-size: 36px; font-weight: 800; color: #0F172A; letter-spacing: -0.02em; white-space: nowrap;
+  }
+  .type-bar { display: inline-block; width: 3.5px; height: 38px; background: #10B981; vertical-align: middle; margin-left: 4px; }
+  .search-btn {
+    width: 62px; height: 62px; border-radius: 50%;
+    background: linear-gradient(135deg, #10B981, #059669);
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    box-shadow: 0 8px 20px rgba(16, 185, 129, 0.35);
+  }
+  .cursor-svg { position: absolute; width: 38px; height: 38px; z-index: 50; filter: drop-shadow(0 6px 12px rgba(0,0,0,0.4)); }
+
+  /* Phase 2 Light Flash + Unified 3-Column Bento Reveal (2.55 - 6.00s) */
+  .light-hero {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, #FAFBF6 0%, #EFF8F3 52%, #FFFBF2 100%);
+    color: #0F172A; z-index: 20;
+    padding: 64px 88px; display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .lh-top { display: flex; justify-content: space-between; align-items: center; }
+  .lh-pill { padding: 10px 22px; border-radius: 999px; background: #DCFCE7; color: #166534; font-size: 15px; font-weight: 800; letter-spacing: 0.05em; }
+  .lh-grid { display: grid; grid-template-columns: 0.85fr 1.35fr 0.95fr; gap: 36px; align-items: center; flex: 1; }
+
+  .bento-col-card {
+    background: rgba(255, 255, 255, 0.94); border: 1.5px solid #D1FAE5; border-radius: 30px;
+    padding: 32px; box-shadow: 0 24px 54px rgba(15, 23, 42, 0.06);
+  }
+  .strategy-tag { font-size: 13px; font-weight: 800; color: #059669; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 10px; }
+  .strategy-h { font-size: 32px; font-weight: 800; line-height: 1.15; color: #0F172A; margin-bottom: 14px; }
+  .strat-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .sp-chip { padding: 8px 14px; border-radius: 12px; background: #F0FDF4; border: 1px solid #BBF7D0; font-size: 13.5px; font-weight: 700; color: #166534; }
+
+  .kinetic-center { text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .kc-sub { font-size: 20px; font-weight: 700; color: #059669; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 18px; }
+  .kc-word {
+    font-size: 76px; font-weight: 800; letter-spacing: -0.04em; line-height: 1.05;
+    color: #0F172A; min-height: 168px; display: flex; align-items: center; justify-content: center;
+  }
+  .kc-highlight { color: #10B981; }
+  .kc-count { margin-top: 16px; padding: 10px 24px; border-radius: 999px; background: #0F172A; color: #FFFFFF; font-size: 18px; font-weight: 800; }
+
+  .proj-grid { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 14px; }
+  .pj { padding: 8px 14px; border-radius: 12px; background: #F8FAFC; border: 1.5px solid #E2E8F0; font-size: 14px; font-weight: 800; color: #1E293B; }
+  .pj.hi { background: #10B981; border-color: #10B981; color: #FFFFFF; }
+
+  .flash-overlay { position: absolute; inset: 0; background: #FFFFFF; z-index: 70; pointer-events: none; }
+  .exit-curtain { position: absolute; inset: 0; background: #FAFBF6; z-index: 80; pointer-events: none; }
+</style></head>
+<body>
+<div class="stage">
+  <!-- Phase 2 Light Hero Reveal -->
+  <div class="light-hero" id="lightHero">
+    <div class="lh-top">
+      <div class="lh-pill">UKM ASC UNIVERSITAS NEGERI MALANG</div>
+      <div style="font-size:16px; font-weight:800; color:#475569;">@daq_asc_um · Showreel 16:9</div>
+    </div>
+
+    <div class="lh-grid">
+      <!-- Strategy Bento Card -->
+      <div class="bento-col-card" id="stratCard">
+        <div class="strategy-tag">STRATEGY &amp; INOVASI</div>
+        <div class="strategy-h">Dari Ide Kelas Menjadi Karya Nyata</div>
+        <div style="font-size:15px;color:#475569;font-weight:500;line-height:1.5;margin-bottom:18px;">
+          Rekayasa desain aplikasi &amp; web Islami selama satu periode pembinaan.
+        </div>
+        <div class="strat-pills">
+          <div class="sp-chip">Web Platform</div>
+          <div class="sp-chip">Mobile App</div>
+          <div class="sp-chip">Speech AI</div>
+          <div class="sp-chip">Qur'an &amp; Fiqih</div>
+          <div class="sp-chip">Social Impact</div>
+        </div>
+      </div>
+
+      <!-- Center Kinetic Typography -->
+      <div class="kinetic-center" id="kinCenter">
+        <div class="kc-sub">PEMBINAAN DESAIN APLIKASI AL-QUR'AN</div>
+        <div class="kc-word" id="kcWord">Recap Ide-Ide DAQ</div>
+        <div class="kc-count">13 Karya Web &amp; Aplikasi · 2026</div>
+      </div>
+
+      <!-- Portfolio Grid Card -->
+      <div class="bento-col-card" id="projCard">
+        <div class="strategy-tag">PROJECTS (01–13)</div>
+        <div style="font-size:24px;font-weight:800;color:#0F172A;">Portofolio Satu Periode</div>
+        <div class="proj-grid" id="projGrid">
+          <div class="pj hi">HARFI</div><div class="pj">DAQDaily</div><div class="pj">QalbuCare</div>
+          <div class="pj">Ritun</div><div class="pj">DZIKR</div><div class="pj">Al Mumtazah</div>
+          <div class="pj">HIFZFLOW</div><div class="pj">Baitul-Amanah</div><div class="pj">Atsar</div>
+          <div class="pj">Fiqih Pedia</div><div class="pj">KHATIN</div><div class="pj">Learning Qur'an</div>
+          <div class="pj">Rizcycle</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align:center;font-size:15px;font-weight:700;color:#64748B;">Memulai Recap Showcase → 01 / 13</div>
+  </div>
+
+  <!-- Phase 1 Dark Tech Search Bar Layer -->
+  <div class="dark-bg" id="darkBg">
+    <div class="chev-row" id="chevTop"><div class="chev"></div><div class="chev" style="opacity:0.6"></div></div>
+    <div class="search-pill" id="searchPill" style="width:92px;">
+      <div class="search-txt" id="searchTxt"></div>
+      <div class="search-btn" id="searchBtn">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round">
+          <circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line>
+        </svg>
+      </div>
+    </div>
+    <div class="chev-row" id="chevBot"><div class="chev" style="transform:rotate(-135deg);opacity:0.6"></div><div class="chev" style="transform:rotate(-135deg)"></div></div>
+    <svg class="cursor-svg" id="cursorSvg" viewBox="0 0 28 28">
+      <path d="M4 3 L23 14 L14 16.5 L10.5 25 Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="2" stroke-linejoin="round"/>
+    </svg>
+  </div>
+
+  <div class="flash-overlay" id="flashOverlay"></div>
+  <div class="exit-curtain" id="exitCurtain"></div>
+</div>
+<script>
+const SEARCH_STR = "UKM ASC DAQ 2026";
+
+function clamp(x, a = 0, b = 1) { return Math.max(a, Math.min(b, x)); }
+function prog(t, t0, t1) { return clamp((t - t0) / Math.max(1e-6, t1 - t0)); }
+function easeOutCubic(x) { return 1 - Math.pow(1 - clamp(x), 3); }
+function easeInOutCubic(x) {
+  x = clamp(x);
+  return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+}
+function easeOutBack(x) {
+  x = clamp(x);
+  const c1 = 1.70158, c3 = c1 + 1;
+  return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+}
+const el = id => document.getElementById(id);
+
+window.renderFrame = function(fidx, t) {
+  // Phase 1: 0.00 - 2.60 | Flash Cut: 2.52 - 2.82 | Phase 2 Hero: 2.60 - 6.00
+  const expandP = easeOutBack(prog(t, 0.22, 0.92));
+  const pillW = 92 + expandP * 760;
+  el('searchPill').style.width = `${pillW.toFixed(1)}px`;
+  el('searchPill').style.transform = `scale(${(0.6 + 0.4 * easeOutBack(prog(t, 0.0, 0.35))).toFixed(3)})`;
+
+  const chOp = clamp(prog(t, 0.50, 0.95)) * (1 - clamp(prog(t, 2.30, 2.55)));
+  el('chevTop').style.opacity = chOp;
+  el('chevBot').style.opacity = chOp;
+  el('chevTop').style.transform = `translateY(${(Math.sin(t*5)*6).toFixed(1)}px)`;
+  el('chevBot').style.transform = `translateY(${(-Math.sin(t*5)*6).toFixed(1)}px)`;
+
+  // Typewriter "UKM ASC DAQ 2026" (0.95 - 2.00s)
+  const chars = Math.floor(prog(t, 0.95, 2.00) * SEARCH_STR.length);
+  const caret = (t >= 0.92 && t < 2.25 && Math.floor(t*7)%2===0) ? '<span class="type-bar"></span>' : '';
+  el('searchTxt').innerHTML = SEARCH_STR.slice(0, chars) + caret;
+
+  // Cursor glide onto search icon (1.75 -> 2.20s, click at 2.22s!)
+  const cm = easeInOutCubic(prog(t, 1.72, 2.18));
+  el('cursorSvg').style.opacity = (clamp(prog(t,1.65,1.88)) * (1 - clamp(prog(t,2.40,2.55)))).toFixed(3);
+  el('cursorSvg').style.left = `${(1420 - cm * 98).toFixed(1)}px`;
+  el('cursorSvg').style.top = `${(650 - cm * 112).toFixed(1)}px`;
+  const clickB = (t >= 2.18 && t <= 2.34) ? Math.sin(prog(t, 2.18, 2.34)*Math.PI) : 0;
+  el('searchBtn').style.transform = `scale(${(1 - 0.16*clickB).toFixed(3)})`;
+
+  // Clean White-Mint Luminous Flash Transition (2.42 - 2.86s)
+  const showLight = t >= 2.60;
+  el('darkBg').style.opacity = showLight ? '0' : '1';
+  let fl = 0;
+  if (t >= 2.40 && t < 2.60) fl = easeInOutCubic(prog(t, 2.40, 2.60));
+  else if (t >= 2.60 && t <= 2.90) fl = 1 - easeOutCubic(prog(t, 2.60, 2.90));
+  el('flashOverlay').style.opacity = fl.toFixed(4);
+
+  // Phase 2 Kinetic Hero Reveal (2.60 - 6.00s)
+  el('lightHero').style.opacity = showLight ? '1' : '0';
+  const hIn = easeOutCubic(prog(t, 2.64, 3.12));
+  el('stratCard').style.transform = `translateX(${((1-hIn)*-55).toFixed(1)}px)`;
+  el('projCard').style.transform = `translateX(${((1-hIn)*55).toFixed(1)}px)`;
+  el('kinCenter').style.transform = `scale(${(0.90+0.10*hIn).toFixed(4)})`;
+
+  // Kinetic Center Headline Cycle:
+  if (t < 3.65) {
+    el('kcWord').innerHTML = 'Recap Ide-Ide <span class="kc-highlight">&nbsp;DAQ</span>';
+  } else if (t < 4.55) {
+    el('kcWord').innerHTML = 'Satu Periode';
+  } else {
+    el('kcWord').innerHTML = '<span class="kc-highlight">2026</span>&nbsp;·&nbsp;UKM ASC UM';
+  }
+
+  // Gentle exit curtain at end of Opening (5.72 - 6.00s) for seamless blend into #01 HARFI
+  el('exitCurtain').style.opacity = (t > 5.72) ? easeInOutCubic(prog(t, 5.72, 6.00)).toFixed(4) : '0';
+};
+</script></body></html>

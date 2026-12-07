@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<title>Recap DAQ UKM ASC UM 2026 — Master V3 (16:9)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #000; font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif; color: #fff; -webkit-font-smoothing: antialiased; }
+  #vp { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #000; }
+  #bgDark { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, #0d1114 0%, #000 72%); }
+  #diag { position: absolute; inset: -200px; background: repeating-linear-gradient(120deg, rgba(255,255,255,0.03) 0 2px, transparent 2px 70px); }
+  #bgLight { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 40%, #ffffff 0%, #E8EAEE 55%, #C7CBD2 100%); opacity: 0; }
+  .scene { position: absolute; inset: 0; display: none; transform-origin: 50% 50%; }
+  .abs { position: absolute; }
+  img { display: block; }
+  .card { background: #121417; border: 1.5px solid rgba(255,255,255,0.09); border-radius: 36px; box-shadow: 0 40px 90px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,255,255,0.07); }
+  .em { color: #10B981; }
+  .eyebrow { font-size: 20px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: #10B981; }
+  .badge { display: inline-block; padding: 9px 18px; border-radius: 999px; border: 1.5px solid rgba(16,185,129,0.45); color: #6EE7B7; font-size: 16px; font-weight: 800; letter-spacing: 0.06em; margin: 0 8px 8px 0; background: rgba(16,185,129,0.08); }
+
+  /* Streaks / flash */
+  #streaks { position: absolute; inset: 0; pointer-events: none; z-index: 90; }
+  .streak { position: absolute; left: 0; top: 0; transform-origin: 0 50%; background: linear-gradient(90deg, rgba(16,185,129,0), #10B981 42%, #FFFFFF 56%, rgba(255,255,255,0)); box-shadow: 0 0 22px #10B981; opacity: 0; mix-blend-mode: screen; }
+  #flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; z-index: 95; }
+  #fadeBlack { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; z-index: 99; }
+
+  /* S1 */
+  #pill { position: absolute; left: 50%; top: 50%; height: 104px; border-radius: 52px; background: #fff; transform: translate(-50%, -50%); width: 0; overflow: hidden; display: flex; align-items: center; justify-content: flex-start; }
+  #pillTxt { font-size: 46px; font-weight: 800; color: #0b0b0b; white-space: nowrap; letter-spacing: -0.01em; }
+  #caret { display: inline-block; width: 4px; height: 50px; background: #10B981; margin-left: 4px; }
+  #glass { position: absolute; width: 96px; height: 96px; color: #fff; }
+  #ring1 { position: absolute; width: 120px; height: 120px; border-radius: 50%; border: 5px solid #10B981; opacity: 0; box-shadow: 0 0 30px #10B981; }
+
+  /* S2 */
+  .fph { position: absolute; left: 960px; top: 540px; width: 270px; height: 560px; margin: -280px 0 0 -135px; border-radius: 46px; background: linear-gradient(160deg, #20242a, #0a0c0f); padding: 10px; border: 2px solid rgba(255,255,255,0.14); box-shadow: 0 40px 80px rgba(0,0,0,0.75); }
+  .fph img { width: 100%; height: 100%; object-fit: cover; border-radius: 36px; filter: brightness(0.42) contrast(1.08); }
+  #kinEy { font-size: 22px; font-weight: 800; letter-spacing: 0.22em; color: #10B981; text-transform: uppercase; }
+  #kinWord { font-size: 150px; font-weight: 800; letter-spacing: -0.045em; line-height: 1; color: #fff; text-shadow: 0 10px 50px rgba(0,0,0,0.9), 0 0 60px rgba(0,0,0,0.9); white-space: nowrap; }
+  #kinSub { font-size: 30px; font-weight: 600; color: #B5BDC7; text-shadow: 0 6px 30px #000; }
+  .tile { position: absolute; width: 184px; height: 94px; border-radius: 16px; overflow: hidden; border: 2px solid rgba(255,255,255,0.10); background: #121417; }
+  .tile img { width: 100%; height: 100%; object-fit: cover; }
+  .tile.stat { display: flex; flex-direction: column; align-items: center; justify-content: center; background: #121417; }
+
+  /* Light text */
+  .lt-eyebrow { font-size: 22px; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; color: #059669; }
+  .lt-h { font-weight: 800; letter-spacing: -0.035em; color: #0B0F14; }
+  .lt-sub { font-weight: 600; color: #4B5563; }
+
+  /* Laptop */
+  .lp { position: absolute; left: 50%; width: 1000px; height: 660px; margin-left: -500px; }
+  .lpLid { width: 900px; height: 560px; margin: 0 auto; background: #0a0b0d; border: 3px solid #2d3036; border-radius: 30px 30px 8px 8px; padding: 18px; position: relative; box-shadow: 0 0 0 1.5px #8b9098; }
+  .lpCam { position: absolute; top: 7px; left: 50%; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: #2a2d33; }
+  .lpScr { width: 100%; height: 100%; border-radius: 12px; overflow: hidden; background: #0e1013; position: relative; }
+  .lpBase { position: relative; width: 1080px; height: 28px; margin: -2px auto 0; background: linear-gradient(180deg, #dfe2e7, #9aa0a9); border-radius: 0 0 44px 44px; box-shadow: 0 6px 0 rgba(0,0,0,0.12); }
+  .lpNotch { position: absolute; left: 50%; top: 0; width: 170px; height: 9px; margin-left: -85px; background: #868c94; border-radius: 0 0 14px 14px; }
+  .lpShadow { position: absolute; left: 8%; right: 8%; bottom: -34px; height: 50px; border-radius: 50%; background: radial-gradient(ellipse, rgba(0,0,0,0.42), rgba(0,0,0,0) 70%); filter: blur(7px); }
+  .lpScr img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+  /* Orbit */
+  .orb { position: absolute; left: 0; top: 0; width: 112px; height: 112px; border-radius: 50%; overflow: hidden; border: 4px solid rgba(255,255,255,0.18); background: #121417; }
+  .orb img { width: 100%; height: 100%; object-fit: cover; }
+  .olab { position: absolute; left: 0; right: 0; top: 700px; text-align: center; }
+
+  /* Track cards */
+  .tcard { position: absolute; top: -153px; width: 600px; height: 306px; border-radius: 26px; overflow: hidden; border: 3px solid rgba(255,255,255,0.12); background: #121417; box-shadow: 0 30px 60px rgba(0,0,0,0.8); }
+  .tcard img { width: 100%; height: 100%; object-fit: cover; }
+  .tstrip { position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 20px; background: linear-gradient(0deg, rgba(0,0,0,0.88), rgba(0,0,0,0)); font-size: 26px; font-weight: 800; }
+
+  /* Phones slider */
+  .sph { position: absolute; left: 0; top: 0; width: 340px; height: 700px; border-radius: 56px; background: linear-gradient(160deg, #23272d, #08090b); padding: 12px; border: 2px solid #3b4047; box-shadow: 0 30px 60px rgba(0,0,0,0.35); }
+  .sph .scr { width: 100%; height: 100%; border-radius: 44px; overflow: hidden; position: relative; background: #fff; }
+  .sph .scr img { width: 100%; height: 100%; object-fit: cover; }
+  .sph .isl { position: absolute; top: 22px; left: 50%; width: 92px; height: 26px; margin-left: -46px; border-radius: 99px; background: #000; z-index: 3; }
+  .sph .shd { position: absolute; left: 20px; right: 20px; top: 716px; height: 34px; border-radius: 50%; background: radial-gradient(ellipse, rgba(0,0,0,0.4), rgba(0,0,0,0) 70%); filter: blur(6px); }
+  .mph { position: absolute; top: 0; width: 170px; height: 340px; border-radius: 30px; background: #1b1e23; padding: 7px; border: 1.5px solid rgba(255,255,255,0.14); }
+  .mph img { width: 100%; height: 100%; object-fit: cover; border-radius: 24px; }
+
+  /* Grid plane */
+  .gc { position: absolute; width: 560px; height: 286px; border-radius: 26px; overflow: hidden; border: 3px solid rgba(255,255,255,0.10); background: #121417; box-shadow: 0 24px 50px rgba(0,0,0,0.6); }
+  .gc img { width: 100%; height: 100%; object-fit: cover; }
+  .gcl { position: absolute; left: 0; right: 0; bottom: 0; padding: 16px 22px; background: linear-gradient(0deg, rgba(0,0,0,0.9), rgba(0,0,0,0)); font-size: 30px; font-weight: 800; display: flex; align-items: baseline; gap: 12px; }
+  .gc.stat { background: #121417; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+</style>
+</head>
+<body>
+<div id="vp">
+  <div id="bgDark"></div>
+  <div id="diag"></div>
+  <div id="bgLight"></div>
+
+  <!-- S1 -->
+  <div id="s1" class="scene">
+    <div id="chTop" class="abs" style="left:905px;top:330px;"></div>
+    <div id="chB0" class="abs" style="left:905px;top:650px;"></div>
+    <div id="chB1" class="abs" style="left:905px;top:735px;"></div>
+    <div id="chB2" class="abs" style="left:905px;top:820px;"></div>
+    <div id="pill"><span id="pillTxt"></span><span id="caret"></span></div>
+    <div id="glass"><svg viewBox="0 0 24 24" width="96" height="96" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg></div>
+    <div id="ring1"></div>
+    <svg id="cur1" class="abs" width="52" height="52" viewBox="0 0 28 28" style="filter:drop-shadow(0 8px 14px rgba(0,0,0,0.7));"><path d="M4 3 L23 14 L14 16.5 L10.5 25 Z" fill="#fff" stroke="#0b0b0b" stroke-width="1.8" stroke-linejoin="round"/></svg>
+  </div>
+
+  <!-- S2 -->
+  <div id="s2" class="scene">
+    <div id="strat" class="card abs" style="left:56px;top:200px;width:468px;height:680px;padding:42px 36px;">
+      <div class="eyebrow">Strategy · Visi</div>
+      <div style="font-size:46px;font-weight:800;line-height:1.1;margin:18px 0 18px;letter-spacing:-0.03em;">Dari Ide Kelas Menjadi <span class="em">Karya Nyata</span></div>
+      <div style="font-size:20px;line-height:1.55;color:#9AA3AD;font-weight:500;margin-bottom:24px;">Pembinaan Desain Aplikasi Al-Qur'an (DAQ) merekayasa ide menjadi web &amp; aplikasi Islami selama satu periode.</div>
+      <div><span class="badge">15 KARYA</span><span class="badge">WEB</span><span class="badge">MOBILE APP</span><span class="badge">AI</span></div>
+      <div style="position:absolute;left:36px;bottom:34px;font-size:18px;font-weight:700;color:#6B7580;">@daq_asc_um · UKM ASC UM</div>
+    </div>
+    <div id="phonesWrap"></div>
+    <div id="kinScrim" class="abs" style="left:480px;top:220px;width:960px;height:640px;background:radial-gradient(ellipse at center, rgba(0,0,0,0.90) 0%, rgba(0,0,0,0.58) 44%, rgba(0,0,0,0) 74%);pointer-events:none;z-index:3;"></div>
+    <div id="kin" class="abs" style="left:620px;width:680px;top:380px;text-align:center;z-index:5;">
+      <div id="kinEy">Recap Pembinaan DAQ</div>
+      <div id="kinWord">RECAP</div>
+      <div id="kinSub">Rekap perjalanan satu periode</div>
+    </div>
+    <div id="gridHead" class="eyebrow abs" style="left:1346px;top:206px;">Projects · 01 — 15</div>
+    <div id="gridWrap"></div>
+  </div>
+
+  <!-- S3a -->
+  <div id="s3a" class="scene">
+    <div id="s3aTxt" class="abs" style="left:0;right:0;top:78px;text-align:center;">
+      <div class="lt-eyebrow">Klaster 01 · Web &amp; Qur'an</div>
+      <div class="lt-h" style="font-size:84px;margin:12px 0 10px;">7 Karya Platform Web</div>
+      <div class="lt-sub" style="font-size:28px;">Belajar, hafalan, transparansi &amp; kesehatan hati</div>
+    </div>
+    <div id="lpA"></div>
+    <div id="dots3a"></div>
+  </div>
+
+  <!-- S3b -->
+  <div id="s3b" class="scene">
+    <div id="orbCard" class="card abs" style="left:180px;top:90px;width:1560px;height:900px;">
+      <div class="eyebrow abs" style="left:46px;top:38px;">Klaster 01 · Web &amp; Qur'an</div>
+      <div id="orbDots" class="abs" style="right:46px;top:36px;display:flex;gap:10px;"></div>
+      <div id="orbRing" class="abs" style="left:90px;top:60px;width:1380px;height:540px;border-radius:50%;border:2px solid rgba(16,185,129,0.30);box-shadow:0 0 40px rgba(16,185,129,0.12), inset 0 0 40px rgba(16,185,129,0.06);"></div>
+      <div id="orbRing2" class="abs" style="left:150px;top:96px;width:1260px;height:468px;border-radius:50%;border:2px dashed rgba(255,255,255,0.10);"></div>
+      <div id="orbScreen" class="abs" style="left:350px;top:110px;width:860px;height:440px;border-radius:28px;overflow:hidden;border:2px solid rgba(255,255,255,0.14);box-shadow:0 30px 80px rgba(0,0,0,0.8), 0 0 60px rgba(16,185,129,0.15);background:#0a0c0e;"></div>
+      <div id="orbItems"></div>
+      <div id="orbLabels"></div>
+    </div>
+  </div>
+
+  <!-- S4a -->
+  <div id="s4a" class="scene">
+    <div id="trk" class="abs" style="left:1080px;top:410px;width:0;height:0;"></div>
+    <div class="abs" style="left:0;bottom:0;width:1300px;height:460px;background:radial-gradient(ellipse at 16% 88%, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.68) 46%, rgba(0,0,0,0) 76%);pointer-events:none;z-index:2;"></div>
+    <div id="trkTitle" class="abs" style="left:84px;top:70px;z-index:3;">
+      <div class="eyebrow">Klaster 02</div>
+      <div style="font-size:78px;font-weight:800;letter-spacing:-0.035em;line-height:1.05;margin-top:8px;">Mobile App <span class="em">&amp; AI</span></div>
+    </div>
+    <div id="trkCap" class="abs" style="left:84px;bottom:70px;width:1100px;z-index:3;"></div>
+  </div>
+
+  <!-- S4b -->
+  <div id="s4b" class="scene">
+    <div id="tc1" class="card abs" style="left:200px;top:96px;width:1520px;height:470px;padding:44px 52px;">
+      <div class="eyebrow">Showcase · 08 Aplikasi</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-top:14px;">
+        <div style="font-size:84px;font-weight:800;letter-spacing:-0.04em;line-height:1;"><span class="em">+ Mobile App</span> <span class="em">+ AI Qur'ani</span></div>
+        <div style="display:flex;align-items:center;gap:18px;">
+          <div style="font-size:18px;font-weight:800;color:#9AA3AD;letter-spacing:0.08em;text-align:right;">SHOWCASE<br><span id="tgState" style="color:#6B7580;">OFF</span></div>
+          <div id="tgTrack" style="width:150px;height:78px;border-radius:99px;background:#2a2e34;position:relative;"><div id="tgKnob" style="position:absolute;left:8px;top:8px;width:62px;height:62px;border-radius:50%;background:#fff;"></div></div>
+        </div>
+      </div>
+      <div style="display:flex;gap:22px;margin-top:34px;">
+        <div class="pil" style="flex:1;padding:22px 26px;border-radius:24px;background:#0b0d0f;border:1.5px solid rgba(255,255,255,0.08);"><div style="font-size:30px;font-weight:800;">🕌 Ibadah &amp; Tilawah</div><div style="font-size:17px;color:#9AA3AD;margin-top:6px;">Ritun · DZIKR · TARTILENS</div></div>
+        <div class="pil" style="flex:1;padding:22px 26px;border-radius:24px;background:#0b0d0f;border:1.5px solid rgba(255,255,255,0.08);"><div style="font-size:30px;font-weight:800;">📖 Ilmu &amp; Kaligrafi</div><div style="font-size:17px;color:#9AA3AD;margin-top:6px;">Fiqih Pedia · KHATIN · Learning</div></div>
+        <div class="pil" style="flex:1;padding:22px 26px;border-radius:24px;background:#0b0d0f;border:1.5px solid rgba(255,255,255,0.08);"><div style="font-size:30px;font-weight:800;">🤖 Visi AI &amp; Ekosistem</div><div style="font-size:17px;color:#9AA3AD;margin-top:6px;">ABSAR · Rizcycle</div></div>
+      </div>
+    </div>
+    <div id="tc2" class="card abs" style="left:140px;top:610px;width:1640px;height:420px;padding:34px 0 0 0;overflow:hidden;">
+      <div class="eyebrow" style="padding-left:52px;">Demo Aplikasi Mobile · 08 Layar</div>
+      <div id="mphClip" class="abs" style="left:0;right:0;top:92px;height:340px;overflow:hidden;"><div id="mphTrack" class="abs" style="left:0;top:0;height:340px;width:4000px;"></div></div>
+    </div>
+  </div>
+
+  <!-- S4c -->
+  <div id="s4c" class="scene">
+    <div id="sphTexts"></div>
+    <div id="sphRow"></div>
+  </div>
+
+  <!-- S5a -->
+  <div id="s5a" class="scene">
+    <div id="gp" class="abs" style="left:50%;top:50%;width:2372px;height:1276px;margin-left:-1186px;margin-top:-638px;"></div>
+    <div id="gpCap" class="abs" style="left:84px;top:70px;">
+      <div class="eyebrow">Rangkuman Satu Periode</div>
+      <div style="font-size:92px;font-weight:800;letter-spacing:-0.04em;line-height:1;margin-top:6px;text-shadow:0 8px 40px #000;"><span class="em">15</span> Karya · 2026</div>
+    </div>
+  </div>
+
+  <!-- S5b -->
+  <div id="s5b" class="scene">
+    <div id="s5bTxt" class="abs" style="left:0;right:0;top:74px;text-align:center;">
+      <div class="lt-eyebrow">Pembinaan DAQ 2026 · Terbuka untuk Berkarya</div>
+      <div class="lt-h" style="font-size:96px;margin-top:12px;">Saatnya Kamu <span style="color:#059669;">Berkarya!</span></div>
+    </div>
+    <div id="lpB"></div>
+  </div>
+
+  <!-- S6 -->
+  <div id="s6" class="scene">
+    <div id="emblem" class="abs" style="left:0;top:0;width:360px;height:360px;transform-origin:0 0;">
+      <svg id="embSvg" width="360" height="360" viewBox="0 0 360 360">
+        <circle cx="180" cy="180" r="150" fill="none" stroke="rgba(16,185,129,0.18)" stroke-width="3"/>
+        <circle id="embArc" cx="180" cy="180" r="150" fill="none" stroke="#10B981" stroke-width="7" stroke-linecap="round" stroke-dasharray="942" stroke-dashoffset="942" transform="rotate(-90 180 180)"/>
+        <circle cx="180" cy="180" r="118" fill="#0b0d0f" stroke="rgba(255,255,255,0.12)" stroke-width="2"/>
+        <text x="180" y="204" text-anchor="middle" fill="#fff" font-family="Plus Jakarta Sans" font-weight="800" font-size="78" letter-spacing="-3">DAQ</text>
+        <text x="180" y="244" text-anchor="middle" fill="#10B981" font-family="Plus Jakarta Sans" font-weight="800" font-size="20" letter-spacing="6">ASC UM</text>
+      </svg>
+    </div>
+    <div id="ctaLeft" class="abs" style="left:96px;top:330px;width:880px;">
+      <div class="eyebrow">Pembinaan Desain Aplikasi Al-Qur'an</div>
+      <div style="font-size:84px;font-weight:800;line-height:1.04;letter-spacing:-0.04em;margin:16px 0 20px;">Pembinaan DAQ<br><span class="em">UKM ASC UM 2026</span></div>
+      <div style="font-size:26px;font-weight:600;color:#9AA3AD;line-height:1.45;margin-bottom:34px;">Universitas Negeri Malang</div>
+      <div id="igChip" style="display:inline-flex;align-items:center;gap:16px;padding:16px 28px;border-radius:999px;border:2px solid rgba(16,185,129,0.6);background:rgba(16,185,129,0.1);">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r="1.1" fill="#10B981"/></svg>
+        <span style="font-size:38px;font-weight:800;letter-spacing:-0.01em;">@daq_asc_um</span>
+      </div>
+    </div>
+    <div id="ctaCard" class="card abs" style="left:1030px;top:120px;width:800px;height:840px;padding:50px 52px;">
+      <svg class="abs" style="left:0;top:0;" width="800" height="840" viewBox="0 0 800 840"><rect id="ctaDraw" x="3" y="3" width="794" height="834" rx="34" fill="none" stroke="#10B981" stroke-width="4" stroke-dasharray="3400" stroke-dashoffset="3400"/></svg>
+      <div style="font-size:50px;font-weight:800;letter-spacing:-0.02em;position:relative;">📢 Pembinaan Rutin 📢</div>
+      <div style="position:relative;margin-top:30px;display:flex;flex-direction:column;gap:16px;">
+        <div id="cr1" style="padding:20px 26px;border-radius:22px;background:#0b0d0f;border:1.5px solid rgba(255,255,255,0.08);font-size:36px;font-weight:800;">🗓️ Hari Rabu &amp; Jumat</div>
+        <div id="cr2" style="padding:20px 26px;border-radius:22px;background:#0b0d0f;border:1.5px solid rgba(255,255,255,0.08);font-size:36px;font-weight:800;">📍 Masjid Al-Hikmah UM</div>
+        <div id="cr3" style="padding:20px 26px;border-radius:22px;background:#0b0d0f;border:1.5px solid rgba(255,255,255,0.08);font-size:36px;font-weight:800;">🕰️ 15.45—17.00 WIB</div>
+      </div>
+      <div id="addr" style="position:relative;margin-top:22px;font-size:19px;line-height:1.5;color:#8A939E;font-weight:600;">Kompleks Masjid Al-Hikmah Universitas Negeri Malang,<br>Jl. Semarang No. 5 Sumbersari, Malang 65145</div>
+      <div style="position:relative;margin-top:30px;display:flex;gap:18px;">
+        <div id="ct1" style="flex:1;padding:22px 24px;border-radius:22px;background:rgba(16,185,129,0.10);border:2px solid rgba(16,185,129,0.5);"><div style="font-size:30px;font-weight:800;color:#fff;">085601182182</div><div style="font-size:20px;font-weight:700;color:#6EE7B7;margin-top:4px;">Nabila</div></div>
+        <div id="ct2" style="flex:1;padding:22px 24px;border-radius:22px;background:rgba(16,185,129,0.10);border:2px solid rgba(16,185,129,0.5);"><div style="font-size:30px;font-weight:800;color:#fff;">085895225116</div><div style="font-size:20px;font-weight:700;color:#6EE7B7;margin-top:4px;">Citra</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="streaks"></div>
+  <div id="flash"></div>
+  <div id="fadeBlack"></div>
+</div>
+
+<script>
+const PRODS = [
+  {k:'almumtazah', n:'Al Mumtazah', tag:"Teman Perjalanan Al-Qur'an", team:'M. Risky Hermawan'},
+  {k:'hifzflow', n:'HIFZFLOW', tag:"Pendamping Qur'ani Harian Berbasis Murajaah Adaptif", team:'Dewi Nor Laila · Aisya Jaziera · Rosyada Nur M.'},
+  {k:'harfi', n:'HARFI', tag:'Belajar Bahasa Arab, Seru Kayak Main Game!', team:'Citra Nurmagumita Sani'},
+  {k:'daqdaily', n:'DAQDaily', tag:'Pembinaan Tertata, dari Presensi hingga Sertifikat', team:'Citra Nurmagumita Sani'},
+  {k:'baitul', n:'Baitul-Amanah', tag:'Muamalah Keluarga Transparan & Anti-Gharar', team:'Siti Nabila Septiani'},
+  {k:'atsar', n:'Atsar', tag:'Transparansi Wakaf & Donasi Berprinsip Amanah', team:'Sahda Tsabita Khansa · Fitri Salwa Hervanda'},
+  {k:'qalbucare', n:'QalbuCare', tag:"Al-Qur'an untuk Kesehatan Mental Remaja", team:'Dewi Nor Laila · Najwa Azizah Khairunnisa'},
+  {k:'ritun', n:'Ritun', tag:'Recite-to-Unlock: Disiplin Diri lewat Murajaah', team:'M. Rifky Wicaksana · Asyam Sakhi M. · Mukaromah'},
+  {k:'dzikr', n:'DZIKR', tag:'Smart Reminder Lock Screen untuk Konsistensi Berdzikir', team:'Shofiyyah Awwalur Rohmah'},
+  {k:'fiqih', n:'Fiqih Pedia', tag:"Ensiklopedi Fiqih Empat Mazhab Berbasis Al-Qur'an", team:'Fitri Salwa Hervanda · Sahda Tsabita Khansa'},
+  {k:'khatin', n:'KHATIN', tag:'Kaligrafi Khat Naskhi Berbasis AI', team:'Muhammad Ammar Ayyash · Habibulloh Zamzami'},
+  {k:'learning', n:"Learning Qur'an", tag:'Menulis Huruf Hijaiyah untuk Anak Usia 3–12 Tahun', team:'Shofiyyah Awwalur Rohmah'},
+  {k:'rizcycle', n:'Rizcycle', tag:'Smart Circular Waste Management Berbasis AI', team:'Citra Nurmagumita Sani'},
+  {k:'absar', n:'ABSAR', tag:'Aplikasi Pengenalan Wajah Berbasis AI untuk Presensi 1 Kamera', team:'Asyam Sakhi Maulana · Emil Mustafidul Walida Ismani'},
+  {k:'tartilens', n:'TARTILENS', tag:"Pengenalan Ayat Al-Qur'an via Pemindaian Teks Arab", team:'Amarsya Windy Nurdiana'},
+];
+const pad2 = n => String(n).padStart(2, '0');
+const WEB = [0,1,2,3,4,5,6];
+const APP = [7,8,9,10,11,12,13,14];
+const PHONE_FOR = {7:'ritun', 8:'dzikr', 9:'fiqih', 10:'khatin', 11:'learning', 12:'rizcycle', 13:'absar', 14:'tartilens'};
+const IS_CDP_SERVER = location.protocol === 'http:' && location.hostname === '127.0.0.1' && location.pathname === '/index.html';
+const ASSET_BASE = IS_CDP_SERVER ? '/assets' : 'master_assets';
+const imgA = k => `${ASSET_BASE}/still_${k}_A.jpg`;
+const imgB = k => `${ASSET_BASE}/still_${k}_B.jpg`;
+const imgP = k => `${ASSET_BASE}/phone_${k}.jpg`;
+
+function clamp(x, a = 0, b = 1) { return Math.max(a, Math.min(b, x)); }
+function prog(t, t0, t1) { return clamp((t - t0) / Math.max(1e-6, t1 - t0)); }
+const lerp = (a, b, t) => a + (b - a) * t;
+function easeOutCubic(x) { return 1 - Math.pow(1 - clamp(x), 3); }
+function easeInCubic(x) { x = clamp(x); return x * x * x; }
+function easeInOutCubic(x) { x = clamp(x); return x < 0.5 ? 4*x*x*x : 1 - Math.pow(-2*x + 2, 3) / 2; }
+function easeOutBack(x) { x = clamp(x); const c1 = 1.70158, c3 = c1 + 1; return 1 + c3*Math.pow(x-1, 3) + c1*Math.pow(x-1, 2); }
+function hash(n) { const x = Math.sin(n * 127.1) * 43758.5453; return x - Math.floor(x); }
+const $ = id => document.getElementById(id);
+
+function chev(up, w) {
+  const a = up ? '10,50 55,12 100,50' : '10,12 55,50 100,12';
+  const b = up ? '10,84 55,46 100,84' : '10,46 55,84 100,46';
+  return `<svg width="${w}" height="${w*0.873}" viewBox="0 0 110 96" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"><polyline points="${a}"/><polyline points="${b}"/></svg>`;
+}
+function laptopHTML(inner) {
+  return `<div class="lp"><div class="lpLid"><div class="lpCam"></div><div class="lpScr">${inner}</div></div><div class="lpBase"><div class="lpNotch"></div></div><div class="lpShadow"></div></div>`;
+}
+
+/* ---------- Build DOM ---------- */
+function build() {
+  $('chTop').innerHTML = chev(false, 110);
+  ['chB0','chB1','chB2'].forEach(id => $(id).innerHTML = chev(true, 110));
+
+  // S2 phones
+  const ph = [ ['ritun'], ['fiqih'], ['rizcycle'] ];
+  $('phonesWrap').innerHTML = ph.map((p, i) => `<div class="fph" id="fph${i}"><img src="${imgP(p[0])}"></div>`).join('');
+  // S2 grid tiles
+  let gh = '';
+  const cells = 15;
+  for (let i = 0; i < cells; i++) {
+    gh += `<div class="tile" id="tl${i}"><img src="${imgA(PRODS[i].k)}"></div>`;
+  }
+  $('gridWrap').innerHTML = gh;
+
+  // S3a laptop with 3 web stills
+  const scr = ['almumtazah','hifzflow','harfi'].map((k, i) => `<img id="lpAimg${i}" src="${imgA(k)}">`).join('');
+  $('lpA').innerHTML = laptopHTML(scr);
+  let dd = '<div class="abs" style="left:0;right:0;top:1000px;display:flex;justify-content:center;gap:14px;" id="dots3aIn">';
+  for (let i = 0; i < 7; i++) dd += `<div id="d3a${i}" style="width:14px;height:14px;border-radius:50%;background:#C2C7CE;"></div>`;
+  $('dots3a').innerHTML = dd + '</div>';
+
+  // S3b orbit
+  let oi = '', ol = '', od = '', os = '';
+  WEB.forEach((pi, j) => {
+    const P = PRODS[pi];
+    oi += `<div class="orb" id="orb${j}"><img src="${imgA(P.k)}"></div>`;
+    os += `<img id="osA${j}" class="abs" style="left:0;top:0;width:100%;height:100%;object-fit:cover;" src="${imgA(P.k)}"><img id="osB${j}" class="abs" style="left:0;top:0;width:100%;height:100%;object-fit:cover;opacity:0;" src="${imgB(P.k)}">`;
+    ol += `<div class="olab" id="olab${j}"><div style="font-size:30px;font-weight:800;letter-spacing:.16em;color:#10B981;">[${pad2(j+1)}/07] · ${pad2(pi+1)}</div><div style="font-size:78px;font-weight:800;letter-spacing:-0.04em;line-height:1.05;margin-top:4px;">${P.n}</div><div style="font-size:30px;font-weight:600;color:#C5CCD5;margin-top:6px;">${P.tag}</div><div style="font-size:22px;font-weight:700;color:#6B7580;margin-top:8px;">${P.team}</div></div>`;
+    od += `<div id="od${j}" style="width:12px;height:12px;border-radius:50%;background:#2c3138;"></div>`;
+  });
+  $('orbItems').innerHTML = oi; $('orbLabels').innerHTML = ol; $('orbDots').innerHTML = od; $('orbScreen').innerHTML = os;
+
+  // S4a track
+  let tc = '';
+  APP.forEach((pi, i) => {
+    const P = PRODS[pi];
+    tc += `<div class="tcard" id="tcd${i}" style="left:${i*700-300}px;"><img src="${imgA(P.k)}"><div class="tstrip">${pad2(pi+1)} · ${P.n}</div></div>`;
+  });
+  $('trk').innerHTML = tc;
+
+  // S4b mini phones (12 for seamless loop)
+  let mp = '';
+  for (let r = 0; r < 2; r++) APP.forEach((pi, i) => {
+    mp += `<div class="mph" style="left:${(r*8+i)*230+40}px;"><img src="${imgP(PHONE_FOR[pi])}"></div>`;
+  });
+  $('mphTrack').innerHTML = mp;
+
+  // S4c slider
+  let sp = '', st = '';
+  APP.forEach((pi, j) => {
+    const P = PRODS[pi];
+    sp += `<div class="sph" id="sph${j}"><div class="isl"></div><div class="scr"><img src="${imgP(PHONE_FOR[pi])}"></div><div class="shd"></div></div>`;
+    st += `<div class="abs" id="stx${j}" style="left:0;right:0;top:56px;text-align:center;"><div class="lt-eyebrow">[${pad2(j+1)}/08] · Mobile App &amp; AI · ${pad2(pi+1)}</div><div class="lt-h" style="font-size:82px;margin:8px 0 8px;line-height:1.05;">${P.n}</div><div class="lt-sub" style="font-size:30px;">${P.tag}</div><div style="font-size:22px;font-weight:700;color:#6B7280;margin-top:8px;">${P.team}</div></div>`;
+  });
+  $('sphRow').innerHTML = sp; $('sphTexts').innerHTML = st;
+
+  // S5a grid plane
+  const statAt = {15:['15','KARYA · 2026']};
+  let g = '', pidx = 0;
+  for (let i = 0; i < 16; i++) {
+    const c = i % 4, r = Math.floor(i / 4);
+    const pos = `left:${c*604}px;top:${r*330}px;`;
+    if (statAt[i]) {
+      g += `<div class="gc stat" id="gc${i}" style="${pos}"><div style="font-size:128px;font-weight:800;color:#10B981;line-height:1;letter-spacing:-0.04em;">${statAt[i][0]}</div><div style="font-size:26px;font-weight:800;letter-spacing:.2em;color:#C5CCD5;margin-top:10px;">${statAt[i][1]}</div></div>`;
+    } else {
+      const P = PRODS[pidx];
+      g += `<div class="gc" id="gc${i}" style="${pos}"><img src="${imgA(P.k)}"><div class="gcl"><span class="em">${pad2(pidx+1)}</span><span>${P.n}</span></div></div>`;
+      pidx++;
+    }
+  }
+  g += `<div id="gpSweep" class="abs" style="left:0;top:0;width:2372px;height:1276px;background:linear-gradient(105deg, rgba(16,185,129,0) 38%, rgba(16,185,129,0.32) 50%, rgba(255,255,255,0.18) 52%, rgba(16,185,129,0) 62%);background-size:300% 100%;mix-blend-mode:screen;"></div>`;
+  $('gp').innerHTML = g;
+
+  // S5b laptop CTA screen
+  const cta = `<div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%, #0f1a16 0%, #000 75%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;">
+    <div style="width:150px;height:150px;border-radius:50%;border:5px solid #10B981;display:flex;align-items:center;justify-content:center;box-shadow:0 0 50px rgba(16,185,129,0.5);background:#0b0d0f;"><div style="font-size:50px;font-weight:800;color:#fff;letter-spacing:-0.04em;">DAQ</div></div>
+    <div id="lpBtxt" style="font-size:44px;font-weight:800;color:#fff;letter-spacing:-0.02em;"></div>
+    <div style="font-size:24px;font-weight:700;color:#10B981;letter-spacing:.14em;">@DAQ_ASC_UM</div></div>`;
+  $('lpB').innerHTML = laptopHTML(cta);
+
+  // Streaks
+  let sk = '';
+  for (let i = 0; i < 16; i++) sk += `<div class="streak" id="sk${i}"></div>`;
+  $('streaks').innerHTML = sk;
+}
+
+window.preloadAssets = async function () {
+  window.__CDP_MODE = true;
+  if (!document.getElementById('chTop').innerHTML) build();
+  await Promise.all(Array.from(document.images).map(i => i.decode().catch(() => null)));
+};
+
+/* ---------- Scene timing ---------- */
+const H = 0.25;
+const SC = [
+  ['s1', 0.0, 4.0, '', 'zoom'],
+  ['s2', 4.0, 9.0, 'zoom', 'spin'],
+  ['s3a', 9.0, 12.5, 'spin', 'flip'],
+  ['s3b', 12.5, 34.0, 'flip', 'tilt'],
+  ['s4a', 34.0, 44.0, 'tilt', 'spin'],
+  ['s4b', 44.0, 52.0, 'spin', 'flip'],
+  ['s4c', 52.0, 73.0, 'flip', 'zoom'],
+  ['s5a', 73.0, 82.0, 'zoom', 'spin'],
+  ['s5b', 82.0, 88.0, 'spin', 'zoom'],
+  ['s6', 88.0, 102.0, 'zoom', ''],
+];
+const BND = [4.0, 9.0, 12.5, 34.0, 44.0, 52.0, 73.0, 82.0, 88.0];
+const LIGHT = [[9.0, 12.5], [52.0, 73.0], [82.0, 88.0]];
+
+function trf(style, p, sgn) {
+  switch (style) {
+    case 'spin': return `perspective(2400px) rotateZ(${sgn*p*18}deg) scale(${1 + p*0.5})`;
+    case 'flip': return `perspective(2400px) rotateY(${sgn*p*84}deg) scale(${1 - p*0.2})`;
+    case 'tilt': return `perspective(2400px) rotateX(${sgn*p*64}deg) translateY(${-sgn*p*180}px) scale(${1 - p*0.1})`;
+    case 'zoom': return `scale(${1 + p*(sgn > 0 ? 0.7 : 1.6)})`;
+  }
+  return 'none';
+}
+function applyScenes(t) {
+  SC.forEach(([id, a, b, sIn, sOut], idx) => {
+    const e = $(id);
+    const vis = t >= a - H - 0.01 && t <= b + H + 0.01;
+    if (!vis) { e.style.display = 'none'; return; }
+    e.style.display = 'block';
+    const inP = idx === 0 ? 1 : easeOutCubic(prog(t, a - H, a + H));
+    const outP = idx === SC.length - 1 ? 0 : easeInCubic(prog(t, b - H, b + H));
+    const op = clamp(inP * 1.7) * (1 - clamp(outP * 1.5));
+    e.style.opacity = op.toFixed(3);
+    let tr = 'none', bl = 0;
+    if (outP > 0.001) { tr = trf(sOut, outP, -1); bl = outP * 14; }
+    else if (inP < 0.999) { tr = trf(sIn, 1 - inP, 1); bl = (1 - inP) * 14; }
+    e.style.transform = tr;
+    e.style.filter = bl > 0.3 ? `blur(${bl.toFixed(1)}px)` : 'none';
+  });
+}
+function lightWeight(t) {
+  let m = 0;
+  LIGHT.forEach(([a, b]) => { m = Math.max(m, easeInOutCubic(prog(t, a - H, a + H)) * (1 - easeInOutCubic(prog(t, b - H, b + H)))); });
+  return m;
+}
+function flashAt(t) {
+  let m = 0;
+  BND.forEach(b => {
+    const u = (t - (b - 0.14)) / 0.36;
+    if (u >= 0 && u < 1) m = Math.max(m, [0.92, 0.12, 0.78, 0.06, 0.5, 0.0][Math.floor(u * 6)]);
+  });
+  return m;
+}
+const AX = Math.cos(-28 * Math.PI / 180), AY = Math.sin(-28 * Math.PI / 180);
+function streaks(t) {
+  for (let i = 0; i < 16; i++) {
+    const e = $('sk' + i);
+    let best = 0, pos = null;
+    BND.forEach(b => {
+      const s0 = b - 0.35 + (i % 8) * 0.045;
+      const p = prog(t, s0, s0 + 0.75);
+      if (p > 0 && p < 1) { best = Math.sin(Math.PI * p); pos = p; }
+    });
+    if (pos === null) { e.style.opacity = 0; continue; }
+    const len = 620 + (i * 53) % 520, th = 2 + (i % 3) * 2;
+    const off = ((i * 97) % 1500) - 750;
+    const u = -1900 + pos * 3800;
+    const x = 960 + AX * u + (-AY) * off, y = 540 + AY * u + AX * off;
+    e.style.width = len + 'px'; e.style.height = th + 'px';
+    e.style.opacity = (0.95 * best).toFixed(3);
+    e.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) rotate(-28deg)`;
+  }
+}
+
+/* ---------- Scene updates ---------- */
+function u_s1(t) {
+  const pop = easeOutBack(prog(t, 0.0, 0.45));
+  const g = easeInOutCubic(prog(t, 0.55, 1.25));
+  const pillW = 1040 * g;
+  const pill = $('pill');
+  pill.style.width = pillW + 'px';
+  pill.style.padding = `0 ${Math.min(46, pillW * 0.1)}px`;
+  pill.style.opacity = g > 0.01 ? 1 : 0;
+  const gx = 960 + pillW / 2 + 86 * g;
+  const click = (t >= 3.12 && t <= 3.34) ? Math.sin(prog(t, 3.12, 3.34) * Math.PI) : 0;
+  const clicked = t >= 3.12;
+  const gl = $('glass');
+  gl.style.left = (gx - 48) + 'px'; gl.style.top = (540 - 48) + 'px';
+  gl.style.transform = `scale(${(pop * (1 - 0.2 * click)).toFixed(3)})`;
+  gl.style.color = clicked ? '#10B981' : '#fff';
+  gl.style.filter = clicked ? 'drop-shadow(0 0 16px #10B981)' : 'none';
+  const S = 'Pembinaan DAQ 2026';
+  const n = Math.floor(prog(t, 1.35, 2.65) * S.length);
+  $('pillTxt').textContent = S.slice(0, n);
+  $('caret').style.opacity = (t > 1.25 && t < 3.0 && Math.floor(t * 7) % 2 === 0) ? 1 : 0;
+  if (clicked) pill.style.boxShadow = '0 0 0 6px rgba(16,185,129,0.35), 0 0 60px rgba(16,185,129,0.45)';
+  else pill.style.boxShadow = 'none';
+  const chA = prog(t, 0.9, 1.3) * (1 - prog(t, 3.3, 3.6));
+  ['chTop','chB0','chB1','chB2'].forEach((id, i) => {
+    $(id).style.opacity = (chA * (0.35 + 0.65 * (Math.sin(t * 6 - i * 0.9) * 0.5 + 0.5))).toFixed(3);
+  });
+  const cm = easeInOutCubic(prog(t, 2.55, 3.10));
+  const cx = lerp(1780, 1578, cm), cy = lerp(940, 570, cm);
+  const cur = $('cur1');
+  cur.style.left = cx + 'px'; cur.style.top = cy + 'px';
+  cur.style.opacity = (prog(t, 2.35, 2.6) * (1 - prog(t, 3.35, 3.55))).toFixed(3);
+  cur.style.transform = `scale(${(1 - 0.2 * click).toFixed(3)})`;
+  const rp = prog(t, 3.12, 3.75);
+  const r = $('ring1');
+  r.style.left = (gx - 60) + 'px'; r.style.top = (540 - 60) + 'px';
+  r.style.opacity = rp > 0 && rp < 1 ? (1 - rp).toFixed(3) : 0;
+  r.style.transform = `scale(${(0.5 + rp * 3.0).toFixed(3)})`;
+}
+
+const KW = [
+  [4.0, 'RECAP', 'Rekap perjalanan satu periode', 'Recap Pembinaan DAQ'],
+  [4.95, 'IDE-IDE <span class="em">DAQ</span>', 'Dari ruang kelas menjadi karya nyata', 'Pembinaan Desain Aplikasi Al-Qur\'an'],
+  [5.7, 'SATU PERIODE', '15 ide · web &amp; aplikasi Islami', 'Satu Periode Pembinaan'],
+  [6.6, '<span class="em">2026</span>', 'UKM ASC Universitas Negeri Malang', 'Showcase 15 Karya'],
+];
+function u_s2(t) {
+  const sp = easeOutCubic(prog(t, 3.85, 4.5));
+  $('strat').style.transform = `perspective(2000px) translateX(${((1 - sp) * -140).toFixed(1)}px) rotateY(${(16 - 6 * (1 - sp) + Math.sin(t * 1.3) * 1.5).toFixed(2)}deg)`;
+  $('strat').style.opacity = clamp(sp * 1.6).toFixed(3);
+  const cfg = [
+    {x: -225, y: 30, rz: -14, ry: 20, st: 4.1},
+    {x: 0, y: -70, rz: 0, ry: 0, st: 4.25},
+    {x: 225, y: 30, rz: 14, ry: -20, st: 4.4},
+  ];
+  cfg.forEach((c, i) => {
+    const p = easeOutBack(prog(t, c.st, c.st + 0.5));
+    const fl = Math.sin(t * 1.7 + i * 1.3) * 12;
+    const e = $('fph' + i);
+    e.style.opacity = clamp(prog(t, c.st, c.st + 0.25)).toFixed(3);
+    e.style.transform = `perspective(1800px) translate(${c.x}px, ${(c.y + fl + (1 - p) * 120).toFixed(1)}px) rotateZ(${c.rz}deg) rotateY(${c.ry}deg) scale(${(0.6 + 0.4 * p).toFixed(3)})`;
+    e.style.zIndex = i === 1 ? 1 : 2;
+  });
+  let ki = 0;
+  KW.forEach((k, i) => { if (t >= k[0]) ki = i; });
+  const k = KW[ki];
+  const lt = t - k[0];
+  $('kinWord').innerHTML = k[1]; $('kinSub').innerHTML = k[2]; $('kinEy').innerHTML = k[3];
+  const gl = lt < 0.22;
+  const jx = gl ? (hash(Math.floor(t * 40)) - 0.5) * 34 : 0;
+  const fl = gl ? (hash(Math.floor(t * 40) + 7) > 0.35 ? 1 : 0.25) : 1;
+  const pop = easeOutBack(prog(lt, 0, 0.3));
+  const kin = $('kin');
+  kin.style.opacity = (clamp(prog(t, 4.15, 4.35)) * fl).toFixed(3);
+  kin.style.transform = `translateX(${jx.toFixed(1)}px) scale(${(0.82 + 0.18 * pop).toFixed(3)})`;
+  $('kinWord').style.fontSize = (ki === 3 ? 230 : ki === 2 ? 128 : 160) + 'px';
+  kin.style.top = (ki === 3 ? 330 : 380) + 'px';
+  $('gridHead').style.opacity = prog(t, 4.3, 4.6).toFixed(3);
+  const act = Math.floor((t - 5.0) / 0.3);
+  for (let i = 0; i < 15; i++) {
+    const col = i % 3, row = Math.floor(i / 3);
+    const st = 4.35 + i * 0.07;
+    const p = easeOutBack(prog(t, st, st + 0.4));
+    const e = $('tl' + i);
+    e.style.left = (1346 + col * 184) + 'px'; e.style.top = (250 + row * 108) + 'px';
+    e.style.opacity = clamp(prog(t, st, st + 0.18)).toFixed(3);
+    const lit = i < 15 && t > 5.0 && (act % 15) === i;
+    e.style.transform = `perspective(1400px) rotateY(${(-16 * (1 - p) - 6).toFixed(1)}deg) scale(${((0.7 + 0.3 * p) * (lit ? 1.08 : 1)).toFixed(3)})`;
+    e.style.borderColor = lit ? '#10B981' : 'rgba(255,255,255,0.10)';
+    e.style.boxShadow = lit ? '0 0 26px rgba(16,185,129,0.8)' : 'none';
+  }
+}
+
+function u_s3a(t) {
+  const lt = t - 9.0;
+  const e = easeOutCubic(prog(t, 8.8, 10.3));
+  const lp = $('lpA').firstChild;
+  lp.style.top = '330px';
+  lp.style.transform = `perspective(2600px) rotateY(${lerp(-44, -10, e) + Math.sin(t * 1.4) * 1.5}deg) rotateX(8deg) translateY(${((1 - e) * 80 + Math.sin(t * 2) * 8).toFixed(1)}px)`;
+  const idx = Math.min(2, Math.floor(lt / 1.0));
+  for (let i = 0; i < 3; i++) {
+    const w = i === idx ? 1 : 0;
+    $('lpAimg' + i).style.opacity = w;
+  }
+  const tp = easeOutBack(prog(t, 9.05, 9.6));
+  $('s3aTxt').style.opacity = clamp(prog(t, 9.0, 9.35)).toFixed(3);
+  $('s3aTxt').style.transform = `translateY(${((1 - tp) * 36).toFixed(1)}px)`;
+  for (let i = 0; i < 7; i++) {
+    const p = prog(t, 9.4 + i * 0.1, 9.7 + i * 0.1);
+    $('d3a' + i).style.background = (i <= Math.floor((t - 9.5) / 0.4) ? '#059669' : '#C2C7CE');
+    $('d3a' + i).style.opacity = p;
+  }
+}
+
+function u_s3b(t) {
+  const lt = t - 12.5;
+  const k = Math.min(6, Math.floor(lt / 3.0));
+  const frac = lt / 3.0 - k;
+  let f = k + (k < 6 ? easeInOutCubic(clamp((frac - 0.8) / 0.2)) : 0);
+  f = clamp(f, 0, 6);
+  const cx = 780, cy = 330, rx = 690, ry = 270;
+  const ci = $('orbCard');
+  const ein = easeOutCubic(prog(t, 12.4, 13.2));
+  ci.style.transform = `perspective(2600px) rotateX(${(16 + (1 - ein) * 10).toFixed(2)}deg) rotateY(${(-14 + Math.sin(t * 0.6) * 3).toFixed(2)}deg) rotateZ(-1.5deg) translateY(${((1 - ein) * 60).toFixed(1)}px)`;
+  for (let j = 0; j < 7; j++) {
+    const ang = (90 + (j - f) * 360 / 7) * Math.PI / 180;
+    const x = cx + rx * Math.cos(ang), y = cy + ry * Math.sin(ang);
+    const sd = (Math.sin(ang) + 1) / 2;
+    const act = Math.max(0, 1 - Math.abs(j - f) * 2.4);
+    const sc = (0.74 + 0.4 * sd) * (1 + 0.3 * act);
+    const e = $('orb' + j);
+    e.style.transform = `translate(${(x - 56).toFixed(1)}px, ${(y - 56).toFixed(1)}px) scale(${sc.toFixed(3)})`;
+    e.style.zIndex = Math.round(sd * 10) + (act > 0.5 ? 20 : 0);
+    e.style.opacity = (0.45 + 0.55 * sd).toFixed(3);
+    e.style.borderColor = act > 0.02 ? `rgba(16,185,129,${(0.35 + 0.65 * act).toFixed(2)})` : 'rgba(255,255,255,0.18)';
+    e.style.boxShadow = act > 0.02 ? `0 0 ${(14 + 34 * act).toFixed(0)}px rgba(16,185,129,${(0.9 * act).toFixed(2)})` : 'none';
+    // screen + labels
+    const w = clamp(1 - Math.abs(j - f) * 2.0);
+    const lT = lt - 3.0 * j;
+    const b = easeInOutCubic(prog(lT, 1.2, 1.8));
+    $('osA' + j).style.opacity = (w * (1 - b)).toFixed(3);
+    $('osB' + j).style.opacity = (w * b).toFixed(3);
+    const kb = 1.02 + 0.05 * clamp(lT / 3.0);
+    $('osA' + j).style.transform = `scale(${kb.toFixed(3)})`;
+    $('osB' + j).style.transform = `scale(${kb.toFixed(3)})`;
+    const lw = clamp(1 - Math.abs(j - f) * 2.2);
+    const lb = $('olab' + j);
+    lb.style.opacity = lw.toFixed(3);
+    lb.style.transform = `translateY(${((j - f) * 36).toFixed(1)}px)`;
+    $('od' + j).style.background = Math.round(f) === j ? '#10B981' : '#2c3138';
+  }
+  $('orbRing2').style.transform = `rotate(${(t * 6).toFixed(1)}deg)`;
+}
+
+function u_s4a(t) {
+  const lt = t - 34.0;
+  const tx = lerp(900, -5400, easeInOutCubic(prog(t, 34.05, 43.95)) * 0.35 + prog(t, 34.05, 43.95) * 0.65);
+  $('trk').style.transform = `perspective(2600px) rotateX(58deg) rotateZ(-34deg) translate(${tx.toFixed(1)}px, ${(Math.sin(t * 1.2) * 14).toFixed(1)}px)`;
+  let near = 0, nd = 1e9;
+  for (let i = 0; i < 8; i++) {
+    const d = Math.abs(i * 700 + tx);
+    if (d < nd) { nd = d; near = i; }
+    const lit = clamp(1 - d / 430);
+    const e = $('tcd' + i);
+    e.style.transform = `scale(${(1 + 0.14 * lit).toFixed(3)})`;
+    e.style.borderColor = lit > 0.05 ? `rgba(16,185,129,${(0.4 + 0.6 * lit).toFixed(2)})` : 'rgba(255,255,255,0.12)';
+    e.style.boxShadow = lit > 0.05 ? `0 0 ${(20 + 40 * lit).toFixed(0)}px rgba(16,185,129,${(0.7 * lit).toFixed(2)}), 0 30px 60px rgba(0,0,0,0.8)` : '0 30px 60px rgba(0,0,0,0.8)';
+  }
+  const P = PRODS[APP[near]];
+  const cap = $('trkCap');
+  cap.innerHTML = `<div style="font-size:26px;font-weight:800;letter-spacing:.16em;color:#10B981;">[${pad2(near+1)}/08] · ${pad2(APP[near]+1)}</div><div style="font-size:84px;font-weight:800;letter-spacing:-0.04em;line-height:1.05;">${P.n}</div><div style="font-size:30px;font-weight:600;color:#C5CCD5;">${P.tag}</div>`;
+  cap.style.opacity = (prog(t, 34.6, 35.0) * (nd < 380 ? 1 : 0.45)).toFixed(3);
+  $('trkTitle').style.opacity = (prog(t, 34.2, 34.6) * (1 - prog(t, 36.0, 36.6))).toFixed(3);
+}
+
+function u_s4b(t) {
+  const a = easeOutCubic(prog(t, 43.8, 44.8));
+  const b = easeOutCubic(prog(t, 44.0, 45.0));
+  $('tc1').style.transform = `perspective(2600px) rotateX(${(14 + Math.sin(t * 1.1) * 1.2).toFixed(2)}deg) rotateY(${(-16 + Math.sin(t * 0.8) * 1.5).toFixed(2)}deg) rotateZ(2deg) translate(${((1 - a) * -320).toFixed(1)}px, ${(Math.sin(t * 1.5) * 8).toFixed(1)}px)`;
+  $('tc2').style.transform = `perspective(2600px) rotateX(${(10 + Math.sin(t * 1.2) * 1.2).toFixed(2)}deg) rotateY(${(-12 + Math.sin(t * 0.9) * 1.5).toFixed(2)}deg) rotateZ(-1.5deg) translate(${((1 - b) * 360).toFixed(1)}px, ${(Math.sin(t * 1.4 + 1) * 8).toFixed(1)}px)`;
+  const on = t >= 45.4;
+  const tg = easeInOutCubic(prog(t, 45.4, 45.7));
+  $('tgKnob').style.left = (8 + 72 * tg) + 'px';
+  $('tgTrack').style.background = on ? '#10B981' : '#2a2e34';
+  $('tgTrack').style.boxShadow = on ? '0 0 40px rgba(16,185,129,0.8)' : 'none';
+  $('tgState').textContent = on ? 'ON' : 'OFF';
+  $('tgState').style.color = on ? '#10B981' : '#6B7580';
+  const x = -(((t - 44.0) * 190) % 1840);
+  $('mphTrack').style.transform = `translateX(${x.toFixed(1)}px)`;
+  document.querySelectorAll('.pil').forEach((e, i) => {
+    const p = prog(t, 45.6 + i * 0.25, 45.9 + i * 0.25);
+    e.style.opacity = (0.25 + 0.75 * p).toFixed(3);
+    e.style.borderColor = p > 0.99 ? 'rgba(16,185,129,0.55)' : 'rgba(255,255,255,0.08)';
+  });
+}
+
+function u_s4c(t) {
+  const lt = t - 52.3;
+  const k = clamp(Math.floor(lt / 2.55), 0, 7);
+  const frac = lt / 2.55 - k;
+  let f = k + (k < 7 ? easeInOutCubic(clamp((frac - 0.76) / 0.24)) : 0);
+  f = clamp(f, 0, 7);
+  const ein = easeOutCubic(prog(t, 51.8, 52.8));
+  for (let j = 0; j < 8; j++) {
+    const d = j - f;
+    const ad = Math.min(1, Math.abs(d));
+    const s = 1 - 0.34 * ad;
+    const x = 960 + d * 560 - 170;
+    const y = 650 - 350 + (1 - s) * 350 + (Math.abs(d) < 0.3 ? Math.sin(t * 2) * 6 : 0) + (1 - ein) * 160;
+    const e = $('sph' + j);
+    e.style.opacity = ((1 - 0.5 * ad) * clamp(ein * 1.5)).toFixed(3);
+    e.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) perspective(1800px) rotateY(${(-d * 16).toFixed(1)}deg) scale(${s.toFixed(3)})`;
+    e.style.zIndex = Math.round((1 - ad) * 10);
+    const w = clamp(1 - Math.abs(d) * 2.2);
+    const tx = $('stx' + j);
+    tx.style.opacity = w.toFixed(3);
+    tx.style.transform = `translateY(${(d * 28).toFixed(1)}px)`;
+  }
+}
+
+function u_s5a(t) {
+  const p = prog(t, 73.2, 81.4);
+  const e = easeInOutCubic(p) * 0.4 + p * 0.6;
+  const px = lerp(560, -560, e), py = lerp(320, -320, e), sc = lerp(0.92, 1.22, e);
+  $('gp').style.transform = `perspective(2800px) rotateX(58deg) rotateZ(-32deg) translate(${px.toFixed(1)}px, ${py.toFixed(1)}px) scale(${sc.toFixed(3)})`;
+  const act = Math.floor((t - 73.2) / 0.42) % 16;
+  for (let i = 0; i < 16; i++) {
+    const lit = (act === i) && t > 73.2;
+    const e2 = $('gc' + i);
+    e2.style.borderColor = lit ? '#10B981' : 'rgba(255,255,255,0.10)';
+    e2.style.boxShadow = lit ? '0 0 50px rgba(16,185,129,0.85)' : '0 24px 50px rgba(0,0,0,0.6)';
+  }
+  $('gpSweep').style.backgroundPosition = `${(lerp(120, -20, prog(t, 73.4, 81.2))).toFixed(1)}% 0`;
+  $('gpCap').style.opacity = (prog(t, 73.5, 74.0) * (1 - prog(t, 80.6, 81.2))).toFixed(3);
+  $('gpCap').style.transform = `translateY(${((1 - easeOutCubic(prog(t, 73.5, 74.1))) * 30).toFixed(1)}px)`;
+}
+
+function u_s5b(t) {
+  const lt = t - 82.0;
+  const e = easeInOutCubic(prog(t, 82.0, 88.0));
+  const lp = $('lpB').firstChild;
+  lp.style.top = '330px';
+  lp.style.transform = `perspective(2600px) rotateY(${lerp(-68, 26, e).toFixed(2)}deg) rotateX(7deg) rotateZ(${lerp(-3, 2, e).toFixed(2)}deg) translateY(${(Math.sin(t * 2) * 8).toFixed(1)}px)`;
+  const S = 'Pembinaan DAQ UKM ASC UM 2026';
+  $('lpBtxt').textContent = S.slice(0, Math.floor(prog(t, 82.6, 85.4) * S.length));
+  const tp = easeOutBack(prog(t, 82.1, 82.7));
+  $('s5bTxt').style.opacity = clamp(prog(t, 82.0, 82.4)).toFixed(3);
+  $('s5bTxt').style.transform = `translateY(${((1 - tp) * 40).toFixed(1)}px)`;
+}
+
+function u_s6(t) {
+  const lt = t - 88.0;
+  const em = $('emblem');
+  const ep = easeInOutCubic(prog(t, 89.3, 90.2));
+  const sc = lerp(1.0, 0.50, ep);
+  const x = lerp(960 - 180, 96, ep), y = lerp(540 - 180, 120, ep);
+  const pop = easeOutBack(prog(t, 88.0, 88.7));
+  em.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) scale(${(sc * (0.5 + 0.5 * pop)).toFixed(3)}) rotate(${((1 - prog(t, 88.0, 89.0)) * 120).toFixed(1)}deg)`;
+  em.style.transformOrigin = '0 0';
+  em.style.opacity = clamp(prog(t, 88.0, 88.4)).toFixed(3);
+  const flick = (lt > 1.0 && lt < 1.7 && hash(Math.floor(t * 26)) > 0.78) ? 0.5 : 1;
+  em.style.filter = `drop-shadow(0 0 ${(18 + 12 * Math.sin(t * 3)).toFixed(0)}px rgba(16,185,129,${(0.6 * flick).toFixed(2)}))`;
+  $('embArc').setAttribute('stroke-dashoffset', (942 * (1 - easeOutCubic(prog(t, 88.2, 89.2)))).toFixed(1));
+  const lp = easeOutCubic(prog(t, 89.9, 90.6));
+  $('ctaLeft').style.opacity = lp.toFixed(3);
+  $('ctaLeft').style.transform = `translateX(${((1 - lp) * -80).toFixed(1)}px)`;
+  const cp = easeOutCubic(prog(t, 90.0, 90.7));
+  const card = $('ctaCard');
+  card.style.opacity = cp.toFixed(3);
+  card.style.transform = `perspective(2600px) rotateY(${(-10 * (1 - cp) - 3 + Math.sin(t * 0.9) * 1.2).toFixed(2)}deg) translateX(${((1 - cp) * 120).toFixed(1)}px)`;
+  $('ctaDraw').setAttribute('stroke-dashoffset', (3400 * (1 - easeOutCubic(prog(t, 90.1, 91.8)))).toFixed(1));
+  [['cr1', 90.9], ['cr2', 91.35], ['cr3', 91.8], ['addr', 92.4], ['ct1', 93.0], ['ct2', 93.35]].forEach(([id, st]) => {
+    const p = easeOutBack(prog(t, st, st + 0.4));
+    const e = $(id);
+    e.style.opacity = clamp(prog(t, st, st + 0.2)).toFixed(3);
+    e.style.transform = `translateX(${((1 - p) * 50).toFixed(1)}px)`;
+  });
+  const pulse = (t > 94.0) ? (0.5 + 0.5 * Math.sin((t - 94.0) * 5)) : 0;
+  const fl = (t > 93.8 && hash(Math.floor(t * 22)) > 0.9) ? 0.55 : 1;
+  ['ct1', 'ct2'].forEach(id => {
+    $(id).style.boxShadow = `0 0 ${(14 + 34 * pulse * fl).toFixed(0)}px rgba(16,185,129,${(0.25 + 0.5 * pulse * fl).toFixed(2)})`;
+  });
+  $('igChip').style.opacity = clamp(prog(t, 90.4, 90.9)).toFixed(3);
+}
+
+window.renderFrame = function (fidx, t) {
+  if (!$('chTop').innerHTML) build();
+  const L = lightWeight(t);
+  $('bgLight').style.opacity = L.toFixed(3);
+  $('bgDark').style.opacity = (1 - L).toFixed(3);
+  $('diag').style.opacity = (1 - L).toFixed(3);
+  $('diag').style.transform = `translate(${(-t * 14).toFixed(1)}px, ${(t * 8).toFixed(1)}px)`;
+  applyScenes(t);
+  if (t < 4.4) u_s1(t);
+  if (t >= 3.7 && t < 9.4) u_s2(t);
+  if (t >= 8.7 && t < 12.9) u_s3a(t);
+  if (t >= 12.2 && t < 34.4) u_s3b(t);
+  if (t >= 33.7 && t < 44.4) u_s4a(t);
+  if (t >= 43.7 && t < 52.4) u_s4b(t);
+  if (t >= 51.7 && t < 73.4) u_s4c(t);
+  if (t >= 72.7 && t < 82.4) u_s5a(t);
+  if (t >= 81.7 && t < 88.4) u_s5b(t);
+  if (t >= 87.7) u_s6(t);
+  streaks(t);
+  let fl = flashAt(t);
+  if (t > 81.2 && t < 82.1) fl = Math.max(fl, easeInOutCubic(prog(t, 81.2, 81.9)) * (1 - prog(t, 81.95, 82.25)));
+  $('flash').style.opacity = fl.toFixed(3);
+  $('fadeBlack').style.opacity = prog(t, 101.2, 102.0).toFixed(3);
+};
+
+/* Standalone Browser Preview Player (auto-disabled during CDP render) */
+(function initManualPreview() {
+  if (IS_CDP_SERVER || window.__CDP_MODE) return;
+  const TOTAL = 102.0;
+  let playing = true, curT = 0.0, lastMs = performance.now();
+  const vp = $('vp');
+
+  function fitViewport() {
+    if (window.__CDP_MODE) return;
+    document.documentElement.style.cssText = 'width:100vw;height:100vh;overflow:hidden;background:#000;';
+    document.body.style.cssText = 'width:100vw;height:100vh;overflow:hidden;background:#000;display:flex;align-items:center;justify-content:center;font-family:"Plus Jakarta Sans","Segoe UI",sans-serif;color:#fff;';
+    const sc = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+    vp.style.flexShrink = '0';
+    vp.style.transformOrigin = 'center center';
+    vp.style.transform = `scale(${sc.toFixed(4)})`;
+  }
+  fitViewport();
+  window.addEventListener('resize', fitViewport);
+
+  const hud = document.createElement('div');
+  hud.id = 'manualHud';
+  hud.style.cssText = 'position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9999;background:rgba(15,18,22,0.88);backdrop-filter:blur(10px);border:1px solid rgba(16,185,129,0.45);border-radius:16px;padding:10px 16px;display:flex;flex-direction:column;gap:8px;min-width:680px;max-width:94vw;box-shadow:0 12px 32px rgba(0,0,0,0.75);font-size:13px;';
+  hud.innerHTML = `
+    <div style="display:flex;align-items:center;gap:12px;">
+      <button id="mhPlay" style="background:#10B981;color:#052e16;border:none;border-radius:8px;padding:6px 14px;font-weight:800;cursor:pointer;font-size:13px;">Pause</button>
+      <input id="mhRange" type="range" min="0" max="${TOTAL}" step="0.033" value="0" style="flex:1;accent-color:#10B981;cursor:pointer;">
+      <span id="mhTime" style="font-variant-numeric:tabular-nums;font-weight:700;color:#e5e7eb;min-width:155px;text-align:right;">00:00.0 / 01:42.0</span>
+    </div>
+    <div id="mhJumps" style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;"></div>`;
+  document.body.appendChild(hud);
+
+  const jumps = [
+    ['S1 Search', 1.5], ['S2 Hero', 5.2], ['S3a Laptop', 10.5], ['S3b Web Orbit', 15.0],
+    ['S4a Track 3D', 38.0], ['S4b Toggle', 46.5], ['S4c Slider HP', 68.4], ['S5a Bento 15', 77.5],
+    ['S5b Laptop End', 85.0], ['S6 CTA', 94.0]
+  ];
+  const jWrap = $('mhJumps');
+  jumps.forEach(([lbl, ts]) => {
+    const b = document.createElement('button');
+    b.textContent = lbl;
+    b.style.cssText = 'background:rgba(255,255,255,0.08);color:#d1d5db;border:1px solid rgba(255,255,255,0.14);border-radius:6px;padding:4px 9px;font-size:11px;font-weight:700;cursor:pointer;';
+    b.onclick = () => { curT = ts; renderFrame(Math.round(curT * 30), curT); updateHud(); };
+    jWrap.appendChild(b);
+  });
+
+  function fmt(s) {
+    const m = Math.floor(s / 60), r = (s % 60).toFixed(1).padStart(4, '0');
+    return `${String(m).padStart(2, '0')}:${r}`;
+  }
+  function updateHud() {
+    $('mhRange').value = curT.toFixed(2);
+    const sc = SC.find(([, a, b]) => curT >= a && curT <= b);
+    $('mhTime').textContent = `${fmt(curT)} / 01:42.0 · ${sc ? sc[0] : ''}`;
+  }
+  $('mhPlay').onclick = () => {
+    playing = !playing;
+    $('mhPlay').textContent = playing ? 'Pause' : 'Play';
+    lastMs = performance.now();
+  };
+  $('mhRange').oninput = e => {
+    curT = parseFloat(e.target.value);
+    renderFrame(Math.round(curT * 30), curT);
+    updateHud();
+  };
+  window.addEventListener('keydown', e => {
+    if (e.code === 'Space') { e.preventDefault(); $('mhPlay').click(); }
+    if (e.code === 'ArrowRight') { curT = Math.min(TOTAL, curT + 1.0); renderFrame(Math.round(curT * 30), curT); updateHud(); }
+    if (e.code === 'ArrowLeft') { curT = Math.max(0, curT - 1.0); renderFrame(Math.round(curT * 30), curT); updateHud(); }
+  });
+
+  function tick(now) {
+    if (window.__CDP_MODE) { hud.remove(); return; }
+    const dt = (now - lastMs) / 1000;
+    lastMs = now;
+    if (playing) {
+      curT += dt;
+      if (curT > TOTAL) curT = 0;
+    }
+    renderFrame(Math.round(curT * 30), curT);
+    updateHud();
+    requestAnimationFrame(tick);
+  }
+  if (!$('chTop').innerHTML) build();
+  renderFrame(0, 0);
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

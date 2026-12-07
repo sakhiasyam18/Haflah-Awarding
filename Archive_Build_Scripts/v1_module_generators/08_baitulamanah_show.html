@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8" />
+<title>Baitul Amanah — 16:9 Showcase</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #FAF8F4; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #16221C; }
+  .stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: linear-gradient(135deg, #FAF8F4 0%, #F1F8F5 55%, #FFF4F2 100%); }
+  .blob { position: absolute; border-radius: 50%; filter: blur(95px); pointer-events: none; }
+  .b1 { width: 760px; height: 760px; background: rgba(15, 118, 110, 0.18); top: -180px; right: -100px; }
+  .b2 { width: 660px; height: 660px; background: rgba(225, 29, 72, 0.12); bottom: -200px; left: -120px; }
+
+  .topbar { position: absolute; top: 38px; left: 88px; right: 88px; height: 42px; display: flex; align-items: center; justify-content: space-between; z-index: 40; }
+  .tb-pill { display: inline-flex; align-items: center; gap: 10px; padding: 8px 18px; border-radius: 999px; background: rgba(255,255,255,0.9); border: 1.5px solid rgba(15,118,110,0.22); font-size: 14px; font-weight: 800; color: #115E59; text-transform: uppercase; letter-spacing: 0.04em; }
+  .tb-dot { width: 9px; height: 9px; border-radius: 50%; background: #0D9488; }
+  .tb-right { display: flex; align-items: center; gap: 16px; font-size: 15px; font-weight: 700; color: #475569; }
+  .progress-track { width: 145px; height: 7px; border-radius: 999px; background: rgba(15,118,110,0.12); overflow: hidden; }
+  .progress-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #0D9488, #E11D48); }
+
+  .main-wrap { position: absolute; inset: 104px 88px 56px 88px; display: flex; flex-direction: column; gap: 26px; z-index: 25; }
+  .top-bento-row { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 20px; height: 225px; }
+  .tb-hero-card { background: linear-gradient(135deg, #134E4A, #0F766E); color: #fff; border-radius: 26px; padding: 28px 32px; display: flex; flex-direction: column; justify-content: center; box-shadow: 0 22px 44px rgba(19,78,74,0.20); }
+  .ba-title { font-size: 46px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; margin-bottom: 10px; }
+  .ba-tag { font-size: 18px; font-weight: 600; color: #CCFBF1; }
+
+  .shield-card { background: rgba(255,255,255,0.95); border: 1.5px solid #E2E8F0; border-radius: 26px; padding: 24px 26px; box-shadow: 0 18px 36px rgba(15,23,42,0.06); display: flex; flex-direction: column; justify-content: space-between; }
+  .sc-badge { align-self: flex-start; padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 800; }
+  .sc-h { font-size: 22px; font-weight: 800; color: #0F172A; margin-top: 8px; }
+  .sc-p { font-size: 14.5px; color: #475569; font-weight: 500; }
+
+  .lower-row { flex: 1; display: flex; gap: 28px; align-items: stretch; }
+  .vid-win { flex: 1; background: #fff; border-radius: 26px; border: 1.5px solid rgba(15,118,110,0.16); box-shadow: 0 28px 60px rgba(15,23,42,0.10); overflow: hidden; display: flex; flex-direction: column; }
+  .vw-bar { height: 40px; background: #F8FAFC; border-bottom: 1px solid #E2E8F0; display: flex; align-items: center; padding: 0 18px; gap: 8px; font-size: 13px; font-weight: 700; color: #475569; }
+  .vw-body { flex: 1; overflow: hidden; }
+  .vw-body canvas { width: 100%; height: 100%; display: block; object-fit: cover; }
+
+  .side-info { width: 410px; display: flex; flex-direction: column; gap: 16px; }
+  .si-card { flex: 1; background: rgba(255,255,255,0.94); border: 1.5px solid #D1FAE5; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; justify-content: center; box-shadow: 0 16px 32px rgba(15,118,110,0.06); }
+
+  .lockup { position: absolute; inset: 0; z-index: 60; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; background: radial-gradient(circle, rgba(250,248,244,0.97), rgba(241,248,245,0.99)); pointer-events: none; }
+  .cl-b { padding: 10px 22px; border-radius: 999px; background: #CCFBF1; color: #115E59; font-size: 16px; font-weight: 800; margin-bottom: 20px; }
+  .cl-t { font-size: 76px; font-weight: 800; letter-spacing: -0.04em; color: #134E4A; margin-bottom: 14px; }
+  .cl-tg { font-size: 27px; font-weight: 700; color: #E11D48; margin-bottom: 14px; max-width: 920px; }
+  .cl-cr { font-size: 20px; font-weight: 600; color: #475569; }
+  .curtain { position: absolute; inset: 0; background: #FAF8F4; z-index: 80; pointer-events: none; }
+</style></head>
+<body>
+<div class="stage">
+  <div class="blob b1"></div><div class="blob b2"></div>
+  <div class="topbar" id="topbar">
+    <div class="tb-pill"><span class="tb-dot"></span> UKM ASC DAQ 2026 · MUAMALAH &amp; KEUANGAN KELUARGA</div>
+    <div class="tb-right"><span>08 / 13 · Baitul-Amanah</span><div class="progress-track"><div class="progress-fill" id="topProgress"></div></div></div>
+  </div>
+  <div class="main-wrap" id="mainWrap">
+    <div class="top-bento-row">
+      <div class="tb-hero-card" id="heroCard">
+        <div class="ba-title">Baitul-Amanah</div>
+        <div class="ba-tag">Aplikasi Muamalah Keluarga · Transparansi Finansial &amp; Anti-Gharar</div>
+      </div>
+      <div class="shield-card" id="sh1">
+        <div class="sc-badge" id="shB1" style="background:#FFE4E6; color:#BE123C;">⚠ Jeratan Pinjol Ilegal &amp; Judol</div>
+        <div><div class="sc-h" id="shH1">Proteksi Aktif Keluarga</div><div class="sc-p">Deteksi dini pola transaksi &amp; langkah pemulihan islami</div></div>
+      </div>
+      <div class="shield-card" id="sh2">
+        <div class="sc-badge" style="background:#DCFCE7; color:#166534;">💚 Ruang Qur'ani Keluarga</div>
+        <div><div class="sc-h">Keseimbangan &amp; Sedekah</div><div class="sc-p">Anggaran transparan berlandaskan ayat-ayat muamalah</div></div>
+      </div>
+    </div>
+
+    <div class="lower-row">
+      <div class="vid-win" id="vidWin">
+        <div class="vw-bar"><span>🔒</span><span>baitul-amanah.app · Demo Interaktif Kelola Keuangan Keluarga</span></div>
+        <div class="vw-body"><canvas id="vidCv" width="1120" height="540"></canvas></div>
+      </div>
+      <div class="side-info">
+        <div class="si-card" id="si1">
+          <div style="font-size:32px; margin-bottom:8px;">🛡️</div>
+          <div style="font-size:21px; font-weight:800; color:#134E4A; margin-bottom:6px;">Anti-Gharar &amp; Riba</div>
+          <div style="font-size:14.5px; color:#475569; font-weight:500; line-height:1.45;">Menjaga ketahanan finansial keluarga dari jeratan judi online &amp; pinjaman ilegal.</div>
+        </div>
+        <div class="si-card" id="si2" style="background:linear-gradient(135deg,#FFFFFF,#F0FDF4);">
+          <div style="font-size:13px; font-weight:800; color:#0D9488; text-transform:uppercase; letter-spacing:0.05em;">Pembuat Karya</div>
+          <div style="font-size:24px; font-weight:800; color:#0F172A; margin:6px 0;">Siti Nabila Septiani</div>
+          <div style="font-size:14px; font-weight:600; color:#64748B;">NIM 240131604656 · AI Studio Prototype</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="lockup" id="lockup">
+    <div class="cl-b">08 / 13 · UKM ASC DAQ 2026</div>
+    <div class="cl-t">Baitul-Amanah</div>
+    <div class="cl-tg">Aplikasi Muamalah Keluarga — Transparansi Finansial &amp; Proteksi Anti-Gharar</div>
+    <div class="cl-cr">Karya <b>Siti Nabila Septiani</b></div>
+  </div>
+  <div class="curtain" id="curtain"></div>
+</div>
+<script>
+
+const TOTAL_FRAMES = 195;
+const VID_FRAMES = new Array(TOTAL_FRAMES);
+window.preloadAssets = async function() {
+  const chunk = 24;
+  for (let i = 0; i < TOTAL_FRAMES; i += chunk) {
+    const batch = [];
+    for (let j = i; j < Math.min(TOTAL_FRAMES, i + chunk); j++) {
+      batch.push(new Promise((res) => {
+        const im = new Image();
+        im.onload = () => { VID_FRAMES[j] = im; res(); };
+        im.onerror = () => res();
+        im.src = `/frames/f_${String(j).padStart(4, '0')}.jpg`;
+      }));
+    }
+    await Promise.all(batch);
+  }
+};
+function drawVidFrame(canvasId, fidx) {
+  const cv = document.getElementById(canvasId);
+  if (!cv) return;
+  const ctx = cv.getContext('2d');
+  const idx = Math.max(0, Math.min(TOTAL_FRAMES - 1, fidx));
+  const im = VID_FRAMES[idx] || VID_FRAMES.find(Boolean);
+  if (im) ctx.drawImage(im, 0, 0, cv.width, cv.height);
+}
+
+
+const DUR = 6.50;
+function clamp(x, a = 0, b = 1) { return Math.max(a, Math.min(b, x)); }
+function prog(t, t0, t1) { return clamp((t - t0) / Math.max(1e-6, t1 - t0)); }
+function easeOutCubic(x) { return 1 - Math.pow(1 - clamp(x), 3); }
+function easeInOutCubic(x) {
+  x = clamp(x);
+  return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+}
+function easeOutBack(x) {
+  x = clamp(x);
+  const c1 = 1.70158, c3 = c1 + 1;
+  return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+}
+const el = id => document.getElementById(id);
+
+window.renderFrame = function(fidx, t) {
+  drawVidFrame('vidCv', fidx);
+  let cOp = 0;
+  if (t < 0.24) cOp = 1 - easeOutCubic(t / 0.24);
+  else if (t > 6.26) cOp = easeInOutCubic((t - 6.26) / 0.24);
+  el('curtain').style.opacity = cOp.toFixed(4);
+  el('topProgress').style.width = `${(clamp(t/DUR)*100).toFixed(2)}%`;
+
+  const wLock = easeInOutCubic(prog(t, 5.56, 5.88));
+  el('topbar').style.opacity = (easeOutCubic(prog(t,0.02,0.3)) * (1 - wLock)).toFixed(4);
+  el('mainWrap').style.opacity = (1 - wLock).toFixed(4);
+
+  const vwIn = easeOutCubic(prog(t, 0.12, 0.58));
+  el('vidWin').style.transform = `translateY(${((1-vwIn)*30).toFixed(1)}px) scale(${(0.96+0.04*vwIn).toFixed(4)})`;
+
+  if (t >= 1.35) {
+    el('shB1').textContent = '🛡️ Proteksi Anti-Gharar Aktif ✓';
+    el('shB1').style.background = '#DCFCE7';
+    el('shB1').style.color = '#166534';
+  }
+
+  ['heroCard', 'sh1', 'sh2', 'si1', 'si2'].forEach((id, i) => {
+    const p = easeOutBack(prog(t, 0.08 + i*0.28, 0.44 + i*0.28));
+    el(id).style.opacity = clamp(prog(t, 0.08 + i*0.28, 0.22 + i*0.28)).toFixed(3);
+    el(id).style.transform = `translateY(${((1-p)*22).toFixed(1)}px)`;
+  });
+
+  el('lockup').style.opacity = wLock.toFixed(4);
+  el('lockup').style.transform = `scale(${(0.94 + 0.06*easeOutCubic(prog(t,5.56,5.96))).toFixed(4)})`;
+};
+</script></body></html>

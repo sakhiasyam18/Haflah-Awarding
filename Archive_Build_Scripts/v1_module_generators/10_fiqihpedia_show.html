@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8" />
+<title>Fiqih Pedia — 16:9 Showcase</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #F4FAF9; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #0F2E2B; }
+  .stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: linear-gradient(135deg, #F4FAF9 0%, #E6F6F3 52%, #FFF9F0 100%); }
+  .blob { position: absolute; border-radius: 50%; filter: blur(95px); pointer-events: none; }
+  .b1 { width: 760px; height: 760px; background: rgba(13, 148, 136, 0.20); top: -200px; left: -120px; }
+  .b2 { width: 660px; height: 660px; background: rgba(245, 158, 11, 0.16); bottom: -200px; right: -100px; }
+
+  .topbar { position: absolute; top: 38px; left: 88px; right: 88px; height: 42px; display: flex; align-items: center; justify-content: space-between; z-index: 40; }
+  .tb-pill { display: inline-flex; align-items: center; gap: 10px; padding: 8px 18px; border-radius: 999px; background: rgba(255,255,255,0.92); border: 1.5px solid rgba(13,148,136,0.22); font-size: 14px; font-weight: 800; color: #0F766E; text-transform: uppercase; letter-spacing: 0.04em; }
+  .tb-dot { width: 9px; height: 9px; border-radius: 50%; background: #0D9488; }
+  .tb-right { display: flex; align-items: center; gap: 16px; font-size: 15px; font-weight: 700; color: #475569; }
+  .progress-track { width: 145px; height: 7px; border-radius: 999px; background: rgba(13,148,136,0.12); overflow: hidden; }
+  .progress-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #0D9488, #D97706); }
+
+  .split { position: absolute; inset: 106px 88px 58px 88px; display: flex; align-items: center; gap: 66px; z-index: 25; perspective: 1800px; }
+  .phone-shell {
+    width: 408px; height: 742px; border-radius: 50px;
+    background: linear-gradient(155deg, #1E293B, #0F172A); padding: 11px;
+    box-shadow: 0 38px 82px rgba(15, 46, 43, 0.25), 0 0 0 2px rgba(255,255,255,0.45);
+    flex-shrink: 0; position: relative;
+  }
+  .phone-sc { width: 100%; height: 100%; border-radius: 40px; overflow: hidden; background: #fff; }
+  .phone-sc canvas { width: 100%; height: 100%; display: block; object-fit: cover; }
+
+  .right-hub { flex: 1; display: flex; flex-direction: column; gap: 22px; }
+  .fp-h1 { font-size: 58px; font-weight: 800; letter-spacing: -0.04em; color: #0F2E2B; line-height: 1.05; }
+  .fp-sub { font-size: 21px; font-weight: 600; color: #0F766E; line-height: 1.4; margin-top: 6px; }
+
+  .mazhab-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .m-card {
+    background: rgba(255,255,255,0.94); border: 2px solid #CCFBF1; border-radius: 22px;
+    padding: 20px 24px; box-shadow: 0 14px 30px rgba(13,148,136,0.06);
+    display: flex; align-items: center; gap: 16px;
+  }
+  .m-card.lit { border-color: #0D9488; background: #F0FDFA; box-shadow: 0 18px 38px rgba(13,148,136,0.18); }
+  .m-ico { width: 48px; height: 48px; border-radius: 14px; background: #CCFBF1; display: flex; align-items: center; justify-content: center; font-size: 24px; flex-shrink: 0; }
+  .m-t { font-size: 20px; font-weight: 800; color: #0F2E2B; }
+  .m-s { font-size: 13.5px; font-weight: 600; color: #64748B; margin-top: 2px; }
+
+  .chips-row { display: flex; gap: 12px; flex-wrap: wrap; }
+  .f-chip { padding: 10px 18px; border-radius: 14px; background: rgba(255,255,255,0.92); border: 1.5px solid #E2E8F0; font-size: 15px; font-weight: 800; color: #0F766E; }
+
+  .auth-bar { background: rgba(255,255,255,0.95); border: 1.5px solid #99F6E4; border-radius: 20px; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; }
+
+  .lockup { position: absolute; inset: 0; z-index: 60; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; background: radial-gradient(circle, rgba(244,250,249,0.97), rgba(230,246,243,0.99)); pointer-events: none; }
+  .cl-b { padding: 10px 22px; border-radius: 999px; background: #CCFBF1; color: #0F766E; font-size: 16px; font-weight: 800; margin-bottom: 20px; }
+  .cl-t { font-size: 76px; font-weight: 800; letter-spacing: -0.04em; color: #0F2E2B; margin-bottom: 14px; }
+  .cl-tg { font-size: 27px; font-weight: 700; color: #0D9488; margin-bottom: 14px; max-width: 920px; }
+  .cl-cr { font-size: 20px; font-weight: 600; color: #475569; }
+  .curtain { position: absolute; inset: 0; background: #F4FAF9; z-index: 80; pointer-events: none; }
+</style></head>
+<body>
+<div class="stage">
+  <div class="blob b1"></div><div class="blob b2"></div>
+  <div class="topbar" id="topbar">
+    <div class="tb-pill"><span class="tb-dot"></span> UKM ASC DAQ 2026 · ENSIKLOPEDI FIQIH DIGITAL</div>
+    <div class="tb-right"><span>10 / 13 · Fiqih Pedia</span><div class="progress-track"><div class="progress-fill" id="topProgress"></div></div></div>
+  </div>
+  <div class="split" id="split">
+    <div class="phone-shell" id="phoneShell">
+      <div class="phone-sc"><canvas id="vidCv" width="388" height="720"></canvas></div>
+    </div>
+    <div class="right-hub">
+      <div>
+        <div class="fp-h1">Fiqih Pedia</div>
+        <div class="fp-sub">Navigasi Literasi Modern dalam Ensiklopedi Fiqih Islam Empat Mazhab Berbasis Al-Qur'an</div>
+      </div>
+      <div class="mazhab-grid">
+        <div class="m-card" id="mz1"><div class="m-ico">🌿</div><div><div class="m-t">Mazhab Hanafi</div><div class="m-s">Komparasi dalil &amp; kaidah fiqih</div></div></div>
+        <div class="m-card" id="mz2"><div class="m-ico">📜</div><div><div class="m-t">Mazhab Maliki</div><div class="m-s">Landasan amaliyah &amp; kitab mu'tabar</div></div></div>
+        <div class="m-card" id="mz3"><div class="m-ico">🕌</div><div><div class="m-t">Mazhab Syafi'i</div><div class="m-s">Panduan ibadah mayoritas Nusantara</div></div></div>
+        <div class="m-card" id="mz4"><div class="m-ico">⚖️</div><div><div class="m-t">Mazhab Hambali</div><div class="m-s">Rujukan nas &amp; fiqih kontemporer</div></div></div>
+      </div>
+      <div class="chips-row">
+        <div class="f-chip">🔍 Pencarian Hukum</div>
+        <div class="f-chip">📖 Quran Mode</div>
+        <div class="f-chip">🎥 Tausiyah Online</div>
+        <div class="f-chip">📚 Fiqih Kontemporer &amp; Sumber Kitab</div>
+      </div>
+      <div class="auth-bar">
+        <div><div style="font-size:18px;font-weight:800;color:#0F2E2B;">Fitri Salwa Hervanda &amp; Sahda Tsabita Khansa</div><div style="font-size:13.5px;font-weight:600;color:#64748B;">FIP Universitas Negeri Malang · s.id/Prototype_FiqihPedia</div></div>
+        <div style="padding:8px 16px;border-radius:12px;background:#0D9488;color:#fff;font-weight:800;font-size:13px;">4 Mazhab App</div>
+      </div>
+    </div>
+  </div>
+  <div class="lockup" id="lockup">
+    <div class="cl-b">10 / 13 · UKM ASC DAQ 2026</div>
+    <div class="cl-t">Fiqih Pedia</div>
+    <div class="cl-tg">Navigasi Literasi Modern dalam Ensiklopedi Fiqih Islam Empat Mazhab</div>
+    <div class="cl-cr">Karya <b>Fitri Salwa Hervanda &amp; Sahda Tsabita Khansa</b></div>
+  </div>
+  <div class="curtain" id="curtain"></div>
+</div>
+<script>
+
+const TOTAL_FRAMES = 195;
+const VID_FRAMES = new Array(TOTAL_FRAMES);
+window.preloadAssets = async function() {
+  const chunk = 24;
+  for (let i = 0; i < TOTAL_FRAMES; i += chunk) {
+    const batch = [];
+    for (let j = i; j < Math.min(TOTAL_FRAMES, i + chunk); j++) {
+      batch.push(new Promise((res) => {
+        const im = new Image();
+        im.onload = () => { VID_FRAMES[j] = im; res(); };
+        im.onerror = () => res();
+        im.src = `/frames/f_${String(j).padStart(4, '0')}.jpg`;
+      }));
+    }
+    await Promise.all(batch);
+  }
+};
+function drawVidFrame(canvasId, fidx) {
+  const cv = document.getElementById(canvasId);
+  if (!cv) return;
+  const ctx = cv.getContext('2d');
+  const idx = Math.max(0, Math.min(TOTAL_FRAMES - 1, fidx));
+  const im = VID_FRAMES[idx] || VID_FRAMES.find(Boolean);
+  if (im) ctx.drawImage(im, 0, 0, cv.width, cv.height);
+}
+
+
+const DUR = 6.50;
+function clamp(x, a = 0, b = 1) { return Math.max(a, Math.min(b, x)); }
+function prog(t, t0, t1) { return clamp((t - t0) / Math.max(1e-6, t1 - t0)); }
+function easeOutCubic(x) { return 1 - Math.pow(1 - clamp(x), 3); }
+function easeInOutCubic(x) {
+  x = clamp(x);
+  return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+}
+function easeOutBack(x) {
+  x = clamp(x);
+  const c1 = 1.70158, c3 = c1 + 1;
+  return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+}
+const el = id => document.getElementById(id);
+
+window.renderFrame = function(fidx, t) {
+  drawVidFrame('vidCv', fidx);
+  let cOp = 0;
+  if (t < 0.24) cOp = 1 - easeOutCubic(t / 0.24);
+  else if (t > 6.26) cOp = easeInOutCubic((t - 6.26) / 0.24);
+  el('curtain').style.opacity = cOp.toFixed(4);
+  el('topProgress').style.width = `${(clamp(t/DUR)*100).toFixed(2)}%`;
+
+  const wLock = easeInOutCubic(prog(t, 5.56, 5.88));
+  el('topbar').style.opacity = (easeOutCubic(prog(t,0.02,0.3)) * (1 - wLock)).toFixed(4);
+  el('split').style.opacity = (1 - wLock).toFixed(4);
+
+  const pIn = easeOutCubic(prog(t, 0.05, 0.55));
+  el('phoneShell').style.transform = `translateY(${((1-pIn)*36).toFixed(1)}px) rotateY(${(8 - pIn*3 + Math.sin(t*1.3)*1.6).toFixed(2)}deg)`;
+
+  const activeMz = Math.floor((t - 0.8) / 0.95) % 4;
+  [1,2,3,4].forEach((k, i) => {
+    el('mz' + k).classList.toggle('lit', t >= 0.8 && activeMz === i);
+  });
+
+  el('lockup').style.opacity = wLock.toFixed(4);
+  el('lockup').style.transform = `scale(${(0.94 + 0.06*easeOutCubic(prog(t,5.56,5.96))).toFixed(4)})`;
+};
+</script></body></html>

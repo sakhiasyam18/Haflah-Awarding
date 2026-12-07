@@ -1,0 +1,2027 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920, initial-scale=1.0" />
+<title>UKM ASC DAQ 2026 — Motion Showcase</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --font-sans: 'Plus Jakarta Sans', 'Segoe UI', 'Roboto', 'Segoe UI Emoji', sans-serif;
+    --font-display: 'Space Grotesk', 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+    --corp-blue: #155EEF;
+    --corp-blue-dark: #0B3E99;
+    --corp-blue-soft: #DBEAFE;
+    --corp-blue-tint: #EFF6FF;
+    --daq-emerald: #10B981;
+    --daq-gold: #F59E0B;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background: #040507;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+  }
+  #stage {
+    position: relative;
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+  }
+  .scene {
+    position: absolute;
+    inset: 0;
+    width: 1080px;
+    height: 1920px;
+    display: none;
+    overflow: hidden;
+  }
+
+  /* ---- ACT 1 BACKDROP ---- */
+  #act1-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 28%, #101622 0%, #050609 68%, #020203 100%);
+    display: block;
+  }
+  .slats {
+    position: absolute;
+    inset: -300px;
+    background: repeating-linear-gradient(
+      128deg,
+      rgba(255, 255, 255, 0.028) 0px,
+      rgba(255, 255, 255, 0.028) 72px,
+      transparent 72px,
+      transparent 175px
+    );
+    pointer-events: none;
+  }
+  .ambient-orb {
+    position: absolute;
+    border-radius: 999px;
+    pointer-events: none;
+  }
+
+  /* ---- SCENE 1 & 2: SEARCH BAR ---- */
+  #s-search {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #000000;
+  }
+  .search-pill {
+    position: relative;
+    height: 104px;
+    background: #FFFFFF;
+    border-radius: 52px;
+    display: flex;
+    align-items: center;
+    padding: 0 14px 0 38px;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255,255,255,0.14);
+    overflow: hidden;
+  }
+  .search-text-wrap {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .search-typed {
+    font-family: var(--font-display);
+    font-size: 36px;
+    font-weight: 700;
+    color: #0F172A;
+    letter-spacing: -0.02em;
+  }
+  .search-caret {
+    display: inline-block;
+    width: 3px;
+    height: 40px;
+    background: #155EEF;
+    margin-left: 4px;
+    border-radius: 2px;
+  }
+  .search-btn {
+    position: relative;
+    width: 78px;
+    height: 78px;
+    border-radius: 999px;
+    background: #111318;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .click-ripple {
+    position: absolute;
+    width: 78px;
+    height: 78px;
+    border-radius: 999px;
+    border: 4px solid #10B981;
+    pointer-events: none;
+  }
+  .mouse-cursor {
+    position: absolute;
+    width: 58px;
+    height: 58px;
+    pointer-events: none;
+    filter: drop-shadow(0 8px 16px rgba(0,0,0,0.55));
+    z-index: 40;
+  }
+
+  /* ---- SCENE 3: HERO REVEAL 3-TIER ---- */
+  #s-hero-dark {
+    padding: 58px 46px 52px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .strategy-card {
+    width: 100%;
+    height: 430px;
+    border-radius: 34px;
+    background: linear-gradient(135deg, #161922 0%, #0E1117 100%);
+    border: 1px solid rgba(255,255,255,0.1);
+    display: grid;
+    grid-template-columns: 1.02fr 1.18fr;
+    overflow: hidden;
+    box-shadow: 0 32px 80px rgba(0,0,0,0.6);
+  }
+  .strategy-left {
+    padding: 42px 36px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 18px;
+    background: radial-gradient(circle at 20% 20%, rgba(245, 158, 11, 0.14), transparent 70%);
+  }
+  .strategy-title {
+    font-family: var(--font-display);
+    font-size: 54px;
+    font-weight: 700;
+    color: #F8FAFC;
+    letter-spacing: -0.03em;
+  }
+  .strategy-desc {
+    font-size: 23px;
+    line-height: 1.45;
+    color: #94A3B8;
+  }
+  .strategy-pill {
+    align-self: flex-start;
+    padding: 12px 24px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #EA580C, #F59E0B);
+    color: #FFF;
+    font-weight: 700;
+    font-size: 20px;
+    letter-spacing: 0.02em;
+    box-shadow: 0 10px 24px rgba(234, 88, 12, 0.35);
+  }
+  .strategy-right {
+    position: relative;
+    overflow: hidden;
+    background: #0B1215;
+    border-left: 1px solid rgba(255,255,255,0.08);
+  }
+  .strategy-right img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: left center;
+  }
+  .strategy-badge {
+    position: absolute;
+    bottom: 18px;
+    left: 18px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: rgba(5, 7, 10, 0.82);
+    border: 1px solid rgba(255,255,255,0.18);
+    color: #E2E8F0;
+    font-size: 17px;
+    font-weight: 600;
+  }
+
+  .kinetic-mid {
+    position: relative;
+    height: 490px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .float-mini {
+    position: absolute;
+    width: 245px;
+    height: 185px;
+    border-radius: 22px;
+    overflow: hidden;
+    border: 2px solid rgba(245, 158, 11, 0.55);
+    box-shadow: 0 24px 55px rgba(0,0,0,0.75);
+    background: #0F172A;
+  }
+  .float-mini img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .float-mini .mini-lbl {
+    position: absolute;
+    bottom: 8px;
+    left: 10px;
+    padding: 4px 10px;
+    border-radius: 8px;
+    background: rgba(0,0,0,0.72);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .kinetic-text-box {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding: 28px 42px;
+    border-radius: 30px;
+    background: rgba(5, 6, 9, 0.86);
+    border: 1px solid rgba(255,255,255,0.12);
+  }
+  .kinetic-word {
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1.05;
+    color: #FFFFFF;
+  }
+  .kinetic-sub {
+    margin-top: 12px;
+    font-size: 22px;
+    font-weight: 600;
+    color: #34D399;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .projects-box {
+    width: 100%;
+    border-radius: 34px;
+    background: #0D1016;
+    border: 1px solid rgba(255,255,255,0.09);
+    padding: 26px 28px 28px;
+    box-shadow: 0 26px 70px rgba(0,0,0,0.65);
+  }
+  .projects-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+  }
+  .projects-head h3 {
+    font-family: var(--font-display);
+    font-size: 38px;
+    font-weight: 700;
+    color: #FFFFFF;
+  }
+  .projects-head span {
+    font-size: 19px;
+    font-weight: 600;
+    color: #94A3B8;
+  }
+  .projects-grid-6 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .proj-tile {
+    position: relative;
+    height: 252px;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #181C25;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+  .proj-tile img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .proj-tile-grad {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0,0,0,0.02) 32%, rgba(4,6,10,0.96) 100%);
+  }
+  .proj-tile-meta {
+    position: absolute;
+    bottom: 14px;
+    left: 14px;
+    right: 14px;
+  }
+  .proj-tile-name {
+    font-size: 21px;
+    font-weight: 800;
+    color: #FFFFFF;
+    line-height: 1.15;
+  }
+  .proj-tile-tag {
+    display: inline-block;
+    margin-top: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.14);
+    color: #E2E8F0;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  /* ---- SCENE 4: 3D ISOMETRIC ORBIT SHOWCASE ---- */
+  #s-iso-orbit {
+    perspective: 1800px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .iso-card-orbit {
+    width: 900px;
+    height: 1220px;
+    border-radius: 44px;
+    background: linear-gradient(160deg, #131720 0%, #090B0F 100%);
+    border: 2px solid rgba(255,255,255,0.12);
+    box-shadow: 0 55px 120px rgba(0,0,0,0.85), inset 0 1px 0 rgba(255,255,255,0.15);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transform-style: preserve-3d;
+  }
+  .orbit-ring-wrap {
+    position: relative;
+    width: 720px;
+    height: 720px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .orbit-svg {
+    position: absolute;
+    inset: 0;
+    width: 720px;
+    height: 720px;
+  }
+  .orbit-node {
+    position: absolute;
+    width: 126px;
+    height: 126px;
+    border-radius: 999px;
+    overflow: hidden;
+    border: 4px solid rgba(255,255,255,0.22);
+    background: #0F172A;
+    box-shadow: 0 14px 35px rgba(0,0,0,0.65);
+  }
+  .orbit-node.active {
+    border-color: #F97316;
+    box-shadow: 0 0 38px rgba(249, 115, 22, 0.7);
+  }
+  .orbit-node img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .orbit-center-preview {
+    width: 344px;
+    height: 214px;
+    border-radius: 26px;
+    overflow: hidden;
+    border: 3px solid rgba(255,255,255,0.26);
+    box-shadow: 0 28px 70px rgba(0,0,0,0.75);
+    z-index: 5;
+    background: #090D14;
+  }
+  .orbit-center-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .orbit-caption {
+    margin-top: 46px;
+    text-align: center;
+    padding: 0 56px;
+  }
+  .orbit-eyebrow {
+    font-size: 20px;
+    font-weight: 700;
+    color: #F97316;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .orbit-title {
+    margin-top: 12px;
+    font-family: var(--font-display);
+    font-size: 62px;
+    font-weight: 800;
+    color: #FFFFFF;
+    letter-spacing: -0.03em;
+  }
+  .orbit-sub {
+    margin-top: 10px;
+    font-size: 27px;
+    color: #94A3B8;
+    font-weight: 500;
+  }
+
+  /* ---- SCENE 5: 3D VALUE + MOBILE STRIP ---- */
+  #s-iso-bento-pair {
+    perspective: 1900px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 48px;
+    padding: 60px;
+  }
+  .iso-slab {
+    width: 920px;
+    border-radius: 40px;
+    background: linear-gradient(155deg, #151923 0%, #0A0C11 100%);
+    border: 1.5px solid rgba(255,255,255,0.12);
+    box-shadow: 0 42px 96px rgba(0,0,0,0.85);
+    padding: 46px;
+  }
+  .slab-head-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 28px;
+  }
+  .slab-big {
+    font-family: var(--font-display);
+    font-size: 66px;
+    font-weight: 800;
+    line-height: 1.02;
+    color: #FFFFFF;
+    letter-spacing: -0.03em;
+  }
+  .slab-big span { color: #34D399; }
+  .slab-right-copy {
+    font-size: 22px;
+    line-height: 1.48;
+    color: #94A3B8;
+    text-align: right;
+  }
+  .toggle-pill {
+    margin-top: 26px;
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 24px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    font-size: 21px;
+    font-weight: 700;
+    color: #E2E8F0;
+  }
+  .toggle-track {
+    width: 68px;
+    height: 36px;
+    border-radius: 999px;
+    background: #10B981;
+    padding: 4px;
+    display: flex;
+    justify-content: flex-end;
+  }
+  .toggle-dot {
+    width: 28px;
+    height: 28px;
+    border-radius: 999px;
+    background: #FFFFFF;
+  }
+  .pillar-3 {
+    margin-top: 32px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .pillar-card {
+    padding: 26px 22px;
+    border-radius: 24px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.09);
+  }
+  .pillar-icon {
+    width: 54px;
+    height: 54px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+  }
+  .pillar-title {
+    font-size: 23px;
+    font-weight: 800;
+    color: #FFFFFF;
+  }
+  .pillar-sub {
+    margin-top: 8px;
+    font-size: 18px;
+    color: #94A3B8;
+    line-height: 1.4;
+  }
+
+  .mobile-strip-window {
+    overflow: hidden;
+    margin-top: 24px;
+    border-radius: 24px;
+  }
+  .mobile-strip-track {
+    display: flex;
+    gap: 22px;
+    width: max-content;
+  }
+  .mobile-strip-item {
+    width: 270px;
+    height: 370px;
+    border-radius: 26px;
+    overflow: hidden;
+    position: relative;
+    border: 2px solid rgba(255,255,255,0.14);
+    background: #0F172A;
+    flex-shrink: 0;
+  }
+  .mobile-strip-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .mobile-strip-label {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 28px 18px 16px;
+    background: linear-gradient(180deg, transparent, rgba(0,0,0,0.9));
+    color: #fff;
+  }
+  .mobile-strip-label strong {
+    display: block;
+    font-size: 22px;
+    font-weight: 800;
+  }
+  .mobile-strip-label span {
+    font-size: 16px;
+    color: #34D399;
+    font-weight: 600;
+  }
+
+  /* ---- SCENE 6: 3D ISOMETRIC BENTO GRID WALL ---- */
+  #s-iso-wall {
+    perspective: 2000px;
+    overflow: hidden;
+  }
+  .bento-wall-3d {
+    position: absolute;
+    width: 1760px;
+    left: -340px;
+    top: -160px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: 310px;
+    gap: 28px;
+    transform-style: preserve-3d;
+  }
+  .bw-tile {
+    border-radius: 32px;
+    overflow: hidden;
+    background: #12151D;
+    border: 2px solid rgba(255,255,255,0.14);
+    box-shadow: 0 34px 70px rgba(0,0,0,0.75);
+    position: relative;
+  }
+  .bw-tile.span-2 { grid-column: span 2; }
+  .bw-tile.tall-2 { grid-row: span 2; }
+  .bw-tile img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .bw-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0,0,0,0.05) 40%, rgba(4,6,10,0.88) 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 24px 28px;
+  }
+  .bw-title {
+    font-family: var(--font-display);
+    font-size: 32px;
+    font-weight: 800;
+    color: #FFFFFF;
+  }
+  .bw-tag {
+    margin-top: 6px;
+    font-size: 19px;
+    color: #34D399;
+    font-weight: 600;
+  }
+  .bw-stat {
+    background: linear-gradient(135deg, #0D2F27 0%, #091827 100%);
+    padding: 34px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .bw-stat-num {
+    font-family: var(--font-display);
+    font-size: 86px;
+    font-weight: 800;
+    color: #FFFFFF;
+    line-height: 1;
+  }
+  .bw-stat-lbl {
+    margin-top: 12px;
+    font-size: 26px;
+    font-weight: 600;
+    color: #A7F3D0;
+  }
+
+  /* ---- WHITE WIPE ---- */
+  #flash-wipe {
+    position: absolute;
+    inset: 0;
+    background: #F4F7FB;
+    pointer-events: none;
+    z-index: 80;
+    display: none;
+  }
+
+  /* ---- ACT 2 BACKDROP (CLEAN LIGHT MODE 2D) ---- */
+  #act2-bg {
+    position: absolute;
+    inset: 0;
+    background: #F4F7FB;
+    display: none;
+  }
+  .light-circle {
+    position: absolute;
+    width: 980px;
+    height: 980px;
+    border-radius: 999px;
+    background: radial-gradient(circle, #E6EFFC 0%, #EDF3FC 55%, rgba(237,243,252,0) 74%);
+    left: 50%;
+    top: 52%;
+    transform: translate(-50%, -50%);
+  }
+  .corner-meta {
+    position: absolute;
+    top: 46px;
+    left: 52px;
+    right: 52px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 20px;
+    font-weight: 700;
+    color: #64748B;
+    letter-spacing: 0.04em;
+    z-index: 25;
+  }
+
+  /* ---- SCENE 7: LAUNCHING WEBSITE ---- */
+  #s-light-intro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px;
+  }
+  .launch-title {
+    font-family: var(--font-display);
+    font-size: 72px;
+    font-weight: 800;
+    color: #0F172A;
+    text-align: center;
+  }
+  .light-search-pill {
+    margin-top: 44px;
+    height: 96px;
+    border-radius: 48px;
+    background: #FFFFFF;
+    border: 2px solid #DBEAFE;
+    box-shadow: 0 22px 55px rgba(21, 94, 239, 0.12);
+    display: flex;
+    align-items: center;
+    padding: 0 36px;
+    gap: 20px;
+  }
+  .light-search-url {
+    font-family: var(--font-display);
+    font-size: 30px;
+    font-weight: 700;
+    color: #155EEF;
+  }
+
+  /* ---- SHARED 2D FLAT BROWSER CHROME ---- */
+  .flat-browser {
+    background: #FFFFFF;
+    border-radius: 28px;
+    border: 1.5px solid #DCE5F2;
+    box-shadow: 0 36px 90px rgba(15, 23, 42, 0.12);
+    overflow: hidden;
+  }
+  .fb-bar {
+    height: 60px;
+    background: #F8FAFC;
+    border-bottom: 1.5px solid #E2E8F0;
+    display: flex;
+    align-items: center;
+    padding: 0 24px;
+    gap: 20px;
+  }
+  .fb-dots {
+    display: flex;
+    gap: 10px;
+  }
+  .fb-dots span {
+    width: 14px;
+    height: 14px;
+    border-radius: 999px;
+  }
+  .fb-url {
+    flex: 1;
+    height: 36px;
+    border-radius: 10px;
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: 600;
+    color: #475569;
+  }
+
+  /* ---- SCENE 8: SLIDE-UP BROWSER HERO ---- */
+  #s-light-hero {
+    padding: 132px 44px 40px;
+  }
+  .hero-editorial-top {
+    text-align: center;
+    margin-bottom: 38px;
+  }
+  .hero-ed-badge {
+    display: inline-block;
+    padding: 10px 24px;
+    border-radius: 999px;
+    background: #DBEAFE;
+    color: #155EEF;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+  }
+  .hero-ed-h1 {
+    margin-top: 22px;
+    font-family: var(--font-display);
+    font-size: 62px;
+    font-weight: 800;
+    line-height: 1.08;
+    color: #0F172A;
+    letter-spacing: -0.03em;
+  }
+  .hero-ed-sub {
+    margin-top: 14px;
+    font-size: 26px;
+    font-weight: 600;
+    color: #475569;
+  }
+
+  .daq-site-nav {
+    padding: 20px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #EEF2F7;
+  }
+  .daq-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 800;
+    color: #0F172A;
+  }
+  .daq-nav-cta {
+    padding: 10px 22px;
+    border-radius: 12px;
+    background: #155EEF;
+    color: #fff;
+    font-size: 18px;
+    font-weight: 700;
+  }
+  .daq-hero-blue {
+    margin: 22px 26px;
+    border-radius: 26px;
+    background: linear-gradient(135deg, #0D47A1 0%, #155EEF 55%, #3B82F6 100%);
+    padding: 36px 34px;
+    display: grid;
+    grid-template-columns: 1.35fr 0.85fr;
+    gap: 20px;
+    align-items: center;
+    color: #FFFFFF;
+    position: relative;
+    overflow: hidden;
+  }
+  .daq-hero-blue h2 {
+    font-family: var(--font-display);
+    font-size: 42px;
+    font-weight: 800;
+    line-height: 1.12;
+  }
+  .daq-hero-blue .ig-pill {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.18);
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+  .daq-sched-list {
+    margin-top: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 20px;
+    font-weight: 600;
+    color: #EFF6FF;
+  }
+  .daq-hero-btn {
+    margin-top: 22px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 28px;
+    border-radius: 14px;
+    background: #FFFFFF;
+    color: #0B3E99;
+    font-size: 22px;
+    font-weight: 800;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.22);
+  }
+  .daq-contact-strip {
+    margin: 0 26px 24px;
+    padding: 22px 26px;
+    border-radius: 20px;
+    background: #F8FAFC;
+    border: 1.5px solid #E2E8F0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .cp-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .cp-pill {
+    flex: 1;
+    padding: 14px 18px;
+    border-radius: 14px;
+    background: #EFF6FF;
+    border: 1px solid #BFDBFE;
+    color: #0B3E99;
+    font-size: 20px;
+    font-weight: 700;
+    text-align: center;
+  }
+  .addr-txt {
+    font-size: 18px;
+    line-height: 1.45;
+    color: #475569;
+    font-weight: 600;
+  }
+  .real-portal-thumb {
+    margin: 0 26px 26px;
+    height: 245px;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1.5px solid #DBEAFE;
+    position: relative;
+  }
+  .real-portal-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+  }
+
+  /* ---- SCENE 9: PARALLAX CARD STACKING ---- */
+  #s-parallax {
+    padding: 110px 42px;
+  }
+  .parallax-title {
+    text-align: center;
+    font-family: var(--font-display);
+    font-size: 46px;
+    font-weight: 800;
+    color: #0F172A;
+    margin-bottom: 38px;
+  }
+  .parallax-stage {
+    position: relative;
+    width: 996px;
+    height: 1520px;
+  }
+  .para-layer {
+    position: absolute;
+    width: 910px;
+  }
+
+  /* ---- SCENE 10: SPLIT-SCREEN EDITORIAL + PUSAT LAYANAN ---- */
+  #s-split {
+    padding: 130px 42px 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .split-wrap {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 28px;
+    align-items: stretch;
+  }
+  .split-left-card {
+    background: #FFFFFF;
+    border-radius: 32px;
+    border: 1.5px solid #DCE5F2;
+    box-shadow: 0 30px 70px rgba(15, 23, 42, 0.09);
+    padding: 56px 38px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .split-right-card {
+    background: #FFFFFF;
+    border-radius: 32px;
+    border: 1.5px solid #DCE5F2;
+    box-shadow: 0 30px 70px rgba(15, 23, 42, 0.11);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .service-grid-6 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    padding: 24px 26px 28px;
+  }
+  .svc-box {
+    padding: 20px 18px;
+    border-radius: 18px;
+    background: #F8FAFC;
+    border: 1.5px solid #E2E8F0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .svc-num {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: #DBEAFE;
+    color: #155EEF;
+    font-weight: 800;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .svc-name {
+    font-size: 20px;
+    font-weight: 800;
+    color: #0F172A;
+    line-height: 1.25;
+  }
+  .svc-desc {
+    font-size: 16px;
+    color: #64748B;
+    line-height: 1.35;
+  }
+
+  /* ---- SCENE 11: 2D TABLET & LAPTOP SHOWCASE ---- */
+  #s-devices {
+    padding: 130px 44px 70px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .tablet-frame {
+    width: 920px;
+    background: #0F172A;
+    border-radius: 40px;
+    padding: 24px;
+    box-shadow: 0 42px 96px rgba(15, 23, 42, 0.22);
+    border: 4px solid #334155;
+  }
+  .tablet-screen {
+    width: 100%;
+    height: 410px;
+    border-radius: 22px;
+    overflow: hidden;
+    background: #FFFFFF;
+    position: relative;
+  }
+  .laptop-wrap {
+    width: 980px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .laptop-lid {
+    width: 910px;
+    background: #0F172A;
+    border-radius: 28px 28px 8px 8px;
+    padding: 24px 24px 20px;
+    border: 3px solid #334155;
+    box-shadow: 0 36px 80px rgba(15, 23, 42, 0.2);
+  }
+  .laptop-screen {
+    background: #FFFFFF;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .laptop-base {
+    width: 1000px;
+    height: 28px;
+    background: linear-gradient(180deg, #CBD5E1 0%, #94A3B8 100%);
+    border-radius: 4px 4px 18px 18px;
+    position: relative;
+  }
+  .laptop-notch {
+    width: 130px;
+    height: 8px;
+    background: #64748B;
+    border-radius: 0 0 8px 8px;
+    margin: 0 auto;
+  }
+
+  /* ---- SCENE 12: CLOSING CTA & BRAND LOCKUP ---- */
+  #s-closing {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- ACT 1 DARK BACKDROP -->
+  <div id="act1-bg">
+    <div class="slats" id="act1-slats"></div>
+    <div class="ambient-orb" style="width:820px;height:820px;background:radial-gradient(circle, rgba(16,185,129,0.14) 0%, transparent 65%);top:-40px;left:-260px;"></div>
+    <div class="ambient-orb" style="width:760px;height:760px;background:radial-gradient(circle, rgba(245,158,11,0.11) 0%, transparent 65%);bottom:40px;right:-260px;"></div>
+  </div>
+
+  <!-- SCENE 1 & 2: SEARCH BAR -->
+  <div id="s-search" class="scene">
+    <div class="search-pill" id="search-pill" style="width:104px;">
+      <div class="search-text-wrap" id="search-text-wrap" style="opacity:0;">
+        <span class="search-typed" id="search-typed"></span>
+        <span class="search-caret" id="search-caret"></span>
+      </div>
+      <div class="search-btn" id="search-btn">
+        <div class="click-ripple" id="click-ripple" style="opacity:0;"></div>
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="7.5"></circle>
+          <path d="M20 20l-3.8-3.8"></path>
+        </svg>
+      </div>
+    </div>
+    <svg class="mouse-cursor" id="mouse-cursor" viewBox="0 0 32 32" style="opacity:0;">
+      <path d="M7 3L25 16L16.5 18.2L21 27.5L17.2 29.2L12.7 19.8L6.5 24.5Z" fill="#111827" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round"/>
+    </svg>
+  </div>
+
+  <!-- SCENE 3: 3-TIER HERO REVEAL -->
+  <div id="s-hero-dark" class="scene">
+    <div class="strategy-card" id="hero-strategy">
+      <div class="strategy-left">
+        <div class="strategy-title">Strategy</div>
+        <div class="strategy-desc">Menyatukan tadabbur Al-Qur'an dengan rekayasa desain digital berdampak nyata.</div>
+        <div class="strategy-pill">UKM ASC UM • 2026</div>
+      </div>
+      <div class="strategy-right">
+        <img data-clip="pembinaan_daq" data-offset="0" src="" alt="Pembinaan DAQ" />
+        <div class="strategy-badge">Portal Pembinaan DAQ</div>
+      </div>
+    </div>
+
+    <div class="kinetic-mid" id="hero-mid">
+      <div class="float-mini" id="fm-1" style="top:14px;left:18px;transform:rotate(-8deg);">
+        <img data-clip="khatin" data-offset="20" src="" alt="KHATIN-AI" />
+        <div class="mini-lbl">KHATIN - AI</div>
+      </div>
+      <div class="float-mini" id="fm-2" style="top:24px;right:18px;transform:rotate(9deg);border-color:rgba(16,185,129,0.65);">
+        <img data-clip="tartilens" data-offset="35" src="" alt="TARTILENS" />
+        <div class="mini-lbl">TARTILENS</div>
+      </div>
+      <div class="float-mini" id="fm-3" style="bottom:8px;right:86px;transform:rotate(-5deg);border-color:rgba(59,130,246,0.65);">
+        <img data-clip="learningquran" data-offset="15" src="" alt="Learning Qur'an" />
+        <div class="mini-lbl">Learning Qur'an</div>
+      </div>
+
+      <div class="kinetic-text-box" id="kinetic-box">
+        <div class="kinetic-word" id="kinetic-word" style="font-size:66px;">Recap ide ide DAQ</div>
+        <div class="kinetic-sub" id="kinetic-sub">UKM ASC UM • KARYA DIGITAL</div>
+      </div>
+    </div>
+
+    <div class="projects-box" id="hero-projects">
+      <div class="projects-head">
+        <h3>Projects</h3>
+        <span>9+ Web & Mobile Apps</span>
+      </div>
+      <div class="projects-grid-6">
+        <div class="proj-tile">
+          <img data-clip="almumtazah" data-offset="15" src="" />
+          <div class="proj-tile-grad"></div>
+          <div class="proj-tile-meta"><div class="proj-tile-name">Al Mumtazah</div><span class="proj-tile-tag">Web Qur'an</span></div>
+        </div>
+        <div class="proj-tile">
+          <img data-clip="hifzflow" data-offset="20" src="" />
+          <div class="proj-tile-grad"></div>
+          <div class="proj-tile-meta"><div class="proj-tile-name">HIFZFLOW</div><span class="proj-tile-tag">Adaptive Hifz</span></div>
+        </div>
+        <div class="proj-tile">
+          <img data-clip="baitul" data-offset="10" src="" />
+          <div class="proj-tile-grad"></div>
+          <div class="proj-tile-meta"><div class="proj-tile-name">Baitul Amanah</div><span class="proj-tile-tag">Web Finance</span></div>
+        </div>
+        <div class="proj-tile">
+          <img data-clip="fiqihpedia" data-offset="40" src="" />
+          <div class="proj-tile-grad"></div>
+          <div class="proj-tile-meta"><div class="proj-tile-name">FiqihPedia</div><span class="proj-tile-tag">4 Mazhab App</span></div>
+        </div>
+        <div class="proj-tile">
+          <img data-clip="atsar" data-offset="30" src="" />
+          <div class="proj-tile-grad"></div>
+          <div class="proj-tile-meta"><div class="proj-tile-name">Atsar</div><span class="proj-tile-tag">Wakaf Digital</span></div>
+        </div>
+        <div class="proj-tile">
+          <img data-clip="rizcycle" data-offset="25" src="" />
+          <div class="proj-tile-grad"></div>
+          <div class="proj-tile-meta"><div class="proj-tile-name">Rizcycle</div><span class="proj-tile-tag">AI Eco App</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENE 4: 3D ISOMETRIC ORBIT SHOWCASE -->
+  <div id="s-iso-orbit" class="scene">
+    <div class="iso-card-orbit" id="iso-card-orbit">
+      <div class="orbit-ring-wrap">
+        <svg class="orbit-svg" viewBox="0 0 720 720">
+          <circle cx="360" cy="360" r="285" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="3" />
+          <circle cx="360" cy="360" r="285" fill="none" stroke="#F97316" stroke-width="5" stroke-dasharray="310 1480" stroke-linecap="round" id="orbit-arc" />
+        </svg>
+        <div class="orbit-center-preview">
+          <img id="orbit-center-img" data-clip="almumtazah" data-offset="0" src="" />
+        </div>
+        <div class="orbit-node" id="on-0"><img data-clip="almumtazah" data-offset="40" src="" /></div>
+        <div class="orbit-node" id="on-1"><img data-clip="hifzflow" data-offset="40" src="" /></div>
+        <div class="orbit-node" id="on-2"><img data-clip="baitul" data-offset="20" src="" /></div>
+        <div class="orbit-node" id="on-3"><img data-clip="fiqihpedia" data-offset="50" src="" /></div>
+        <div class="orbit-node" id="on-4"><img data-clip="tartilens" data-offset="45" src="" /></div>
+        <div class="orbit-node" id="on-5"><img data-clip="khatin" data-offset="30" src="" /></div>
+      </div>
+      <div class="orbit-caption">
+        <div class="orbit-eyebrow" id="orbit-eyebrow">WEB SHOWCASE • 01 / 03</div>
+        <div class="orbit-title" id="orbit-title">Al Mumtazah</div>
+        <div class="orbit-sub" id="orbit-sub">Pembelajaran Al-Qur'an Interaktif & Tajwid</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENE 5: 3D VALUE + MOBILE STRIP -->
+  <div id="s-iso-bento-pair" class="scene">
+    <div class="iso-slab" id="slab-top">
+      <div class="slab-head-row">
+        <div>
+          <div class="slab-big">+ INOVASI<br/><span>+ SYIAR</span></div>
+          <div class="toggle-pill">
+            <span>DAQ 2026 Showcase</span>
+            <div class="toggle-track"><div class="toggle-dot"></div></div>
+          </div>
+        </div>
+        <div class="slab-right-copy">
+          Karya kreatif digital<br/>
+          Berlandaskan nilai Qur'ani<br/>
+          Siap bersaing di MTQMN &amp; masyarakat.
+        </div>
+      </div>
+      <div class="pillar-3">
+        <div class="pillar-card">
+          <div class="pillar-icon" style="background:rgba(249,115,22,0.18);border:1px solid rgba(249,115,22,0.4);">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FB923C" stroke-width="2.2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 20h8M12 18v2"/></svg>
+          </div>
+          <div class="pillar-title">Web Interaktif</div>
+          <div class="pillar-sub">Al Mumtazah, HIFZFLOW, Baitul Amanah</div>
+        </div>
+        <div class="pillar-card">
+          <div class="pillar-icon" style="background:rgba(16,185,129,0.18);border:1px solid rgba(16,185,129,0.4);">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2.2"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>
+          </div>
+          <div class="pillar-title">AI &amp; Scanner</div>
+          <div class="pillar-sub">TARTILENS, KHATIN-AI &amp; Rizcycle</div>
+        </div>
+        <div class="pillar-card">
+          <div class="pillar-icon" style="background:rgba(59,130,246,0.18);border:1px solid rgba(59,130,246,0.4);">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#60A5FA" stroke-width="2.2"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/></svg>
+          </div>
+          <div class="pillar-title">Mobile Edukasi</div>
+          <div class="pillar-sub">FiqihPedia, Learning Qur'an &amp; Atsar</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="iso-slab" id="slab-bottom" style="padding:36px 40px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div style="font-family:var(--font-display);font-size:34px;font-weight:800;color:#fff;">Mobile App Highlights</div>
+        <div style="font-size:20px;font-weight:700;color:#34D399;">6+ Apps Built</div>
+      </div>
+      <div class="mobile-strip-window">
+        <div class="mobile-strip-track" id="mobile-strip-track">
+          <div class="mobile-strip-item"><img data-clip="fiqihpedia" data-offset="15" src="" /><div class="mobile-strip-label"><strong>FiqihPedia</strong><span>Fiqih 4 Mazhab</span></div></div>
+          <div class="mobile-strip-item"><img data-clip="khatin" data-offset="10" src="" /><div class="mobile-strip-label"><strong>KHATIN - AI</strong><span>Khot Naskhi AI</span></div></div>
+          <div class="mobile-strip-item"><img data-clip="tartilens" data-offset="20" src="" /><div class="mobile-strip-label"><strong>TARTILENS</strong><span>Pemindai Ayat</span></div></div>
+          <div class="mobile-strip-item"><img data-clip="learningquran" data-offset="15" src="" /><div class="mobile-strip-label"><strong>Learning Qur'an</strong><span>Menulis Hijaiyah</span></div></div>
+          <div class="mobile-strip-item"><img data-clip="atsar" data-offset="15" src="" /><div class="mobile-strip-label"><strong>Atsar</strong><span>Wakaf Transparan</span></div></div>
+          <div class="mobile-strip-item"><img data-clip="rizcycle" data-offset="20" src="" /><div class="mobile-strip-label"><strong>Rizcycle</strong><span>AI Eco Scanner</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENE 6: 3D ISOMETRIC BENTO WALL -->
+  <div id="s-iso-wall" class="scene">
+    <div class="bento-wall-3d" id="bento-wall-3d">
+      <div class="bw-tile span-2"><img data-clip="almumtazah" data-offset="30" src="" /><div class="bw-overlay"><div class="bw-title">Al Mumtazah</div><div class="bw-tag">Web Pembelajaran Al-Qur'an Interaktif</div></div></div>
+      <div class="bw-tile bw-stat"><div class="bw-stat-num">9+</div><div class="bw-stat-lbl">Web &amp; Mobile Apps<br/>Periode 2026</div></div>
+      <div class="bw-tile"><img data-clip="khatin" data-offset="45" src="" /><div class="bw-overlay"><div class="bw-title">KHATIN - AI</div><div class="bw-tag">Kaligrafi AI</div></div></div>
+
+      <div class="bw-tile"><img data-clip="fiqihpedia" data-offset="55" src="" /><div class="bw-overlay"><div class="bw-title">FiqihPedia</div><div class="bw-tag">Fiqih &amp; Qur'an</div></div></div>
+      <div class="bw-tile span-2"><img data-clip="hifzflow" data-offset="50" src="" /><div class="bw-overlay"><div class="bw-title">HIFZFLOW</div><div class="bw-tag">Adaptive Qur'an Memorization</div></div></div>
+      <div class="bw-tile"><img data-clip="tartilens" data-offset="50" src="" /><div class="bw-overlay"><div class="bw-title">TARTILENS</div><div class="bw-tag">Scan &amp; Tajwid</div></div></div>
+
+      <div class="bw-tile span-2"><img data-clip="baitul" data-offset="25" src="" /><div class="bw-overlay"><div class="bw-title">Baitul Amanah</div><div class="bw-tag">Kelola Keuangan Keluarga Islami</div></div></div>
+      <div class="bw-tile"><img data-clip="atsar" data-offset="45" src="" /><div class="bw-overlay"><div class="bw-title">Atsar</div><div class="bw-tag">Wakaf Digital</div></div></div>
+      <div class="bw-tile"><img data-clip="learningquran" data-offset="40" src="" /><div class="bw-overlay"><div class="bw-title">Learning Qur'an</div><div class="bw-tag">Hijaiyah Anak</div></div></div>
+
+      <div class="bw-tile bw-stat" style="background:linear-gradient(135deg,#0B3E99,#155EEF);"><div class="bw-stat-num" style="font-size:56px;">DAQ</div><div class="bw-stat-lbl" style="color:#DBEAFE;">UKM ASC UM<br/>Recap 2026</div></div>
+      <div class="bw-tile span-2"><img data-clip="pembinaan_daq" data-offset="10" src="" /><div class="bw-overlay"><div class="bw-title">Portal Pembinaan DAQ</div><div class="bw-tag">Presensi QR, Evaluasi &amp; Sertifikat</div></div></div>
+      <div class="bw-tile"><img data-clip="rizcycle" data-offset="35" src="" /><div class="bw-overlay"><div class="bw-title">Rizcycle</div><div class="bw-tag">AI Waste Scanner</div></div></div>
+    </div>
+  </div>
+
+  <!-- FLASH WIPE INTO ACT 2 -->
+  <div id="flash-wipe"></div>
+
+  <!-- ACT 2 LIGHT BACKDROP -->
+  <div id="act2-bg">
+    <div class="light-circle"></div>
+    <div class="corner-meta">
+      <span>Web Design • Minimalist Launch</span>
+      <span>@daq_asc_um • 2026</span>
+    </div>
+  </div>
+
+  <!-- SCENE 7: LAUNCHING WEBSITE INTRO -->
+  <div id="s-light-intro" class="scene">
+    <div class="launch-title" id="launch-title">LAUNCHING WEBSITE</div>
+    <div class="light-search-pill" id="light-search-pill" style="width:760px;">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#155EEF" stroke-width="2.5"><circle cx="11" cy="11" r="7.5"/><path d="M20 20l-3.8-3.8"/></svg>
+      <div class="light-search-url" id="light-search-url"></div>
+    </div>
+  </div>
+
+  <!-- SCENE 8: SLIDE-UP BROWSER HERO -->
+  <div id="s-light-hero" class="scene">
+    <div class="hero-editorial-top" id="hero-ed-top">
+      <div class="hero-ed-badge">OFFICIAL LAUNCH • @daq_asc_um</div>
+      <div class="hero-ed-h1">Satu Portal Karya &amp;<br/>Pembinaan Digital</div>
+      <div class="hero-ed-sub">UKM ASC Universitas Negeri Malang • 2026</div>
+    </div>
+
+    <div class="flat-browser" id="hero-browser">
+      <div class="fb-bar">
+        <div class="fb-dots"><span style="background:#EF4444;"></span><span style="background:#F59E0B;"></span><span style="background:#10B981;"></span></div>
+        <div class="fb-url">portal.daq-asc-um.id / @daq_asc_um</div>
+      </div>
+
+      <div class="daq-site-nav">
+        <div class="daq-brand">
+          <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
+            <rect width="36" height="36" rx="10" fill="#155EEF"/>
+            <path d="M18 7C14 11 11 15 11 19.5V27H25V19.5C25 15 22 11 18 7Z" fill="#FFFFFF" opacity="0.92"/>
+            <path d="M15 20L18 17L21 20" stroke="#155EEF" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+          <span>Pembinaan DAQ UKM ASC UM 2026</span>
+        </div>
+        <div class="daq-nav-cta">Daftar</div>
+      </div>
+
+      <div class="daq-hero-blue">
+        <div>
+          <span class="ig-pill">@daq_asc_um • Official Website</span>
+          <h2>Pembinaan DAQ<br/>UKM ASC UM 2026</h2>
+          <div class="daq-sched-list">
+            <div>📢 Pembinaan Rutin</div>
+            <div>🗓️ Hari Rabu &amp; Jumat</div>
+            <div>📍 Masjid Al-Hikmah UM</div>
+            <div>🕰️ 15.45—17.00 WIB</div>
+          </div>
+          <div class="daq-hero-btn" id="hero-cta-btn">Pembinaan Rutin &rarr;</div>
+        </div>
+        <!-- Flat Vector Mascot Illustration -->
+        <div style="display:flex;align-items:center;justify-content:center;">
+          <svg width="260" height="290" viewBox="0 0 240 270" fill="none">
+            <circle cx="120" cy="145" r="102" fill="rgba(255,255,255,0.14)"/>
+            <!-- Torso hoodie corporate blue -->
+            <path d="M58 248C58 196 86 172 120 172C154 172 182 196 182 248H58Z" fill="#DBEAFE"/>
+            <path d="M84 176L120 202L156 176" stroke="#155EEF" stroke-width="6" stroke-linecap="round"/>
+            <!-- Head -->
+            <circle cx="120" cy="112" r="46" fill="#FDE6C4"/>
+            <!-- Peci / Kopiah corporate navy -->
+            <path d="M76 96C78 64 96 52 120 52C144 52 162 64 164 96H76Z" fill="#0B3E99"/>
+            <rect x="76" y="88" width="88" height="10" rx="4" fill="#60A5FA"/>
+            <!-- Eyes & Smile -->
+            <circle cx="104" cy="114" r="5" fill="#0F172A"/>
+            <circle cx="136" cy="114" r="5" fill="#0F172A"/>
+            <path d="M108 130C114 137 126 137 132 130" stroke="#0F172A" stroke-width="4" stroke-linecap="round"/>
+            <!-- Laptop / Tablet in hands -->
+            <rect x="64" y="196" width="112" height="62" rx="12" fill="#0F172A" stroke="#93C5FD" stroke-width="4"/>
+            <circle cx="120" cy="227" r="10" fill="#3B82F6"/>
+            <path d="M114 227L118 231L127 222" stroke="#FFF" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="daq-contact-strip">
+        <div class="cp-row">
+          <div class="cp-pill">📞 085601182182 (Nabila)</div>
+          <div class="cp-pill">📞 085895225116 (Citra)</div>
+        </div>
+        <div class="addr-txt">📍 Kompleks Masjid Al-Hikmah Universitas Negeri Malang, Jl. Semarang No. 5 Sumbersari, Malang 65145</div>
+      </div>
+
+      <div class="real-portal-thumb">
+        <img data-clip="pembinaan_daq" data-offset="0" src="" />
+        <div style="position:absolute;bottom:14px;right:14px;padding:8px 16px;border-radius:10px;background:#155EEF;color:#fff;font-size:17px;font-weight:700;">Live Portal Preview</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENE 9: PARALLAX CARD STACKING -->
+  <div id="s-parallax" class="scene">
+    <div class="parallax-title" id="para-title">Kementerian, Pusat Layanan &amp; Proker</div>
+    <div class="parallax-stage">
+      <!-- BACK LAYER: PROKER UNGGULAN & KARYA WEB -->
+      <div class="flat-browser para-layer" id="para-back" style="left:78px;top:40px;z-index:2;">
+        <div class="fb-bar">
+          <div class="fb-dots"><span style="background:#EF4444;"></span><span style="background:#F59E0B;"></span><span style="background:#10B981;"></span></div>
+          <div class="fb-url">portal.daq-asc-um.id/proker-unggulan</div>
+        </div>
+        <div style="padding:32px;background:linear-gradient(135deg,#0B3E99 0%,#155EEF 100%);color:#fff;">
+          <div style="font-size:18px;font-weight:700;letter-spacing:0.1em;color:#93C5FD;">FILE WEB • PROKER UNGGULAN</div>
+          <div style="font-family:var(--font-display);font-size:44px;font-weight:800;margin-top:8px;">Proker Unggulan &amp; Karya Web</div>
+          <div style="font-size:20px;color:#DBEAFE;margin-top:6px;">Daftar program kerja serta rilisan aplikasi digital UKM ASC DAQ 2026</div>
+        </div>
+        <div style="padding:26px 28px;display:flex;flex-direction:column;gap:18px;">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+            <div style="border-radius:18px;overflow:hidden;border:1.5px solid #DBEAFE;background:#F8FAFC;">
+              <img data-clip="almumtazah" data-offset="45" src="" style="width:100%;height:190px;object-fit:cover;"/>
+              <div style="padding:14px 16px;"><strong style="font-size:21px;color:#0F172A;">Al Mumtazah</strong><div style="font-size:16px;color:#155EEF;font-weight:600;">Pembelajaran Al-Qur'an Web</div></div>
+            </div>
+            <div style="border-radius:18px;overflow:hidden;border:1.5px solid #DBEAFE;background:#F8FAFC;">
+              <img data-clip="hifzflow" data-offset="60" src="" style="width:100%;height:190px;object-fit:cover;"/>
+              <div style="padding:14px 16px;"><strong style="font-size:21px;color:#0F172A;">HIFZFLOW</strong><div style="font-size:16px;color:#155EEF;font-weight:600;">Adaptive Qur'an Memorization</div></div>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1.1fr 0.9fr;gap:16px;">
+            <div style="border-radius:18px;overflow:hidden;border:1.5px solid #DBEAFE;background:#F8FAFC;">
+              <img data-clip="baitul" data-offset="30" src="" style="width:100%;height:190px;object-fit:cover;"/>
+              <div style="padding:14px 16px;"><strong style="font-size:21px;color:#0F172A;">Baitul Amanah</strong><div style="font-size:16px;color:#155EEF;font-weight:600;">Kelola Keuangan Keluarga Islami</div></div>
+            </div>
+            <div style="border-radius:18px;background:#EFF6FF;border:1.5px solid #BFDBFE;padding:20px;display:flex;flex-direction:column;justify-content:center;gap:10px;">
+              <div style="font-size:19px;font-weight:800;color:#0B3E99;">📌 Program Rutin DAQ</div>
+              <div style="font-size:17px;color:#1E3A8A;">• Pelatihan Web &amp; Mobile Dev</div>
+              <div style="font-size:17px;color:#1E3A8A;">• Klinik Desain UI/UX &amp; AI</div>
+              <div style="font-size:17px;color:#1E3A8A;">• Inkubasi Tim MTQMN DAQ</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FRONT LAYER: KEMENTERIAN & PUSAT LAYANAN -->
+      <div class="flat-browser para-layer" id="para-front" style="left:8px;top:240px;z-index:5;">
+        <div class="fb-bar">
+          <div class="fb-dots"><span style="background:#EF4444;"></span><span style="background:#F59E0B;"></span><span style="background:#10B981;"></span></div>
+          <div class="fb-url">portal.daq-asc-um.id/layanan</div>
+        </div>
+        <div style="padding:32px;display:grid;grid-template-columns:1.15fr 0.85fr;gap:22px;align-items:center;">
+          <div>
+            <span style="display:inline-block;padding:6px 14px;border-radius:999px;background:#DBEAFE;color:#155EEF;font-size:16px;font-weight:800;">BIDANG PEMBINAAN DAQ</span>
+            <div style="font-family:var(--font-display);font-size:38px;font-weight:800;color:#0F172A;margin-top:12px;">Kementerian &amp;<br/>Pusat Layanan</div>
+            <div style="font-size:19px;color:#475569;margin-top:10px;line-height:1.45;">Pusat informasi pembinaan, presensi digital, serta showcase karya teknologi mahasiswa UM.</div>
+            <div style="margin-top:18px;display:flex;gap:12px;">
+              <span style="padding:10px 18px;border-radius:12px;background:#155EEF;color:#fff;font-size:17px;font-weight:700;">Pusat Layanan</span>
+              <span style="padding:10px 18px;border-radius:12px;background:#EFF6FF;color:#155EEF;font-size:17px;font-weight:700;">Proker Unggulan</span>
+            </div>
+          </div>
+          <div style="border-radius:22px;background:#EFF6FF;padding:24px;display:flex;flex-direction:column;align-items:center;">
+            <svg width="170" height="170" viewBox="0 0 180 180" fill="none">
+              <rect x="44" y="18" width="92" height="146" rx="22" fill="#0F172A"/>
+              <rect x="52" y="28" width="76" height="126" rx="14" fill="#FFFFFF"/>
+              <circle cx="90" cy="76" r="22" fill="#DBEAFE"/>
+              <path d="M90 60C83 66 79 72 79 79V88H101V79C101 72 97 66 90 60Z" fill="#155EEF"/>
+              <rect x="64" y="108" width="52" height="10" rx="5" fill="#93C5FD"/>
+              <rect x="70" y="126" width="40" height="14" rx="7" fill="#155EEF"/>
+            </svg>
+            <div style="margin-top:10px;font-size:16px;font-weight:800;color:#0B3E99;">daq_asc_um Portal</div>
+          </div>
+        </div>
+        <div style="padding:0 32px 28px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;">
+          <div style="padding:16px;border-radius:16px;background:#F8FAFC;border:1px solid #E2E8F0;font-size:17px;font-weight:700;color:#0F172A;">📢 Pembinaan Rutin</div>
+          <div style="padding:16px;border-radius:16px;background:#F8FAFC;border:1px solid #E2E8F0;font-size:17px;font-weight:700;color:#0F172A;">🗓️ Rabu &amp; Jumat</div>
+          <div style="padding:16px;border-radius:16px;background:#F8FAFC;border:1px solid #E2E8F0;font-size:17px;font-weight:700;color:#0F172A;">🕰️ 15.45—17.00 WIB</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENE 10: EDITORIAL SPLIT-SCREEN + PUSAT LAYANAN -->
+  <div id="s-split" class="scene">
+    <div class="split-wrap">
+      <!-- Left Editorial Typography Card with Line Draw -->
+      <div class="split-left-card" id="split-left">
+        <svg width="280" height="24" viewBox="0 0 280 24" style="margin-bottom:34px;">
+          <line id="split-line-draw" x1="0" y1="12" x2="260" y2="12" stroke="#155EEF" stroke-width="4" stroke-linecap="round" stroke-dasharray="260" stroke-dashoffset="260" />
+        </svg>
+        <div id="split-txt-1" style="font-family:var(--font-display);font-size:40px;font-weight:800;color:#0F172A;line-height:1.18;">📢 Pembinaan<br/>Rutin 📢</div>
+        <div id="split-txt-2" style="margin-top:34px;display:flex;flex-direction:column;gap:20px;font-size:23px;font-weight:700;color:#1E293B;">
+          <div style="padding:16px 20px;border-radius:16px;background:#EFF6FF;border-left:5px solid #155EEF;">🗓️ Hari Rabu &amp; Jumat</div>
+          <div style="padding:16px 20px;border-radius:16px;background:#EFF6FF;border-left:5px solid #155EEF;">📍 Masjid Al-Hikmah UM</div>
+          <div style="padding:16px 20px;border-radius:16px;background:#EFF6FF;border-left:5px solid #155EEF;">🕰️ 15.45—17.00 WIB</div>
+        </div>
+        <div id="split-txt-3" style="margin-top:36px;padding-top:24px;border-top:1.5px solid #E2E8F0;font-size:19px;font-weight:700;color:#475569;line-height:1.6;">
+          📞 085601182182 (Nabila)<br/>
+          📞 085895225116 (Citra)<br/>
+          <span style="color:#155EEF;">@daq_asc_um</span>
+        </div>
+      </div>
+
+      <!-- Right Pusat Layanan Card with Blue Building Vector + 6 Service Boxes -->
+      <div class="split-right-card" id="split-right">
+        <div class="fb-bar">
+          <div class="fb-dots"><span style="background:#EF4444;"></span><span style="background:#F59E0B;"></span><span style="background:#10B981;"></span></div>
+          <div class="fb-url">Pusat Layanan — DAQ UM</div>
+        </div>
+        <!-- Corporate Blue Building & Masjid Illustration Header -->
+        <div style="padding:28px 26px 18px;background:linear-gradient(180deg,#EFF6FF 0%,#FFFFFF 100%);display:flex;align-items:center;justify-content:space-between;gap:14px;">
+          <div>
+            <div style="font-size:15px;font-weight:800;color:#155EEF;letter-spacing:0.1em;">LAYANAN TERPADU</div>
+            <div style="font-family:var(--font-display);font-size:38px;font-weight:800;color:#0F172A;margin-top:4px;">Pusat Layanan</div>
+            <div style="font-size:17px;color:#475569;margin-top:4px;">Ekosistem pembinaan &amp; riset aplikasi Qur'ani</div>
+          </div>
+          <!-- Flat Vector Corporate Blue Building + Dome -->
+          <svg width="170" height="125" viewBox="0 0 180 130" fill="none" style="flex-shrink:0;">
+            <rect x="14" y="42" width="44" height="82" rx="6" fill="#93C5FD"/>
+            <rect x="22" y="54" width="10" height="10" rx="2" fill="#FFFFFF"/>
+            <rect x="38" y="54" width="10" height="10" rx="2" fill="#FFFFFF"/>
+            <rect x="22" y="72" width="10" height="10" rx="2" fill="#FFFFFF"/>
+            <rect x="38" y="72" width="10" height="10" rx="2" fill="#FFFFFF"/>
+            <rect x="122" y="34" width="44" height="90" rx="6" fill="#60A5FA"/>
+            <rect x="130" y="48" width="10" height="10" rx="2" fill="#FFFFFF"/>
+            <rect x="146" y="48" width="10" height="10" rx="2" fill="#FFFFFF"/>
+            <rect x="130" y="66" width="10" height="10" rx="2" fill="#FFFFFF"/>
+            <rect x="146" y="66" width="10" height="10" rx="2" fill="#FFFFFF"/>
+            <!-- Center Masjid/Campus Building -->
+            <path d="M90 12C70 28 58 44 58 60H122C122 44 110 28 90 12Z" fill="#155EEF"/>
+            <rect x="54" y="60" width="72" height="64" rx="6" fill="#1D4ED8"/>
+            <path d="M78 124V96C78 89 83 84 90 84C97 84 102 89 102 96V124H78Z" fill="#DBEAFE"/>
+            <rect x="64" y="70" width="14" height="12" rx="3" fill="#93C5FD"/>
+            <rect x="102" y="70" width="14" height="12" rx="3" fill="#93C5FD"/>
+          </svg>
+        </div>
+
+        <div class="service-grid-6">
+          <div class="svc-box"><div class="svc-num">01</div><div class="svc-name">Presensi QR &amp; Sertifikat</div><div class="svc-desc">Monitoring kehadiran &amp; e-sertifikat otomatis</div></div>
+          <div class="svc-box"><div class="svc-num">02</div><div class="svc-name">Klinik UI/UX &amp; Web</div><div class="svc-desc">Bimbingan front-end &amp; desain produk</div></div>
+          <div class="svc-box"><div class="svc-num">03</div><div class="svc-name">Lab AI Qur'ani</div><div class="svc-desc">Riset computer vision &amp; audio tajwid</div></div>
+          <div class="svc-box"><div class="svc-num">04</div><div class="svc-name">Kaderisasi MTQMN</div><div class="svc-desc">Pembinaan cabang aplikasi komputer</div></div>
+          <div class="svc-box"><div class="svc-num">05</div><div class="svc-name">Showcase Karya</div><div class="svc-desc">Publikasi aplikasi web &amp; mobile</div></div>
+          <div class="svc-box"><div class="svc-num">06</div><div class="svc-name">Komunitas &amp; Adab</div><div class="svc-desc">Halaqah &amp; kolaborasi Masjid Al-Hikmah</div></div>
+        </div>
+        <div style="margin:0 26px 26px;padding:16px 20px;border-radius:16px;background:#EFF6FF;border:1px solid #BFDBFE;display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-size:17px;font-weight:700;color:#0B3E99;">UKM ASC UM • DAQ 2026</span>
+          <span style="font-size:16px;font-weight:700;color:#155EEF;">6 Layanan Aktif &rarr;</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENE 11: 2D TABLET & LAPTOP SHOWCASE -->
+  <div id="s-devices" class="scene">
+    <div id="tablet-stage" style="display:flex;flex-direction:column;align-items:center;gap:34px;">
+      <div style="text-align:center;">
+        <div style="font-size:20px;font-weight:800;color:#155EEF;letter-spacing:0.1em;">2D DEVICE PREVIEW</div>
+        <div style="font-family:var(--font-display);font-size:48px;font-weight:800;color:#0F172A;margin-top:6px;">Web &amp; Mobile Showcase</div>
+      </div>
+      <div class="tablet-frame">
+        <div class="tablet-screen">
+          <img id="tablet-img" data-clip="almumtazah" data-offset="60" src="" style="width:100%;height:100%;object-fit:cover;"/>
+          <div id="tablet-lbl" style="position:absolute;bottom:18px;left:18px;padding:10px 20px;border-radius:14px;background:rgba(15,23,42,0.86);color:#fff;font-size:21px;font-weight:700;">Al Mumtazah • Interactive Web</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:24px;justify-content:center;">
+        <div style="width:276px;height:420px;border-radius:36px;background:#0F172A;padding:12px;border:3px solid #334155;box-shadow:0 24px 60px rgba(15,23,42,0.2);">
+          <img data-clip="fiqihpedia" data-offset="30" src="" style="width:100%;height:100%;object-fit:cover;border-radius:24px;"/>
+        </div>
+        <div style="width:276px;height:420px;border-radius:36px;background:#0F172A;padding:12px;border:3px solid #334155;box-shadow:0 24px 60px rgba(15,23,42,0.2);">
+          <img data-clip="tartilens" data-offset="30" src="" style="width:100%;height:100%;object-fit:cover;border-radius:24px;"/>
+        </div>
+        <div style="width:276px;height:420px;border-radius:36px;background:#0F172A;padding:12px;border:3px solid #334155;box-shadow:0 24px 60px rgba(15,23,42,0.2);">
+          <img data-clip="atsar" data-offset="30" src="" style="width:100%;height:100%;object-fit:cover;border-radius:24px;"/>
+        </div>
+      </div>
+    </div>
+
+    <div id="laptop-stage" class="laptop-wrap" style="display:none;">
+      <div style="text-align:center;margin-bottom:32px;">
+        <div style="font-size:20px;font-weight:800;color:#155EEF;letter-spacing:0.1em;">KONTAK &amp; LOKASI</div>
+        <div style="font-family:var(--font-display);font-size:50px;font-weight:800;color:#0F172A;margin-top:6px;">Hadir di Masjid Al-Hikmah UM</div>
+      </div>
+      <div class="laptop-lid">
+        <div class="laptop-screen">
+          <div style="padding:36px;display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center;">
+            <!-- Clean Stylized Campus Map SVG -->
+            <div style="border-radius:18px;background:#EFF6FF;border:1.5px solid #BFDBFE;padding:24px;">
+              <svg width="320" height="270" viewBox="0 0 320 270" fill="none">
+                <rect width="320" height="270" rx="14" fill="#F8FAFC"/>
+                <path d="M0 90H320M0 180H320M110 0V270M225 0V270" stroke="#DBEAFE" stroke-width="14"/>
+                <path d="M35 240C90 190 135 160 170 135C205 110 245 70 290 40" stroke="#93C5FD" stroke-width="6" stroke-dasharray="10 8"/>
+                <circle cx="170" cy="135" r="34" fill="rgba(21,94,239,0.16)"/>
+                <path d="M170 95C154 95 142 107 142 123C142 145 170 168 170 168C170 168 198 145 198 123C198 107 186 95 170 95Z" fill="#155EEF"/>
+                <circle cx="170" cy="123" r="9" fill="#FFFFFF"/>
+                <rect x="76" y="180" width="188" height="38" rx="10" fill="#0F172A"/>
+                <text x="170" y="204" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans" font-size="13" font-weight="700">Masjid Al-Hikmah UM</text>
+              </svg>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:16px;">
+              <div style="font-family:var(--font-display);font-size:30px;font-weight:800;color:#0F172A;">Hubungi Narahubung</div>
+              <div style="padding:14px 18px;border-radius:14px;background:#EFF6FF;color:#0B3E99;font-size:21px;font-weight:800;">📱 085601182182 (Nabila)</div>
+              <div style="padding:14px 18px;border-radius:14px;background:#EFF6FF;color:#0B3E99;font-size:21px;font-weight:800;">📱 085895225116 (Citra)</div>
+              <div style="font-size:18px;line-height:1.45;color:#475569;font-weight:600;">
+                Kompleks Masjid Al-Hikmah Universitas Negeri Malang,<br/>
+                Jl. Semarang No. 5 Sumbersari, Malang 65145
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="laptop-base"><div class="laptop-notch"></div></div>
+    </div>
+  </div>
+
+  <!-- SCENE 12: CLOSING CTA & BRAND LOCKUP -->
+  <div id="s-closing" class="scene">
+    <div id="closing-cta-group">
+      <div style="font-family:var(--font-display);font-size:66px;font-weight:800;color:#0F172A;letter-spacing:-0.03em;">Akses &amp; Gabung<br/>Sekarang Juga!</div>
+      <div style="margin:26px auto 0;display:inline-block;padding:16px 38px;border-radius:999px;background:#155EEF;color:#FFFFFF;font-family:var(--font-display);font-size:30px;font-weight:700;box-shadow:0 16px 38px rgba(21,94,239,0.28);">@daq_asc_um</div>
+      <div class="tablet-frame" style="margin-top:44px;width:820px;">
+        <div class="tablet-screen" style="height:400px;">
+          <img data-clip="pembinaan_daq" data-offset="15" src="" style="width:100%;height:100%;object-fit:cover;"/>
+        </div>
+      </div>
+    </div>
+
+    <div id="closing-brand-group" style="display:none;flex-direction:column;align-items:center;">
+      <svg width="176" height="176" viewBox="0 0 180 180" fill="none">
+        <rect x="10" y="10" width="160" height="160" rx="44" fill="#155EEF"/>
+        <path d="M90 34C64 56 48 78 48 104V138H132V104C132 78 116 56 90 34Z" fill="#FFFFFF"/>
+        <path d="M72 103L61 114L72 125M108 103L119 114L108 125M95 96L85 130" stroke="#155EEF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div style="margin-top:34px;font-family:var(--font-display);font-size:74px;font-weight:800;color:#0F172A;letter-spacing:-0.03em;line-height:1.05;">UKM ASC DAQ<br/><span style="color:#155EEF;">2026</span></div>
+      <div style="margin-top:20px;font-size:28px;font-weight:700;color:#475569;">@daq_asc_um • Universitas Negeri Malang</div>
+      <div style="margin-top:24px;padding:16px 32px;border-radius:18px;background:#EFF6FF;border:1.5px solid #BFDBFE;font-size:23px;font-weight:700;color:#0B3E99;">
+        Rabu &amp; Jumat • 15.45—17.00 WIB • Masjid Al-Hikmah UM
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const CLIP_META = __CLIP_META__;
+const BASE_URL = "__BASE_URL__";
+
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const norm = (t, t0, t1) => clamp((t - t0) / (t1 - t0), 0, 1);
+const lerp = (a, b, u) => a + (b - a) * u;
+const easeOutCubic = u => 1 - Math.pow(1 - u, 3);
+const easeInOutCubic = u => u < 0.5 ? 4*u*u*u : 1 - Math.pow(-2*u + 2, 3)/2;
+const easeOutExpo = u => u >= 1 ? 1 : 1 - Math.pow(2, -10*u);
+const easeOutBack = u => {
+  const c1 = 1.70158, c3 = c1 + 1;
+  return 1 + c3 * Math.pow(u - 1, 3) + c1 * Math.pow(u - 1, 2);
+};
+
+function setSceneVisible(id, visible) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.style.display = visible ? (el.dataset.disp || (id === 's-search' || id === 's-hero-dark' || id === 's-iso-orbit' || id === 's-iso-bento-pair' || id === 's-light-intro' || id === 's-split' || id === 's-devices' || id === 's-closing' ? 'flex' : 'block')) : 'none';
+}
+
+function updateClipImages(t) {
+  const imgs = document.querySelectorAll('img[data-clip]');
+  const promises = [];
+  for (const img of imgs) {
+    // Skip images inside hidden scenes
+    const sc = img.closest('.scene');
+    if (sc && sc.style.display === 'none') continue;
+    if (img.closest('#tablet-stage') && img.closest('#tablet-stage').style.display === 'none') continue;
+    const clip = img.getAttribute('data-clip');
+    const info = CLIP_META[clip];
+    if (!info) continue;
+    const offset = parseInt(img.getAttribute('data-offset') || '0', 10);
+    const f = (Math.floor(t * 24) + offset) % info.count;
+    const url = `${BASE_URL}/clips/${clip}/${String(f).padStart(4, '0')}.jpg`;
+    if (img.dataset.lastUrl !== url) {
+      img.dataset.lastUrl = url;
+      img.src = url;
+      promises.push(img.decode().catch(() => {}));
+    }
+  }
+  return Promise.all(promises);
+}
+
+window.renderFrame = async function(frameIdx, t) {
+  // Backdrop switching at t = 19.0s
+  const isAct2 = t >= 19.0;
+  document.getElementById('act1-bg').style.display = isAct2 ? 'none' : 'block';
+  document.getElementById('act2-bg').style.display = isAct2 ? 'block' : 'none';
+  document.getElementById('act1-slats').style.transform = `translate3d(${(t*18)%175}px, ${(t*12)%175}px, 0)`;
+
+  // Flash wipe 18.55 -> 19.25
+  const fw = document.getElementById('flash-wipe');
+  if (t >= 18.55 && t <= 19.35) {
+    fw.style.display = 'block';
+    if (t < 19.0) {
+      fw.style.opacity = easeInOutCubic(norm(t, 18.55, 19.0));
+    } else {
+      fw.style.opacity = 1 - easeOutCubic(norm(t, 19.0, 19.35));
+    }
+  } else {
+    fw.style.display = 'none';
+  }
+
+  // Toggle scene visibility cleanly
+  setSceneVisible('s-search', t < 2.98);
+  setSceneVisible('s-hero-dark', t >= 3.12 && t < 5.30);
+  setSceneVisible('s-iso-orbit', t >= 5.20 && t < 9.30);
+  setSceneVisible('s-iso-bento-pair', t >= 9.20 && t < 13.30);
+  setSceneVisible('s-iso-wall', t >= 13.20 && t < 19.05);
+
+  setSceneVisible('s-light-intro', t >= 19.00 && t < 21.25);
+  setSceneVisible('s-light-hero', t >= 21.15 && t < 25.55);
+  setSceneVisible('s-parallax', t >= 25.45 && t < 29.55);
+  setSceneVisible('s-split', t >= 29.45 && t < 33.55);
+  setSceneVisible('s-devices', t >= 33.45 && t < 36.25);
+  setSceneVisible('s-closing', t >= 36.15);
+
+  // ---- SCENE 1 & 2 (0.00 - 2.98) ----
+  if (t < 2.98) {
+    const pill = document.getElementById('search-pill');
+    const twrap = document.getElementById('search-text-wrap');
+    const typed = document.getElementById('search-typed');
+    const caret = document.getElementById('search-caret');
+    const btn = document.getElementById('search-btn');
+    const ripple = document.getElementById('click-ripple');
+    const cursor = document.getElementById('mouse-cursor');
+
+    const popU = easeOutBack(norm(t, 0.08, 0.45));
+    const morphU = easeOutExpo(norm(t, 0.45, 1.00));
+    const pillW = lerp(104, 780, morphU);
+    pill.style.width = `${pillW}px`;
+    pill.style.transform = `scale(${clamp(popU, 0, 1.15)})`;
+    pill.style.padding = `0 14px 0 ${lerp(13, 38, morphU)}px`;
+
+    twrap.style.opacity = morphU > 0.35 ? 1 : 0;
+    const targetStr = "UKM ASC DAQ 2026";
+    const typeU = norm(t, 1.00, 2.18);
+    const charCount = Math.floor(typeU * targetStr.length);
+    typed.textContent = targetStr.slice(0, charCount);
+    caret.style.opacity = (Math.floor(t * 3.5) % 2 === 0 && t >= 0.95 && t < 2.75) ? '1' : '0';
+
+    // Cursor glides from bottom-right (880, 1340) to search button (850, 960)
+    if (t >= 2.00) {
+      const curU = easeOutCubic(norm(t, 2.00, 2.70));
+      const cx = lerp(890, 864, curU);
+      const cy = lerp(1360, 955, curU) - Math.sin(curU * Math.PI) * 55;
+      const press = t >= 2.72 && t <= 2.88 ? 0.84 : 1.0;
+      cursor.style.opacity = norm(t, 2.00, 2.15);
+      cursor.style.transform = `translate3d(${cx}px, ${cy}px, 0) scale(${press})`;
+      cursor.style.left = '0px';
+      cursor.style.top = '0px';
+    } else {
+      cursor.style.opacity = 0;
+    }
+
+    if (t >= 2.72) {
+      const clickU = norm(t, 2.72, 2.95);
+      const bScale = t < 2.83 ? lerp(1, 0.86, norm(t, 2.72, 2.83)) : lerp(0.86, 1.0, norm(t, 2.83, 2.95));
+      btn.style.transform = `scale(${bScale})`;
+      ripple.style.opacity = (1 - clickU) * 0.9;
+      ripple.style.transform = `scale(${lerp(1.0, 2.4, easeOutCubic(clickU))})`;
+    } else {
+      btn.style.transform = 'scale(1)';
+      ripple.style.opacity = 0;
+    }
+  }
+
+  // ---- SCENE 3: HERO REVEAL (3.12 - 5.30) ----
+  if (t >= 3.12 && t < 5.30) {
+    const enterU = easeOutExpo(norm(t, 3.12, 3.60));
+    const exitU = norm(t, 5.05, 5.30);
+    const sc = document.getElementById('s-hero-dark');
+    sc.style.opacity = 1 - exitU;
+
+    document.getElementById('hero-strategy').style.transform = `translateY(${lerp(-90, 0, enterU)}px)`;
+    document.getElementById('hero-projects').style.transform = `translateY(${lerp(110, 0, enterU)}px)`;
+
+    // Kinetic cycling: Recap ide ide DAQ -> Satu periode -> 2026
+    const kw = document.getElementById('kinetic-word');
+    const ks = document.getElementById('kinetic-sub');
+    const kb = document.getElementById('kinetic-box');
+    let word = "Recap ide ide DAQ", fsize = "62px", col = "#FFFFFF", sub = "UKM ASC UM • KARYA DIGITAL", pop = 1;
+    if (t < 3.82) {
+      pop = easeOutBack(norm(t, 3.14, 3.40));
+    } else if (t < 4.46) {
+      word = "Satu periode";
+      fsize = "74px";
+      col = "#F8FAFC";
+      sub = "KOLABORASI & SYIAR TEKNOLOGI";
+      pop = easeOutBack(norm(t, 3.82, 4.06));
+    } else {
+      word = "2026";
+      fsize = "128px";
+      col = "#34D399";
+      sub = "9+ APLIKASI WEB & MOBILE DILUNCURKAN";
+      pop = easeOutBack(norm(t, 4.46, 4.74));
+    }
+    kw.textContent = word;
+    kw.style.fontSize = fsize;
+    kw.style.color = col;
+    ks.textContent = sub;
+    kb.style.transform = `scale(${clamp(pop, 0.75, 1.06)})`;
+
+    // Floating mini cards gentle drift
+    const drift = t - 3.12;
+    document.getElementById('fm-1').style.transform = `rotate(${-8 + Math.sin(drift*2)*2}deg) translateY(${Math.sin(drift*2.4)*10}px)`;
+    document.getElementById('fm-2').style.transform = `rotate(${9 + Math.cos(drift*2)*2}deg) translateY(${Math.cos(drift*2.2)*10}px)`;
+    document.getElementById('fm-3').style.transform = `rotate(${-5 + Math.sin(drift*1.8)*2}deg) translateY(${Math.sin(drift*2.6)*8}px)`;
+  }
+
+  // ---- SCENE 4: 3D ISOMETRIC ORBIT (5.20 - 9.30) ----
+  if (t >= 5.20 && t < 9.30) {
+    const sc = document.getElementById('s-iso-orbit');
+    const inU = easeOutExpo(norm(t, 5.20, 5.75));
+    const outU = norm(t, 9.00, 9.30);
+    sc.style.opacity = Math.min(norm(t, 5.20, 5.45), 1 - outU);
+
+    const card = document.getElementById('iso-card-orbit');
+    const rx = lerp(34, 18, inU) + Math.sin((t-5.2)*1.1) * 2.5;
+    const ry = lerp(-18, -7, inU) + Math.cos((t-5.2)*0.9) * 3.0;
+    const ty = lerp(220, 0, inU) - outU * 140;
+    card.style.transform = `translate3d(0, ${ty}px, 0) rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(-2deg)`;
+
+    const orbitStops = [
+      { clip: "almumtazah", eye: "WEB SHOWCASE • 01 / 03", title: "Al Mumtazah", sub: "Pembelajaran Al-Qur'an Interaktif & Tajwid" },
+      { clip: "hifzflow", eye: "WEB SHOWCASE • 02 / 03", title: "HIFZFLOW", sub: "Adaptive Qur'an Memorization Companion" },
+      { clip: "baitul", eye: "WEB SHOWCASE • 03 / 03", title: "Baitul Amanah", sub: "Kelola Keuangan Keluarga Nilai Qur'ani" },
+    ];
+    let stopIdx = 0;
+    let rotAngle = 0;
+    if (t < 6.55) {
+      stopIdx = 0;
+      rotAngle = lerp(25, 0, easeOutCubic(norm(t, 5.25, 5.90)));
+    } else if (t < 7.90) {
+      stopIdx = 1;
+      rotAngle = lerp(0, -60, easeInOutCubic(norm(t, 6.55, 7.15)));
+    } else {
+      stopIdx = 2;
+      rotAngle = lerp(-60, -120, easeInOutCubic(norm(t, 7.90, 8.50)));
+    }
+
+    const st = orbitStops[stopIdx];
+    document.getElementById('orbit-eyebrow').textContent = st.eye;
+    document.getElementById('orbit-title').textContent = st.title;
+    document.getElementById('orbit-sub').textContent = st.sub;
+    document.getElementById('orbit-center-img').setAttribute('data-clip', st.clip);
+    document.getElementById('orbit-arc').style.transform = `rotate(${180 + rotAngle}deg)`;
+    document.getElementById('orbit-arc').style.transformOrigin = '360px 360px';
+
+    for (let i = 0; i < 6; i++) {
+      const a = ((i * 60 + 90 + rotAngle) * Math.PI) / 180;
+      const nx = 360 + Math.cos(a) * 285 - 63;
+      const ny = 360 + Math.sin(a) * 285 - 63;
+      const node = document.getElementById(`on-${i}`);
+      node.style.left = `${nx}px`;
+      node.style.top = `${ny}px`;
+      node.classList.toggle('active', i === stopIdx);
+    }
+  }
+
+  // ---- SCENE 5: 3D VALUE + MOBILE STRIP (9.20 - 13.30) ----
+  if (t >= 9.20 && t < 13.30) {
+    const sc = document.getElementById('s-iso-bento-pair');
+    const inU = easeOutExpo(norm(t, 9.20, 9.85));
+    const outU = norm(t, 12.95, 13.30);
+    sc.style.opacity = Math.min(norm(t, 9.20, 9.50), 1 - outU);
+
+    const topSlab = document.getElementById('slab-top');
+    const botSlab = document.getElementById('slab-bottom');
+    const u2 = easeOutExpo(norm(t, 9.40, 10.05));
+    topSlab.style.transform = `translate3d(${lerp(-140, 0, inU)}px, 0, 0) rotateX(15deg) rotateY(10deg) rotateZ(-2.5deg)`;
+    botSlab.style.transform = `translate3d(${lerp(160, 0, u2)}px, 0, 0) rotateX(14deg) rotateY(-9deg) rotateZ(2deg)`;
+
+    const scrollX = lerp(0, -820, easeInOutCubic(norm(t, 9.65, 13.10)));
+    document.getElementById('mobile-strip-track').style.transform = `translateX(${scrollX}px)`;
+  }
+
+  // ---- SCENE 6: 3D ISOMETRIC BENTO WALL (13.20 - 19.05) ----
+  if (t >= 13.20 && t < 19.05) {
+    const sc = document.getElementById('s-iso-wall');
+    const u = norm(t, 13.20, 18.80);
+    sc.style.opacity = norm(t, 13.20, 13.55);
+    const wall = document.getElementById('bento-wall-3d');
+    const panX = lerp(110, -210, u);
+    const panY = lerp(80, -340, u);
+    wall.style.transform = `translate3d(${panX}px, ${panY}px, 0) rotateX(27deg) rotateY(-13deg) rotateZ(21deg) scale(${lerp(0.95, 1.06, u)})`;
+  }
+
+  // ---- SCENE 7: LIGHT INTRO (19.00 - 21.25) ----
+  if (t >= 19.00 && t < 21.25) {
+    const sc = document.getElementById('s-light-intro');
+    sc.style.opacity = Math.min(norm(t, 19.00, 19.25), 1 - norm(t, 21.00, 21.25));
+    const u = easeOutExpo(norm(t, 19.05, 19.95));
+    const lt = document.getElementById('launch-title');
+    lt.style.letterSpacing = `${lerp(0.36, 0.02, u)}em`;
+    lt.style.transform = `scale(${lerp(1.12, 1.0, u)})`;
+
+    const pU = easeOutBack(norm(t, 19.85, 20.30));
+    const pill = document.getElementById('light-search-pill');
+    pill.style.opacity = norm(t, 19.85, 20.10);
+    pill.style.transform = `translateY(${lerp(40, 0, clamp(pU,0,1.1))}px)`;
+    const urlStr = "daq_asc_um — portal.portaldaq.com";
+    const tu = norm(t, 20.15, 20.95);
+    document.getElementById('light-search-url').textContent = urlStr.slice(0, Math.floor(tu * urlStr.length));
+  }
+
+  // ---- SCENE 8: SLIDE-UP BROWSER HERO (21.15 - 25.55) ----
+  if (t >= 21.15 && t < 25.55) {
+    const sc = document.getElementById('s-light-hero');
+    const outU = norm(t, 25.25, 25.55);
+    sc.style.opacity = Math.min(norm(t, 21.15, 21.35), 1 - outU);
+
+    const edU = easeOutCubic(norm(t, 21.20, 21.95));
+    const edTop = document.getElementById('hero-ed-top');
+    edTop.style.opacity = edU;
+    edTop.style.transform = `translateY(${lerp(-40, 0, edU)}px)`;
+
+    const brU = easeOutExpo(norm(t, 21.40, 22.35));
+    const br = document.getElementById('hero-browser');
+    br.style.transform = `translateY(${lerp(820, 0, brU) - outU * 90}px)`;
+
+    // Subtle pulse on Pembinaan Rutin button around 23.6s
+    const btn = document.getElementById('hero-cta-btn');
+    const pulse = (t >= 23.5 && t <= 24.3) ? 1 + 0.06 * Math.sin((t - 23.5) * Math.PI * 2.5) : 1.0;
+    btn.style.transform = `scale(${pulse})`;
+  }
+
+  // ---- SCENE 9: PARALLAX CARD STACKING (25.45 - 29.55) ----
+  if (t >= 25.45 && t < 29.55) {
+    const sc = document.getElementById('s-parallax');
+    const inU = easeOutExpo(norm(t, 25.45, 26.15));
+    const shiftU = easeInOutCubic(norm(t, 26.85, 28.55));
+    const outU = norm(t, 29.25, 29.55);
+    sc.style.opacity = Math.min(norm(t, 25.45, 25.70), 1 - outU);
+
+    const front = document.getElementById('para-front');
+    const back = document.getElementById('para-back');
+
+    const frontY = lerp(520, 180, inU) + lerp(0, 520, shiftU);
+    const frontX = lerp(40, 0, inU) - lerp(0, 45, shiftU);
+    front.style.transform = `translate3d(${frontX}px, ${frontY}px, 0)`;
+    front.style.opacity = 1 - shiftU * 0.15;
+
+    const backY = lerp(340, 44, inU) - lerp(0, 20, shiftU);
+    back.style.transform = `translate3d(0, ${backY}px, 0) scale(${lerp(0.95, 1.0, shiftU)})`;
+  }
+
+  // ---- SCENE 10: EDITORIAL SPLIT-SCREEN + PUSAT LAYANAN (29.45 - 33.55) ----
+  if (t >= 29.45 && t < 33.55) {
+    const sc = document.getElementById('s-split');
+    const inU = easeOutExpo(norm(t, 29.45, 30.15));
+    const outU = norm(t, 33.25, 33.55);
+    sc.style.opacity = Math.min(norm(t, 29.45, 29.75), 1 - outU);
+
+    document.getElementById('split-left').style.transform = `translateX(${lerp(-180, 0, inU)}px)`;
+    document.getElementById('split-right').style.transform = `translateX(${lerp(180, 0, inU)}px)`;
+
+    // Thin line draw animation (29.75 -> 30.65)
+    const lineU = easeInOutCubic(norm(t, 29.75, 30.65));
+    document.getElementById('split-line-draw').setAttribute('stroke-dashoffset', String(260 * (1 - lineU)));
+
+    const t1 = easeOutCubic(norm(t, 30.25, 30.75));
+    const t2 = easeOutCubic(norm(t, 30.55, 31.15));
+    const t3 = easeOutCubic(norm(t, 30.95, 31.50));
+    for (const [id, u] of [['split-txt-1', t1], ['split-txt-2', t2], ['split-txt-3', t3]]) {
+      const el = document.getElementById(id);
+      el.style.opacity = u;
+      el.style.transform = `translateY(${lerp(28, 0, u)}px)`;
+    }
+  }
+
+  // ---- SCENE 11: 2D TABLET & LAPTOP SHOWCASE (33.45 - 36.25) ----
+  if (t >= 33.45 && t < 36.25) {
+    const sc = document.getElementById('s-devices');
+    const showLaptop = t >= 34.85;
+    document.getElementById('tablet-stage').style.display = showLaptop ? 'none' : 'flex';
+    document.getElementById('laptop-stage').style.display = showLaptop ? 'flex' : 'none';
+
+    if (!showLaptop) {
+      const u = easeOutExpo(norm(t, 33.45, 34.05));
+      const ts = document.getElementById('tablet-stage');
+      ts.style.opacity = Math.min(norm(t, 33.45, 33.65), 1 - norm(t, 34.65, 34.85));
+      ts.style.transform = `translateX(${lerp(140, 0, u)}px)`;
+
+      // Switch tablet preview between Al Mumtazah and HIFZFLOW/Baitul
+      const tImg = document.getElementById('tablet-img');
+      const tLbl = document.getElementById('tablet-lbl');
+      if (t < 34.15) {
+        tImg.setAttribute('data-clip', 'almumtazah');
+        tLbl.textContent = 'Al Mumtazah • Web Pembelajaran Qur\'an';
+      } else {
+        tImg.setAttribute('data-clip', 'hifzflow');
+        tLbl.textContent = 'HIFZFLOW • Adaptive Hafalan Qur\'an';
+      }
+    } else {
+      const u = easeOutExpo(norm(t, 34.85, 35.40));
+      const ls = document.getElementById('laptop-stage');
+      ls.style.opacity = Math.min(norm(t, 34.85, 35.08), 1 - norm(t, 36.02, 36.25));
+      ls.style.transform = `translateY(${lerp(120, 0, u)}px) scale(${lerp(0.92, 1.0, u)})`;
+    }
+  }
+
+  // ---- SCENE 12: CLOSING CTA & BRAND LOCKUP (36.15 - 38.00) ----
+  if (t >= 36.15) {
+    const sc = document.getElementById('s-closing');
+    sc.style.opacity = norm(t, 36.15, 36.35);
+    const showBrand = t >= 37.05;
+    document.getElementById('closing-cta-group').style.display = showBrand ? 'none' : 'block';
+    document.getElementById('closing-brand-group').style.display = showBrand ? 'flex' : 'none';
+
+    if (!showBrand) {
+      const u = easeOutExpo(norm(t, 36.15, 36.60));
+      const cg = document.getElementById('closing-cta-group');
+      cg.style.opacity = 1 - norm(t, 36.88, 37.05);
+      cg.style.transform = `translateY(${lerp(70, 0, u)}px)`;
+    } else {
+      const u = easeOutBack(norm(t, 37.05, 37.55));
+      const bg = document.getElementById('closing-brand-group');
+      bg.style.opacity = norm(t, 37.05, 37.28);
+      bg.style.transform = `scale(${lerp(0.86, 1.0, clamp(u, 0, 1.05))})`;
+    }
+  }
+
+  await updateClipImages(t);
+  return true;
+};
+</script>
+</body>
+</html>

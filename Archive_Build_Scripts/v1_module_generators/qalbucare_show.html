@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<title>QalbuCare — 16:9 Ambient Wellness Motion Showcase</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Playfair+Display:ital,wght@0,600;1,600;1,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px; height: 1080px; overflow: hidden;
+    background: #F4F6EE;
+    font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+    color: #1F2E22;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .stage {
+    position: relative;
+    width: 1920px; height: 1080px;
+    overflow: hidden;
+  }
+
+  /* Day Sage Canvas + Smooth Twilight Overlay for Breathwork */
+  .bg-day {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, #F6F8F0 0%, #EAF2E7 50%, #F4EFE4 100%);
+  }
+  .bg-twilight {
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at 50% 48%, #20373A 0%, #16262C 60%, #101C22 100%);
+    opacity: 0;
+  }
+
+  .aura-blob {
+    position: absolute; border-radius: 50%; filter: blur(95px); pointer-events: none;
+  }
+  .ab-1 { width: 780px; height: 780px; background: rgba(134, 185, 138, 0.30); top: -180px; left: -120px; }
+  .ab-2 { width: 720px; height: 720px; background: rgba(186, 218, 224, 0.34); bottom: -200px; right: -100px; }
+  .ab-3 { width: 520px; height: 520px; background: rgba(242, 224, 188, 0.36); top: 280px; left: 700px; }
+
+  /* Subtle organic breathing rings centered behind entire show */
+  .center-halo {
+    position: absolute;
+    left: 50%; top: 52%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+  .halo-ring {
+    position: absolute;
+    left: 50%; top: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    border: 1.5px solid rgba(74, 107, 78, 0.14);
+  }
+
+  /* Floating minimalist Topbar */
+  .topbar {
+    position: absolute; top: 38px; left: 88px; right: 88px;
+    height: 44px; display: flex; align-items: center; justify-content: space-between;
+    z-index: 60;
+  }
+  .tb-pill {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 8px 18px; border-radius: 999px;
+    background: rgba(255, 255, 255, 0.85);
+    border: 1.5px solid rgba(74, 107, 78, 0.20);
+    font-size: 14px; font-weight: 800; letter-spacing: 0.04em;
+    color: #3E5C42; text-transform: uppercase;
+    backdrop-filter: blur(8px);
+  }
+  .tb-dot { width: 9px; height: 9px; border-radius: 50%; background: #5A825F; }
+  .tb-right { display: flex; align-items: center; gap: 16px; font-size: 15px; font-weight: 700; }
+  .progress-track { width: 145px; height: 7px; border-radius: 999px; background: rgba(74,107,78,0.14); overflow: hidden; }
+  .progress-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #5A825F, #84B089); }
+
+  /* SCENE 1: CENTERED KINETIC TYPOGRAPHY HOOK (0.00 - 1.55s) */
+  .scene-hook {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 0 180px; z-index: 30;
+  }
+  .qc-emblem-row {
+    display: flex; align-items: center; gap: 14px; margin-bottom: 26px;
+  }
+  .qc-heart-badge {
+    width: 62px; height: 62px; border-radius: 20px;
+    background: linear-gradient(145deg, #628B67, #416346);
+    box-shadow: 0 14px 30px rgba(65, 99, 70, 0.28);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .qc-brand-word {
+    font-size: 42px; font-weight: 800; letter-spacing: -0.03em; color: #2E4832;
+  }
+  .hook-quote {
+    font-size: 74px;
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    color: #1F2E22;
+    margin-bottom: 24px;
+  }
+  .hook-serif {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-style: italic;
+    font-weight: 700;
+    color: #4A7250;
+  }
+  .hook-sub {
+    font-size: 24px;
+    font-weight: 600;
+    color: #556858;
+    margin-bottom: 34px;
+  }
+  .creators-pill {
+    display: inline-flex; align-items: center; gap: 14px;
+    padding: 12px 24px; border-radius: 999px;
+    background: rgba(255, 255, 255, 0.88);
+    border: 1.5px solid rgba(74, 107, 78, 0.18);
+    box-shadow: 0 10px 26px rgba(31, 46, 34, 0.06);
+    font-size: 16px; font-weight: 700; color: #2E4832;
+  }
+
+  /* SCENE 2: FULLSCREEN 3D FAN MULTI-CARD SHOWCASE (1.40 - 3.65s) */
+  .scene-trio {
+    position: absolute; inset: 100px 76px 76px 76px;
+    z-index: 35;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    perspective: 2200px;
+  }
+  .trio-header {
+    text-align: center; margin-bottom: 26px;
+  }
+  .trio-title { font-size: 38px; font-weight: 800; color: #1F2E22; letter-spacing: -0.02em; }
+  .trio-sub { font-size: 18px; font-weight: 600; color: #5B6E5E; margin-top: 4px; }
+
+  .trio-cards-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 34px;
+    width: 100%;
+    height: 670px;
+  }
+
+  .q-card {
+    background: rgba(255, 255, 255, 0.94);
+    border-radius: 32px;
+    border: 1.5px solid rgba(74, 107, 78, 0.14);
+    box-shadow: 0 32px 68px rgba(31, 46, 34, 0.11);
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+  }
+  .qc-side {
+    width: 470px;
+    height: 580px;
+  }
+  .qc-center {
+    width: 600px;
+    height: 645px;
+    background: linear-gradient(180deg, #FFFFFF 0%, #F7FAF4 100%);
+    border: 2px solid rgba(74, 107, 78, 0.24);
+    box-shadow: 0 40px 88px rgba(31, 46, 34, 0.15);
+  }
+
+  .qc-mini-head {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 18px;
+  }
+  .qc-mini-logo {
+    display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 800; color: #3E5C42;
+  }
+  .qc-mini-tag {
+    padding: 5px 12px; border-radius: 999px;
+    background: #E8F1E7; color: #36593B; font-size: 12px; font-weight: 800;
+  }
+
+  /* Left Card: Mood Check Grid */
+  .mood-q { font-size: 27px; font-weight: 800; line-height: 1.2; color: #1F2E22; margin-bottom: 10px; }
+  .mood-hint { font-size: 14px; font-weight: 600; color: #6B7B6E; margin-bottom: 20px; }
+  .mood-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 14px; flex: 1;
+  }
+  .mood-tile {
+    border-radius: 22px; background: #F7F8F3; border: 2px solid #E6EAE0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 10px; padding: 16px;
+  }
+  .mood-tile.selected {
+    background: #EAF4EB; border-color: #4A7250;
+    box-shadow: 0 12px 26px rgba(74, 114, 80, 0.20);
+  }
+  .mood-emoji {
+    width: 52px; height: 52px; border-radius: 16px; background: #FFFFFF;
+    display: flex; align-items: center; justify-content: center; font-size: 26px;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.05);
+  }
+  .mood-lbl { font-size: 16px; font-weight: 800; color: #1F2E22; }
+
+  /* Center Card: Contextual Ayat + Healing Murottal */
+  .ayat-ctx-badge {
+    align-self: center;
+    padding: 8px 18px; border-radius: 999px;
+    background: #F4EFE4; color: #7C5E36;
+    font-size: 14px; font-weight: 800; margin-bottom: 22px;
+  }
+  .arabic-verse {
+    font-family: 'Amiri', serif;
+    font-size: 46px;
+    line-height: 1.6;
+    text-align: center;
+    color: #243D28;
+    direction: rtl;
+    margin-bottom: 14px;
+  }
+  .verse-trans {
+    text-align: center; font-size: 18px; line-height: 1.5; font-style: italic;
+    color: #4B5E4E; font-weight: 500; margin-bottom: 10px;
+  }
+  .verse-src {
+    text-align: center; font-size: 13px; font-weight: 800; color: #7C5E36;
+    letter-spacing: 0.06em; margin-bottom: 26px;
+  }
+  .murottal-player {
+    margin-top: auto;
+    background: #EEF4EC;
+    border: 1.5px solid #CFE0CC;
+    border-radius: 22px;
+    padding: 18px 22px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .mp-play {
+    width: 48px; height: 48px; border-radius: 50%;
+    background: #4A7250; color: #FFFFFF;
+    display: flex; align-items: center; justify-content: center; font-size: 18px;
+    flex-shrink: 0;
+  }
+  .mp-info { flex: 1; }
+  .mp-title { font-size: 15px; font-weight: 800; color: #1F2E22; }
+  .mp-sub { font-size: 12px; font-weight: 600; color: #5B6E5E; }
+  .eq-bars {
+    display: flex; align-items: flex-end; gap: 4px; height: 28px;
+  }
+  .eq-bar {
+    width: 5px; border-radius: 4px; background: #4A7250;
+  }
+
+  /* Right Card: Dashboard Tren Kesejahteraan Emosional */
+  .dash-stats {
+    display: flex; gap: 12px; margin-bottom: 18px;
+  }
+  .ds-pill {
+    flex: 1; background: #F5F7F0; border: 1.5px solid #E2E7DA;
+    border-radius: 18px; padding: 14px; text-align: center;
+  }
+  .ds-num { font-size: 22px; font-weight: 800; color: #2E4832; }
+  .ds-lbl { font-size: 12px; font-weight: 700; color: #6B7B6E; }
+  .chart-panel {
+    flex: 1; background: #FAFBF7; border: 1.5px solid #E4E9DC;
+    border-radius: 22px; padding: 18px; display: flex; flex-direction: column;
+  }
+  .journal-preview {
+    margin-top: 14px; background: #FBF6EA; border: 1.5px solid #EFE4CA;
+    border-radius: 16px; padding: 14px 16px;
+    font-size: 13px; font-weight: 600; color: #5F4C2E; line-height: 1.4;
+  }
+
+  /* SCENE 3: EMERGENCY CALM MODE BREATHWORK (3.55 - 5.45s) */
+  .scene-calm {
+    position: absolute; inset: 0;
+    z-index: 45;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    pointer-events: none;
+  }
+  .calm-card {
+    width: 660px;
+    height: 620px;
+    border-radius: 40px;
+    background: linear-gradient(160deg, rgba(22, 39, 44, 0.94), rgba(14, 24, 29, 0.98));
+    border: 2px solid rgba(167, 243, 208, 0.25);
+    box-shadow: 0 40px 100px rgba(0, 0, 0, 0.45), 0 0 80px rgba(94, 179, 150, 0.16);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+    text-align: center; padding: 48px;
+  }
+  .breath-ring {
+    position: absolute; left: 50%; top: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(134, 239, 172, 0.14) 0%, rgba(134, 239, 172, 0.02) 70%);
+    border: 1.5px solid rgba(167, 243, 208, 0.22);
+  }
+  .calm-tag {
+    position: relative; z-index: 2;
+    padding: 8px 18px; border-radius: 999px;
+    background: rgba(167, 243, 208, 0.14); color: #A7F3D0;
+    font-size: 13px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+    margin-bottom: 30px;
+  }
+  .calm-tarik {
+    position: relative; z-index: 2;
+    font-size: 56px; font-weight: 800; letter-spacing: 0.12em; color: #FFFFFF;
+    margin-bottom: 18px;
+  }
+  .calm-dhikr {
+    position: relative; z-index: 2;
+    font-family: 'Playfair Display', Georgia, serif; font-style: italic;
+    font-size: 36px; font-weight: 600; color: #A7F3D0; margin-bottom: 8px;
+  }
+  .calm-mean {
+    position: relative; z-index: 2;
+    font-size: 18px; font-weight: 500; color: rgba(255, 255, 255, 0.72);
+  }
+
+  /* Orbiting feature chips around Calm Mode */
+  .orbit-pill {
+    position: absolute;
+    padding: 14px 22px; border-radius: 18px;
+    background: rgba(255, 255, 255, 0.10);
+    border: 1.5px solid rgba(255, 255, 255, 0.22);
+    backdrop-filter: blur(12px);
+    color: #ECFDF5; font-size: 17px; font-weight: 700;
+    box-shadow: 0 18px 40px rgba(0,0,0,0.22);
+  }
+
+  /* SCENE 4: SERENE SUNRISE LOCKUP (5.38 - 6.50s) */
+  .scene-lockup {
+    position: absolute; inset: 0;
+    z-index: 55;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center;
+    background: radial-gradient(circle at center, rgba(246, 248, 240, 0.96) 0%, rgba(234, 242, 231, 0.99) 100%);
+    pointer-events: none;
+  }
+  .cl-badge {
+    padding: 10px 22px; border-radius: 999px;
+    background: #E2EDE0; color: #36593B;
+    font-size: 16px; font-weight: 800; letter-spacing: 0.05em; margin-bottom: 22px;
+  }
+  .cl-row { display: flex; align-items: center; gap: 22px; margin-bottom: 18px; }
+  .cl-logo {
+    width: 88px; height: 88px; border-radius: 26px;
+    background: linear-gradient(145deg, #628B67, #416346);
+    box-shadow: 0 18px 40px rgba(65, 99, 70, 0.30);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .cl-title { font-size: 74px; font-weight: 800; letter-spacing: -0.04em; color: #1F2E22; }
+  .cl-tagline {
+    font-family: 'Playfair Display', Georgia, serif; font-style: italic;
+    font-size: 34px; font-weight: 700; color: #4A7250; margin-bottom: 18px;
+  }
+  .cl-credit { font-size: 20px; font-weight: 600; color: #526355; }
+
+  .curtain {
+    position: absolute; inset: 0; background: #F6F8F0; z-index: 80; pointer-events: none;
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="bg-day"></div>
+  <div class="aura-blob ab-1" id="ab1"></div>
+  <div class="aura-blob ab-2" id="ab2"></div>
+  <div class="aura-blob ab-3"></div>
+  <div class="bg-twilight" id="bgTwilight"></div>
+
+  <div class="center-halo" id="centerHalo">
+    <div class="halo-ring" style="width: 480px; height: 480px;"></div>
+    <div class="halo-ring" style="width: 780px; height: 780px;"></div>
+    <div class="halo-ring" style="width: 1120px; height: 1120px;"></div>
+  </div>
+
+  <!-- Topbar -->
+  <div class="topbar" id="topbar">
+    <div class="tb-pill" id="tbPill"><span class="tb-dot"></span> UKM ASC DAQ 2026 · KESEHATAN MENTAL &amp; AL-QUR'AN</div>
+    <div class="tb-right" id="tbRight">
+      <span>03 / 14 · QalbuCare</span>
+      <div class="progress-track"><div class="progress-fill" id="topProgress"></div></div>
+    </div>
+  </div>
+
+  <!-- SCENE 1: FULL-BLEED KINETIC CENTERED HOOK -->
+  <div class="scene-hook" id="sceneHook">
+    <div class="qc-emblem-row" id="qcEmblemRow">
+      <div class="qc-heart-badge">
+        <svg width="36" height="36" viewBox="0 0 36 36">
+          <path d="M18 30 C18 30 6 22 6 13 C6 9 9.2 6 13 6 C15.4 6 17.2 7.3 18 9 C18.8 7.3 20.6 6 23 6 C26.8 6 30 9 30 13 C30 22 18 30 18 30 Z" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linejoin="round"/>
+          <path d="M18 13 C18 17 21 19 21 19 C21 19 18 21 18 24 C18 21 15 19 15 19 C15 19 18 17 18 13 Z" fill="#D1FAE5"/>
+        </svg>
+      </div>
+      <div class="qc-brand-word">QalbuCare</div>
+    </div>
+
+    <div class="hook-quote" id="hookQuote">
+      "Karena setiap hati yang lelah,<br>pantas menemukan <span class="hook-serif">tempat pulang.</span>"
+    </div>
+    <div class="hook-sub" id="hookSub">Website Pembelajaran Al-Qur'an untuk Kesehatan Mental Remaja</div>
+    <div class="creators-pill" id="creatorsPill">
+      <span>👩‍💻</span>
+      <span>Dewi Nor Laila &amp; Najwa Azizah Khairunnisa</span>
+    </div>
+  </div>
+
+  <!-- SCENE 2: 3D FLOATING TRIO MULTI-SCREEN -->
+  <div class="scene-trio" id="sceneTrio">
+    <div class="trio-header">
+      <div class="trio-title">Self-Healing Qur'ani yang Personal &amp; Interaktif</div>
+      <div class="trio-sub">Pilih perasaanmu → temukan ayat penenang → pantau kesejahteraan emosionalmu</div>
+    </div>
+
+    <div class="trio-cards-row">
+      <!-- Left Floating Card: Mood Check -->
+      <div class="q-card qc-side" id="cardMood">
+        <div class="qc-mini-head">
+          <div class="qc-mini-logo">🌿 QalbuCare</div>
+          <div class="qc-mini-tag">1 · Mood Check</div>
+        </div>
+        <div class="mood-q">Bagaimana perasaan hatimu hari ini?</div>
+        <div class="mood-hint">Ketuk suasana hatimu untuk ayat yang relevan</div>
+        <div class="mood-grid">
+          <div class="mood-tile"><div class="mood-emoji">🌿</div><div class="mood-lbl">Cemas</div></div>
+          <div class="mood-tile"><div class="mood-emoji">💧</div><div class="mood-lbl">Sedih</div></div>
+          <div class="mood-tile"><div class="mood-emoji">☁️</div><div class="mood-lbl">Overthinking</div></div>
+          <div class="mood-tile" id="tileTakut"><div class="mood-emoji">⚡</div><div class="mood-lbl">Takut Gagal</div></div>
+        </div>
+      </div>
+
+      <!-- Center Hero Card: Verse + Healing Murottal -->
+      <div class="q-card qc-center" id="cardVerse">
+        <div class="qc-mini-head">
+          <div class="qc-mini-logo">📖 Respon Ayat &amp; Murottal</div>
+          <div class="qc-mini-tag">2 · Quran Healing</div>
+        </div>
+        <div class="ayat-ctx-badge">✨ Untuk Hati yang Takut Gagal</div>
+        <div class="arabic-verse">وَمَن يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ</div>
+        <div class="verse-trans">"Dan barangsiapa yang bertawakkal kepada Allah niscaya Allah akan mencukupkan (keperluan)nya."</div>
+        <div class="verse-src">— QS. AT-TALAQ (65:3) —</div>
+
+        <div class="murottal-player">
+          <div class="mp-play">▶</div>
+          <div class="mp-info">
+            <div class="mp-title">Healing Murottal · Penenang Hati</div>
+            <div class="mp-sub">Audio kurasi sesuai kondisi emosi · 04:12</div>
+          </div>
+          <div class="eq-bars" id="eqBars">
+            <div class="eq-bar" style="height:12px"></div>
+            <div class="eq-bar" style="height:24px"></div>
+            <div class="eq-bar" style="height:16px"></div>
+            <div class="eq-bar" style="height:26px"></div>
+            <div class="eq-bar" style="height:14px"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Floating Card: Progress & Journal -->
+      <div class="q-card qc-side" id="cardDash">
+        <div class="qc-mini-head">
+          <div class="qc-mini-logo">📊 Kesejahteraan &amp; Jurnal</div>
+          <div class="qc-mini-tag">3 · Gamifikasi</div>
+        </div>
+        <div class="dash-stats">
+          <div class="ds-pill"><div class="ds-num">🔥 7 Hari</div><div class="ds-lbl">Capaian Rutin</div></div>
+          <div class="ds-pill"><div class="ds-num">🏅 2,450 XP</div><div class="ds-lbl">Poin Kebaikan</div></div>
+        </div>
+        <div class="chart-panel">
+          <div style="font-size:15px; font-weight:800; color:#1F2E22; margin-bottom:10px;">Tren Kesejahteraan Emosional</div>
+          <svg width="100%" height="145" viewBox="0 0 360 145">
+            <defs>
+              <linearGradient id="sageGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#5A825F" stop-opacity="0.30"/>
+                <stop offset="100%" stop-color="#5A825F" stop-opacity="0.0"/>
+              </linearGradient>
+            </defs>
+            <path d="M12,118 C65,112 95,78 145,84 C195,90 230,42 280,46 C315,49 335,28 348,20 L348,136 L12,136 Z" fill="url(#sageGrad)"/>
+            <path id="moodCurve" d="M12,118 C65,112 95,78 145,84 C195,90 230,42 280,46 C315,49 335,28 348,20" fill="none" stroke="#4A7250" stroke-width="5" stroke-linecap="round" stroke-dasharray="500" stroke-dashoffset="500"/>
+            <circle cx="348" cy="20" r="7" fill="#5A825F" stroke="#FFFFFF" stroke-width="3"/>
+          </svg>
+        </div>
+        <div class="journal-preview">
+          📓 <b>Daily Reflection Journal:</b> "Hari ini bersyukur bisa lebih tenang lewat tadabbur QS At-Talaq."
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENE 3: EMERGENCY CALM MODE BREATHWORK -->
+  <div class="scene-calm" id="sceneCalm">
+    <div class="orbit-pill" id="op1" style="left: 170px; top: 280px;">🎧 Playlist Healing Murottal</div>
+    <div class="orbit-pill" id="op2" style="right: 170px; top: 290px;">📓 Daily Reflection Journal</div>
+    <div class="orbit-pill" id="op3" style="left: 195px; bottom: 230px;">📖 Tajwid &amp; Tadabbur Interaktif</div>
+    <div class="orbit-pill" id="op4" style="right: 195px; bottom: 240px;">💚 Mood Check &amp; Saran Personal</div>
+
+    <div class="calm-card" id="calmCard">
+      <div class="breath-ring" id="bRing1" style="width: 280px; height: 280px;"></div>
+      <div class="breath-ring" id="bRing2" style="width: 440px; height: 440px;"></div>
+      <div class="breath-ring" id="bRing3" style="width: 600px; height: 600px;"></div>
+
+      <div class="calm-tag">EMERGENCY CALM MODE</div>
+      <div class="calm-tarik" id="calmTarik">TARIK NAPAS</div>
+      <div class="calm-dhikr">SubhanAllah</div>
+      <div class="calm-mean">"Mahasuci Allah — Hati menjadi tenang mengingat-Nya"</div>
+    </div>
+  </div>
+
+  <!-- SCENE 4: SERENE SUNRISE LOCKUP -->
+  <div class="scene-lockup" id="sceneLockup">
+    <div class="cl-badge">03 / 14 · UKM ASC DAQ 2026</div>
+    <div class="cl-row">
+      <div class="cl-logo">
+        <svg width="52" height="52" viewBox="0 0 36 36">
+          <path d="M18 30 C18 30 6 22 6 13 C6 9 9.2 6 13 6 C15.4 6 17.2 7.3 18 9 C18.8 7.3 20.6 6 23 6 C26.8 6 30 9 30 13 C30 22 18 30 18 30 Z" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linejoin="round"/>
+          <path d="M18 13 C18 17 21 19 21 19 C21 19 18 21 18 24 C18 21 15 19 15 19 C15 19 18 17 18 13 Z" fill="#D1FAE5"/>
+        </svg>
+      </div>
+      <div class="cl-title">QalbuCare</div>
+    </div>
+    <div class="cl-tagline">"Karena setiap hati yang lelah, pantas menemukan tempat pulang."</div>
+    <div class="cl-credit">Karya <b>Dewi Nor Laila &amp; Najwa Azizah Khairunnisa</b> · Website Kesehatan Mental Islami</div>
+  </div>
+
+  <div class="curtain" id="curtain"></div>
+</div>
+
+<script>
+const DUR = 6.50;
+function clamp(x, a = 0, b = 1) { return Math.max(a, Math.min(b, x)); }
+function prog(t, t0, t1) { return clamp((t - t0) / Math.max(1e-6, t1 - t0)); }
+function easeOutCubic(x) { return 1 - Math.pow(1 - clamp(x), 3); }
+function easeInOutCubic(x) {
+  x = clamp(x);
+  return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+}
+function easeOutBack(x) {
+  x = clamp(x);
+  const c1 = 1.70158, c3 = c1 + 1;
+  return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+}
+
+const el = id => document.getElementById(id);
+
+window.renderFrame = function(frameIdx, t) {
+  let cOp = 0;
+  if (t < 0.25) cOp = 1 - easeOutCubic(t / 0.25);
+  else if (t > 6.26) cOp = easeInOutCubic((t - 6.26) / 0.24);
+  el('curtain').style.opacity = cOp.toFixed(4);
+
+  el('topProgress').style.width = `${(clamp(t / DUR) * 100).toFixed(2)}%`;
+
+  // Ambient Halo gentle breath
+  const haloS = 1 + 0.05 * Math.sin(t * 2.0);
+  el('centerHalo').style.transform = `translate(-50%, -50%) scale(${haloS.toFixed(4)})`;
+  el('ab1').style.transform = `translate(${Math.sin(t * 0.7) * 26}px, ${Math.cos(t * 0.6) * 20}px)`;
+  el('ab2').style.transform = `translate(${Math.cos(t * 0.6) * 26}px, ${Math.sin(t * 0.7) * 20}px)`;
+
+  // Scene transitions:
+  // S1 Hook: 0.00 - 1.50 | S2 Trio Fan: 1.40 - 3.65 | S3 Twilight Calm: 3.55 - 5.42 | S4 Sunrise Lockup: 5.38 - 6.50
+  const w12 = easeInOutCubic(prog(t, 1.32, 1.70));
+  const w23 = easeInOutCubic(prog(t, 3.45, 3.84));
+  const w34 = easeInOutCubic(prog(t, 5.26, 5.62));
+
+  // Smooth twilight shift during Emergency Calm Mode (3.45 -> 5.55)
+  const twiVis = w23 * (1 - w34);
+  el('bgTwilight').style.opacity = (twiVis * 0.94).toFixed(4);
+  el('tbRight').style.color = twiVis > 0.5 ? '#D1FAE5' : '#475569';
+
+  // Scene 1: Kinetic Center Typography Hook
+  const hIn = easeOutCubic(prog(t, 0.08, 0.48));
+  const qIn = easeOutCubic(prog(t, 0.22, 0.64));
+  const cIn = easeOutCubic(prog(t, 0.42, 0.80));
+  el('sceneHook').style.opacity = (1 - w12).toFixed(4);
+  el('sceneHook').style.transform = `scale(${(1 - 0.06 * w12).toFixed(4)}) translateY(${(-w12 * 36).toFixed(1)}px)`;
+  el('qcEmblemRow').style.opacity = hIn;
+  el('qcEmblemRow').style.transform = `translateY(${((1 - hIn) * 24).toFixed(1)}px)`;
+  el('hookQuote').style.opacity = qIn;
+  el('hookQuote').style.transform = `translateY(${((1 - qIn) * 28).toFixed(1)}px)`;
+  el('hookSub').style.opacity = cIn;
+  el('creatorsPill').style.opacity = easeOutCubic(prog(t, 0.55, 0.92));
+
+  // Scene 2: 3D Fan Multi-Screen (1.40 - 3.65s)
+  const trioVis = w12 * (1 - w23);
+  el('sceneTrio').style.opacity = trioVis.toFixed(4);
+  el('sceneTrio').style.transform = `scale(${(0.94 + 0.06 * w12 - 0.05 * w23).toFixed(4)})`;
+
+  // Individual 3D fan entrances
+  const sideL = easeOutBack(prog(t, 1.44, 1.88));
+  const sideC = easeOutBack(prog(t, 1.38, 1.80));
+  const sideR = easeOutBack(prog(t, 1.50, 1.94));
+  el('cardMood').style.transform = `translateX(${((1 - sideL) * 140).toFixed(1)}px) rotateY(${(9 - sideL * 3).toFixed(1)}deg) scale(${(0.90 + 0.10 * sideL).toFixed(4)})`;
+  el('cardVerse').style.transform = `translateY(${((1 - sideC) * 44).toFixed(1)}px) scale(${(0.92 + 0.08 * sideC).toFixed(4)})`;
+  el('cardDash').style.transform = `translateX(${((1 - sideR) * -140).toFixed(1)}px) rotateY(${(-9 + sideR * 3).toFixed(1)}deg) scale(${(0.90 + 0.10 * sideR).toFixed(4)})`;
+
+  // Mood tap selection at 2.05s!
+  const isTap = t >= 2.05;
+  el('tileTakut').classList.toggle('selected', isTap);
+  const tapPop = isTap ? easeOutBack(prog(t, 2.05, 2.30)) : 0;
+  el('tileTakut').style.transform = isTap ? `scale(${(1 + 0.06 * Math.sin(tapPop * Math.PI * 0.5)).toFixed(3)})` : 'scale(1)';
+
+  // Highlight pulse on Center Ayat card at 2.18s
+  const verseBoost = 1 + 0.025 * easeOutCubic(prog(t, 2.15, 2.65));
+  if (sideC >= 0.99) {
+    el('cardVerse').style.transform = `scale(${verseBoost.toFixed(4)})`;
+  }
+
+  // Animated Equalizer bars during Healing Murottal (2.15 - 3.55s)
+  const bars = document.querySelectorAll('#eqBars .eq-bar');
+  bars.forEach((b, idx) => {
+    const h = 10 + 18 * Math.abs(Math.sin(t * 7.5 + idx * 1.1));
+    b.style.height = `${h.toFixed(1)}px`;
+  });
+
+  // Animated Mood Trend curve draw (1.85 - 2.95s)
+  const curveP = easeOutCubic(prog(t, 1.80, 2.85));
+  el('moodCurve').setAttribute('stroke-dashoffset', (500 * (1 - curveP)).toFixed(1));
+
+  // Scene 3: Emergency Calm Mode Breathwork (3.55 - 5.42s)
+  el('sceneCalm').style.opacity = twiVis.toFixed(4);
+  const calmPop = easeOutBack(prog(t, 3.56, 3.98));
+  el('calmCard').style.transform = `scale(${(0.84 + 0.16 * calmPop).toFixed(4)})`;
+
+  // Slow expanding breathwave synced to 3.60..5.20s!
+  const bCycle = easeInOutCubic(prog(t, 3.65, 5.15));
+  const rScale = 0.85 + 0.35 * Math.sin(bCycle * Math.PI);
+  el('bRing1').style.transform = `translate(-50%, -50%) scale(${(rScale * 1.05).toFixed(3)})`;
+  el('bRing2').style.transform = `translate(-50%, -50%) scale(${(rScale * 1.12).toFixed(3)})`;
+  el('bRing3').style.transform = `translate(-50%, -50%) scale(${(rScale * 1.18).toFixed(3)})`;
+  el('calmTarik').style.letterSpacing = `${(0.10 + 0.08 * bCycle).toFixed(3)}em`;
+
+  [3.78, 3.90, 4.02, 4.14].forEach((ot, idx) => {
+    const op = easeOutBack(prog(t, ot, ot + 0.34));
+    const pel = el('op' + (idx + 1));
+    pel.style.opacity = clamp(prog(t, ot, ot + 0.16)).toFixed(3);
+    pel.style.transform = `translateY(${((1 - op) * 24).toFixed(1)}px) scale(${(0.90 + 0.10 * op).toFixed(4)})`;
+  });
+
+  // Scene 4: Serene Lockup (5.26 - 6.50s)
+  const lScale = 0.94 + 0.06 * easeOutCubic(prog(t, 5.32, 5.76));
+  el('sceneLockup').style.opacity = w34.toFixed(4);
+  el('sceneLockup').style.transform = `scale(${lScale.toFixed(4)})`;
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,3140 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8" />
+  <title>Recap DAQ UKM ASC UM 2026 — Master V4 (SDH Pinboard Collage)</title>
+  <script src="master_assets/three_macbook_bundle.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #000;
+      font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+      color: #fff;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #vp {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #000;
+    }
+
+    #bgDark {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 45%, #0d1114 0%, #000 72%);
+    }
+
+    #diag {
+      position: absolute;
+      inset: -200px;
+      background: repeating-linear-gradient(120deg, rgba(255, 255, 255, 0.03) 0 2px, transparent 2px 70px);
+    }
+
+    #bgLight {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 40%, #ffffff 0%, #E8EAEE 55%, #C7CBD2 100%);
+      opacity: 0;
+    }
+
+    .scene {
+      position: absolute;
+      inset: 0;
+      display: none;
+      transform-origin: 50% 50%;
+    }
+
+    .abs {
+      position: absolute;
+    }
+
+    img {
+      display: block;
+    }
+
+    .card {
+      background: #121417;
+      border: 1.5px solid rgba(255, 255, 255, 0.09);
+      border-radius: 36px;
+      box-shadow: 0 40px 90px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    }
+
+    .em {
+      color: #10B981;
+    }
+
+    .eyebrow {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #10B981;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(16, 185, 129, 0.45);
+      color: #6EE7B7;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      margin: 0 8px 8px 0;
+      background: rgba(16, 185, 129, 0.08);
+    }
+
+    /* Streaks / flash */
+    #streaks {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 90;
+    }
+
+    .streak {
+      position: absolute;
+      left: 0;
+      top: 0;
+      transform-origin: 0 50%;
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0), #10B981 42%, #FFFFFF 56%, rgba(255, 255, 255, 0));
+      box-shadow: 0 0 22px #10B981;
+      opacity: 0;
+      mix-blend-mode: screen;
+    }
+
+    #flash {
+      position: absolute;
+      inset: 0;
+      background: #fff;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 95;
+    }
+
+    #fadeBlack {
+      position: absolute;
+      inset: 0;
+      background: #000;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 99;
+    }
+
+    /* [CSS S1] Opening Mix: Glowing Aura Teaser + Elevated Search + Masonry Feed + Emerald Confirm */
+    #s1Aura {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 720px;
+      height: 290px;
+      margin: -145px 0 0 -360px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse, rgba(16, 185, 129, 0.52) 0%, rgba(16, 185, 129, 0.16) 46%, rgba(0, 0, 0, 0) 74%);
+      filter: blur(22px);
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    #s1Word {
+      font-size: 96px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: #fff;
+      text-shadow: 0 0 38px rgba(16, 185, 129, 0.85), 0 12px 32px rgba(0, 0, 0, 0.9);
+      white-space: nowrap;
+    }
+
+    #s1Badge {
+      width: 164px;
+      height: 164px;
+      border-radius: 50%;
+      background: #fff;
+      padding: 8px;
+      border: 4px solid #10B981;
+      box-shadow: 0 0 54px rgba(16, 185, 129, 0.85);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #pill {
+      position: absolute;
+      left: 50%;
+      top: 220px;
+      height: 96px;
+      border-radius: 48px;
+      background: #fff;
+      transform: translate(-50%, -50%);
+      width: 0;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      box-shadow: 0 0 38px rgba(16, 185, 129, 0.45), 0 0 80px rgba(16, 185, 129, 0.18);
+    }
+
+    #pillTxt {
+      font-size: 42px;
+      font-weight: 800;
+      color: #0b0b0b;
+      white-space: nowrap;
+      letter-spacing: -0.015em;
+    }
+
+    #caret {
+      display: inline-block;
+      width: 4px;
+      height: 46px;
+      background: #10B981;
+      margin-left: 4px;
+    }
+
+    #glass {
+      position: absolute;
+      width: 88px;
+      height: 88px;
+      color: #fff;
+    }
+
+    #ring1 {
+      position: absolute;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      border: 5px solid #10B981;
+      opacity: 0;
+      box-shadow: 0 0 30px #10B981;
+    }
+
+    .s1card {
+      position: absolute;
+      border-radius: 20px;
+      overflow: hidden;
+      background: #171B21;
+      border: 1.5px solid rgba(255, 255, 255, 0.09);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.65);
+    }
+
+    .s1card img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+    }
+
+    .s1card .s1lbl {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 16px 14px 10px;
+      background: linear-gradient(0deg, rgba(8, 10, 13, 0.94) 0%, rgba(8, 10, 13, 0) 100%);
+      font-size: 17px;
+      font-weight: 800;
+      color: #fff;
+      opacity: 0;
+    }
+
+    #s1Confirm {
+      padding: 14px 34px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #10B981, #059669);
+      color: #fff;
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      box-shadow: 0 0 42px rgba(16, 185, 129, 0.85), 0 18px 40px rgba(0, 0, 0, 0.85);
+      border: 2px solid rgba(255, 255, 255, 0.45);
+      opacity: 0;
+      z-index: 25;
+    }
+
+    /* S2 */
+    .fph {
+      position: absolute;
+      left: 960px;
+      top: 540px;
+      width: 270px;
+      height: 560px;
+      margin: -280px 0 0 -135px;
+      border-radius: 46px;
+      background: linear-gradient(160deg, #20242a, #0a0c0f);
+      padding: 10px;
+      border: 2px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 40px 80px rgba(0, 0, 0, 0.75);
+    }
+
+    .fph img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 36px;
+      filter: brightness(0.42) contrast(1.08);
+    }
+
+    #kinEy {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.22em;
+      color: #10B981;
+      text-transform: uppercase;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.9);
+    }
+
+    #kinWord {
+      font-size: 138px;
+      font-weight: 800;
+      letter-spacing: -0.045em;
+      line-height: 1;
+      color: #fff;
+      text-shadow: 0 10px 50px rgba(0, 0, 0, 0.9), 0 0 60px rgba(0, 0, 0, 0.9);
+      white-space: nowrap;
+    }
+
+    #kwL,
+    #kwR {
+      display: inline-block;
+    }
+
+    .kinOutline {
+      font-weight: 800;
+      letter-spacing: -0.045em;
+      line-height: 1;
+      color: transparent;
+      -webkit-text-stroke: 2px rgba(255, 255, 255, 0.52);
+      white-space: nowrap;
+    }
+
+    .kinOutline.em-stroke {
+      -webkit-text-stroke: 2px rgba(16, 185, 129, 0.65);
+    }
+
+    #kinSub {
+      font-size: 26px;
+      font-weight: 600;
+      color: #D1D5DB;
+      text-shadow: 0 6px 30px #000;
+      white-space: nowrap;
+    }
+
+    .tile {
+      position: absolute;
+      width: 184px;
+      height: 94px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, 0.10);
+      background: #121417;
+    }
+
+    .tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .tile.stat {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #121417;
+    }
+
+    /* Light text */
+    .lt-eyebrow {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #059669;
+    }
+
+    .lt-h {
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      color: #0B0F14;
+    }
+
+    .lt-sub {
+      font-weight: 600;
+      color: #4B5563;
+    }
+
+    /* [CSS S3a/S5b] 3D Pro Silver MacBook Pro (True Preserve-3D Chassis + Keyboard + Shadow) */
+    .lp {
+      position: absolute;
+      left: 50%;
+      width: 780px;
+      height: 485px;
+      margin-left: -390px;
+      transform-style: preserve-3d;
+      transform-origin: 50% 62%;
+    }
+
+    .lpLid {
+      position: relative;
+      width: 780px;
+      height: 485px;
+      transform-origin: 50% 100%;
+      transform: rotateX(10deg);
+      transform-style: preserve-3d;
+    }
+
+    .lpLidBack {
+      position: absolute;
+      inset: -2px;
+      border-radius: 24px 24px 8px 8px;
+      background: linear-gradient(145deg, #D5D9DF, #9DA4B0);
+      border: 1px solid #88909C;
+      transform: translateZ(-5px);
+    }
+
+    .lpLidRim {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: #090b0e;
+      border: 2px solid #C6CBD3;
+      border-radius: 24px 24px 8px 8px;
+      padding: 15px 15px 22px 15px;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+    }
+
+    .lpCam {
+      position: absolute;
+      top: 5px;
+      left: 50%;
+      width: 8px;
+      height: 8px;
+      margin-left: -4px;
+      border-radius: 50%;
+      background: #1e242c;
+      border: 1px solid #38414e;
+    }
+
+    .lpScr {
+      width: 100%;
+      height: 100%;
+      border-radius: 10px 10px 4px 4px;
+      overflow: hidden;
+      background: #0e1013;
+      position: relative;
+    }
+
+    .lpScr::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(122deg, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0.03) 34%, rgba(255, 255, 255, 0) 48%);
+    }
+
+    .lpScr>img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .lpHinge {
+      position: absolute;
+      left: 90px;
+      right: 90px;
+      top: 477px;
+      height: 14px;
+      border-radius: 5px;
+      background: linear-gradient(180deg, #0b0c0e, #2a2f37 52%, #0b0c0e);
+      transform: translateZ(-2px);
+    }
+
+    .lpDeck {
+      position: absolute;
+      left: 0;
+      top: 483px;
+      width: 780px;
+      height: 470px;
+      transform-origin: 50% 0%;
+      transform: rotateX(78deg);
+      transform-style: preserve-3d;
+    }
+
+    .lpDeckTop {
+      position: absolute;
+      inset: 0;
+      border-radius: 8px 8px 26px 26px;
+      background: linear-gradient(180deg, #CED3DB 0%, #E6E8ED 42%, #C3C8D1 100%);
+      box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.65), inset 0 -5px 14px rgba(0, 0, 0, 0.14);
+      padding: 24px 76px 20px 76px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .lpSpkL,
+    .lpSpkR {
+      position: absolute;
+      top: 28px;
+      width: 42px;
+      height: 220px;
+      opacity: 0.48;
+      background-image: radial-gradient(#1f242c 1px, transparent 1px);
+      background-size: 4px 4px;
+    }
+
+    .lpSpkL {
+      left: 20px;
+    }
+
+    .lpSpkR {
+      right: 20px;
+    }
+
+    .lpKeys {
+      width: 100%;
+      height: 226px;
+      background: #14171c;
+      border-radius: 9px;
+      padding: 7px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      box-shadow: inset 0 2px 7px rgba(0, 0, 0, 0.75);
+    }
+
+    .lpKRow {
+      display: flex;
+      gap: 4.5px;
+      flex: 1;
+    }
+
+    .lpKey {
+      flex: 1;
+      border-radius: 3.5px;
+      background: linear-gradient(180deg, #2d323b 0%, #1d2027 100%);
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.65), inset 0 0.8px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    .lpPad {
+      width: 288px;
+      height: 158px;
+      margin-top: 18px;
+      border-radius: 12px;
+      background: linear-gradient(180deg, #D2D6DF, #E0E3E9);
+      border: 1.5px solid rgba(0, 0, 0, 0.17);
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.75);
+    }
+
+    .lpDeckFront {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 0;
+      height: 17px;
+      transform-origin: 50% 100%;
+      transform: rotateX(-90deg);
+      background: linear-gradient(90deg, #989FA9, #E1E5EC 20%, #C7CDD6 80%, #8E95A0);
+      border-radius: 0 0 8px 8px;
+    }
+
+    .lpDeckSideL {
+      position: absolute;
+      left: 0;
+      top: 8px;
+      bottom: 16px;
+      width: 17px;
+      transform-origin: 0% 50%;
+      transform: rotateY(-90deg);
+      background: linear-gradient(180deg, #B5BCC7, #8E95A0);
+      border-radius: 4px 0 0 6px;
+    }
+
+    .lpDeckSideR {
+      position: absolute;
+      right: 0;
+      top: 8px;
+      bottom: 16px;
+      width: 17px;
+      transform-origin: 100% 50%;
+      transform: rotateY(90deg);
+      background: linear-gradient(180deg, #B5BCC7, #8E95A0);
+      border-radius: 0 4px 6px 0;
+    }
+
+    .lpDeckBottom {
+      position: absolute;
+      inset: 1px;
+      border-radius: 8px 8px 25px 25px;
+      background: linear-gradient(180deg, #868D98, #A8AFB9);
+      transform: translateZ(-17px);
+    }
+
+    .lpNotch {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      width: 116px;
+      height: 8px;
+      margin-left: -58px;
+      background: linear-gradient(180deg, #474E59, #757D8B);
+      border-radius: 0 0 10px 10px;
+    }
+
+    .lpShadow {
+      position: absolute;
+      left: -35px;
+      right: -35px;
+      top: 470px;
+      height: 470px;
+      transform-origin: 50% 0%;
+      transform: translate3d(0, 74px, 0) rotateX(78deg);
+      background: radial-gradient(ellipse at 50% 55%, rgba(15, 23, 42, 0.48) 0%, rgba(15, 23, 42, 0.22) 48%, rgba(15, 23, 42, 0) 74%);
+      filter: blur(22px);
+      pointer-events: none;
+    }
+
+    /* Orbit */
+    .orb {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 4px solid rgba(255, 255, 255, 0.18);
+      background: #121417;
+    }
+
+    .orb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .olab {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 700px;
+      text-align: center;
+    }
+
+    /* Track cards */
+    .tcard {
+      position: absolute;
+      top: -153px;
+      width: 600px;
+      height: 306px;
+      border-radius: 26px;
+      overflow: hidden;
+      border: 3px solid rgba(255, 255, 255, 0.12);
+      background: #121417;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8);
+    }
+
+    .tcard img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .tstrip {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 14px 20px;
+      background: linear-gradient(0deg, rgba(0, 0, 0, 0.88), rgba(0, 0, 0, 0));
+      font-size: 26px;
+      font-weight: 800;
+    }
+
+    /* [CSS S4c] 3D Fan-Unfurl + Glassy Carousel V2 Phone Showcase */
+    #sphRow {
+      position: absolute;
+      left: 960px;
+      top: 572px;
+      width: 0;
+      height: 0;
+      transform-origin: 0 120px;
+    }
+
+    .sph {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 340px;
+      height: 688px;
+      border-radius: 54px;
+      background: linear-gradient(160deg, #252a32, #090b0e);
+      padding: 11px;
+      border: 2px solid rgba(255, 255, 255, 0.62);
+      box-shadow: 0 34px 72px rgba(15, 23, 42, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+      transform-origin: center 75%;
+    }
+
+    .sph.hero {
+      border-color: rgba(16, 185, 129, 0.85);
+      box-shadow: 0 36px 84px rgba(16, 185, 129, 0.22), 0 34px 72px rgba(15, 23, 42, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    }
+
+    .sph .scr {
+      width: 100%;
+      height: 100%;
+      border-radius: 44px;
+      overflow: hidden;
+      position: relative;
+      background: #fff;
+    }
+
+    .sph .scr img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .sph .frost {
+      position: absolute;
+      inset: 0;
+      border-radius: 44px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.52) 0%, rgba(226, 232, 240, 0.34) 55%, rgba(203, 213, 225, 0.42) 100%);
+      box-shadow: inset 0 0 24px rgba(255, 255, 255, 0.45);
+      pointer-events: none;
+      z-index: 2;
+      opacity: 0;
+    }
+
+    .sph .isl {
+      position: absolute;
+      top: 22px;
+      left: 50%;
+      width: 92px;
+      height: 26px;
+      margin-left: -46px;
+      border-radius: 99px;
+      background: #000;
+      z-index: 4;
+    }
+
+    .sph .shd {
+      position: absolute;
+      left: 20px;
+      right: 20px;
+      top: 706px;
+      height: 34px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse, rgba(15, 23, 42, 0.38), rgba(15, 23, 42, 0) 70%);
+      filter: blur(7px);
+    }
+
+    .s4dot {
+      height: 10px;
+      border-radius: 99px;
+      background: #CBD5E1;
+    }
+
+    .mph {
+      position: absolute;
+      top: 0;
+      width: 170px;
+      height: 340px;
+      border-radius: 30px;
+      background: #1b1e23;
+      padding: 7px;
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .mph img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 24px;
+    }
+
+    /* [CSS S5a] SDH-Style Charcoal Polaroid Pinboard Collage */
+    #s5a {
+      background: radial-gradient(ellipse at 50% 45%, #2D323A 0%, #1C1F25 56%, #0F1114 100%);
+    }
+
+    .gc {
+      position: absolute;
+      border-radius: 5px;
+      background: #F8FAFC;
+      padding: 9px;
+      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.82), 0 6px 18px rgba(0, 0, 0, 0.45);
+      transform-origin: center center;
+    }
+
+    .gc .gcf {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      border-radius: 2px;
+      position: relative;
+      background: #0e1013;
+    }
+
+    .gc img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .gcl {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 20px 16px 10px;
+      background: linear-gradient(0deg, rgba(8, 10, 13, 0.92) 0%, rgba(8, 10, 13, 0.48) 65%, rgba(8, 10, 13, 0) 100%);
+      font-size: 22px;
+      font-weight: 800;
+      color: #fff;
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      letter-spacing: -0.02em;
+    }
+
+    .gc.stat {
+      background: #F8FAFC;
+    }
+
+    .gc.stat .gcf {
+      background: radial-gradient(ellipse at 50% 38%, #152922 0%, #0B0D10 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+
+
+
+    /* Rendering quality */
+    .scene {
+      backface-visibility: hidden;
+      transform-style: preserve-3d;
+      will-change: transform, opacity, filter;
+    }
+
+    .card,
+    .s1card,
+    .tcard,
+    .sph,
+    .gc,
+    .orb {
+      backface-visibility: hidden;
+      transform-style: preserve-3d;
+    }
+
+    /* Refined premium surfaces */
+    .card {
+      background:
+        linear-gradient(145deg,
+          rgba(27, 34, 37, 0.98),
+          rgba(11, 15, 17, 0.98));
+      border-color: rgba(255, 255, 255, 0.11);
+      box-shadow:
+        0 32px 80px rgba(0, 0, 0, 0.48),
+        0 8px 28px rgba(0, 0, 0, 0.26),
+        inset 0 1px 0 rgba(255, 255, 255, 0.11),
+        inset 0 -1px 0 rgba(16, 185, 129, 0.045);
+    }
+
+    .eyebrow,
+    .lt-eyebrow {
+      text-shadow: 0 0 24px rgba(16, 185, 129, 0.20);
+    }
+
+    .em {
+      color: #34D399;
+      text-shadow: 0 0 24px rgba(16, 185, 129, 0.16);
+    }
+
+    /* More sophisticated photo cards */
+    .s1card,
+    .tcard {
+      box-shadow:
+        0 28px 65px rgba(0, 0, 0, 0.48),
+        0 0 0 1px rgba(255, 255, 255, 0.035),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .s1card img,
+    .tcard img,
+    .gc img,
+    .sph .scr img {
+      backface-visibility: hidden;
+    }
+
+    /* Premium emerald photo-card edges */
+    .gc {
+      box-shadow:
+        0 26px 65px rgba(0, 0, 0, 0.55),
+        0 8px 22px rgba(0, 0, 0, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    .gc.stat .gcf {
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      box-shadow: inset 0 0 55px rgba(16, 185, 129, 0.09);
+    }
+
+    /* Refined phone glass */
+    .sph {
+      box-shadow:
+        0 38px 85px rgba(0, 0, 0, 0.38),
+        0 0 0 1px rgba(255, 255, 255, 0.10),
+        inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    }
+
+    .sph.hero {
+      box-shadow:
+        0 35px 100px rgba(16, 185, 129, 0.24),
+        0 35px 75px rgba(0, 0, 0, 0.40),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    }
+
+    /* Subtle studio atmosphere */
+    #bgDark {
+      background:
+        radial-gradient(ellipse at 50% 43%,
+          #101B19 0%,
+          #090D0E 47%,
+          #020303 100%);
+    }
+
+    #s1Aura {
+      background:
+        radial-gradient(ellipse,
+          rgba(16, 185, 129, 0.56) 0%,
+          rgba(16, 185, 129, 0.20) 38%,
+          rgba(16, 185, 129, 0.035) 65%,
+          transparent 78%);
+    }
+
+    /* Elegant final CTA */
+    #ctaCard {
+      background:
+        linear-gradient(145deg,
+          rgba(21, 29, 28, 0.98),
+          rgba(9, 13, 13, 0.99));
+      box-shadow:
+        0 42px 110px rgba(0, 0, 0, 0.56),
+        0 0 65px rgba(16, 185, 129, 0.065),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    #igChip {
+      box-shadow:
+        0 0 30px rgba(16, 185, 129, 0.09),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    #tgTrack {
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: inset 0 3px 10px rgba(0, 0, 0, 0.25);
+    }
+
+    #flash {
+      mix-blend-mode: screen;
+    }
+
+    #fadeBlack {
+      background: #000;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="vp">
+    <div id="bgDark"></div>
+    <div id="diag"></div>
+    <div id="bgLight"></div>
+
+    <!-- ==================== [SECTION S1] MIX OPENING SEARCH + FEED (00:00 - 00:06) ==================== -->
+    <div id="s1" class="scene">
+      <div id="s1Aura"></div>
+      <div id="s1Teaser" class="abs"
+        style="left:0;right:0;top:410px;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;z-index:10;">
+        <div id="s1Word"></div>
+        <div id="s1Badge" style="display:none;"><img id="s1LogoImg"
+            style="width:100%;height:100%;object-fit:contain;border-radius:50%;"></div>
+      </div>
+      <div id="chTop" class="abs" style="left:924px;top:64px;"></div>
+      <div id="chB0" class="abs" style="left:924px;top:856px;"></div>
+      <div id="chB1" class="abs" style="left:924px;top:900px;"></div>
+      <div id="chB2" class="abs" style="left:924px;top:944px;"></div>
+      <div id="pill"><span id="pillTxt"></span><span id="caret"></span></div>
+      <div id="glass"><svg viewBox="0 0 24 24" width="88" height="88" fill="none" stroke="currentColor"
+          stroke-width="2.6" stroke-linecap="round">
+          <circle cx="11" cy="11" r="7" />
+          <line x1="16.5" y1="16.5" x2="21" y2="21" />
+        </svg></div>
+      <div id="s1Feed" class="abs" style="left:440px;top:300px;width:1040px;height:520px;"></div>
+      <div id="s1Confirm" class="abs" style="left:960px;top:545px;transform:translate(-50%,-50%);white-space:nowrap;">15
+        Karya · Pembinaan DAQ ✓</div>
+      <div id="ring1"></div>
+      <svg id="cur1" class="abs" width="52" height="52" viewBox="0 0 28 28"
+        style="z-index:30;filter:drop-shadow(0 8px 14px rgba(0,0,0,0.7));">
+        <path d="M4 3 L23 14 L14 16.5 L10.5 25 Z" fill="#fff" stroke="#0b0b0b" stroke-width="1.8"
+          stroke-linejoin="round" />
+      </svg>
+    </div>
+
+    <!-- ==================== [SECTION S2] BENTO HERO & KINETIC TEXT (00:04 - 00:09) ==================== -->
+    <div id="s2" class="scene">
+      <div id="strat" class="card abs" style="left:56px;top:200px;width:468px;height:680px;padding:42px 36px;">
+        <div class="eyebrow">Strategy · Visi</div>
+        <div style="font-size:46px;font-weight:800;line-height:1.1;margin:18px 0 18px;letter-spacing:-0.03em;">Dari
+          Pembinaan Lahirlah Ide ide<span class="em">Karya Nyata</span></div>
+        <div style="font-size:20px;line-height:1.55;color:#9AA3AD;font-weight:500;margin-bottom:24px;">Pembinaan Desain
+          Aplikasi Al-Qur'an (DAQ) &amp; aplikasi Islami selama satu periode.</div>
+        <div><span class="badge">15 KARYA</span><span class="badge">WEB</span><span class="badge">MOBILE APP</span><span
+            class="badge">AI</span></div>
+        <div style="position:absolute;left:36px;bottom:34px;font-size:18px;font-weight:700;color:#6B7580;">@daq_asc_um ·
+          UKM ASC UM</div>
+      </div>
+      <div id="phonesWrap"></div>
+      <div id="kinScrim" class="abs"
+        style="left:480px;top:200px;width:920px;height:680px;background:radial-gradient(ellipse at center, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.62) 45%, rgba(0,0,0,0) 75%);pointer-events:none;z-index:3;">
+      </div>
+      <div id="kinBgEcho" class="abs"
+        style="left:540px;top:240px;width:790px;height:600px;overflow:hidden;pointer-events:none;z-index:4;display:flex;align-items:center;justify-content:center;">
+        <div id="kinWatermark"
+          style="font-size:210px;font-weight:800;letter-spacing:-0.05em;white-space:nowrap;color:rgba(255,255,255,0.18);text-transform:uppercase;line-height:1;user-select:none;">
+        </div>
+      </div>
+      <div id="kin" class="abs"
+        style="left:550px;width:770px;top:260px;height:560px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:5;">
+        <div id="kinEy" style="position:relative;z-index:6;margin-bottom:14px;">Recap Pembinaan DAQ</div>
+        <div id="kinStack"
+          style="position:relative;width:100%;height:150px;display:flex;align-items:center;justify-content:center;">
+          <div id="kinEchoTop" class="kinOutline abs" style="left:0;right:0;text-align:center;pointer-events:none;">
+          </div>
+          <div id="kinEchoBot" class="kinOutline abs" style="left:0;right:0;text-align:center;pointer-events:none;">
+          </div>
+          <div id="kinWord"
+            style="position:relative;z-index:4;display:inline-flex;align-items:baseline;justify-content:center;"><span
+              id="kwL">RECAP</span><span id="kwSep"></span><span id="kwR"></span></div>
+        </div>
+        <div id="kinSub" style="position:relative;z-index:6;margin-top:16px;">Rekap perjalanan satu periode</div>
+      </div>
+      <div id="gridHead" class="eyebrow abs" style="left:1346px;top:206px;">Projects · 01 — 15</div>
+      <div id="gridWrap"></div>
+    </div>
+
+    <!-- ==================== [SECTION S3a] STUDIO LIGHT MACBOOK INTRO (00:09 - 00:12.5) ==================== -->
+    <div id="s3a" class="scene" style="z-index:14;">
+      <div id="s3aTxt" class="abs" style="left:0;right:0;top:52px;text-align:center;">
+        <div class="lt-eyebrow">Klaster 01 · Web &amp; Qur'an</div>
+        <div class="lt-h" style="font-size:80px;margin:10px 0 8px;">7 Karya Platform Web</div>
+        <div class="lt-sub" style="font-size:26px;">Belajar, hafalan, transparansi &amp; kesehatan hati</div>
+      </div>
+      <div id="lpA"></div>
+      <div id="dots3a"></div>
+    </div>
+
+    <!-- ==================== [SECTION S3b] 3D RADIAL ORBIT - 7 WEB KARYA (00:12.5 - 00:34) ==================== -->
+    <div id="s3b" class="scene">
+      <div id="orbCard" class="card abs" style="left:180px;top:90px;width:1560px;height:900px;">
+        <div class="eyebrow abs" style="left:46px;top:38px;">Klaster 01 · Web &amp; Qur'an</div>
+        <div id="orbDots" class="abs" style="right:46px;top:36px;display:flex;gap:10px;"></div>
+        <div id="orbRing" class="abs"
+          style="left:90px;top:60px;width:1380px;height:540px;border-radius:50%;border:2px solid rgba(16,185,129,0.30);box-shadow:0 0 40px rgba(16,185,129,0.12), inset 0 0 40px rgba(16,185,129,0.06);">
+        </div>
+        <div id="orbRing2" class="abs"
+          style="left:150px;top:96px;width:1260px;height:468px;border-radius:50%;border:2px dashed rgba(255,255,255,0.10);">
+        </div>
+        <div id="orbScreen" class="abs"
+          style="left:350px;top:110px;width:860px;height:440px;border-radius:28px;overflow:hidden;border:2px solid rgba(255,255,255,0.14);box-shadow:0 30px 80px rgba(0,0,0,0.8), 0 0 60px rgba(16,185,129,0.15);background:#0a0c0e;">
+        </div>
+        <div id="orbItems"></div>
+        <div id="orbLabels"></div>
+      </div>
+    </div>
+
+    <!-- ==================== [SECTION S4a] DIAGONAL 3D TRACK - 8 APP/AI (00:34 - 00:44) ==================== -->
+    <div id="s4a" class="scene">
+      <div id="trk" class="abs" style="left:1080px;top:410px;width:0;height:0;"></div>
+      <div class="abs"
+        style="left:0;bottom:0;width:1300px;height:460px;background:radial-gradient(ellipse at 16% 88%, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.68) 46%, rgba(0,0,0,0) 76%);pointer-events:none;z-index:2;">
+      </div>
+      <div id="trkTitle" class="abs" style="left:84px;top:70px;z-index:3;">
+        <div class="eyebrow">Klaster 02</div>
+        <div style="font-size:78px;font-weight:800;letter-spacing:-0.035em;line-height:1.05;margin-top:8px;">Mobile App
+          <span class="em">&amp; AI</span>
+        </div>
+      </div>
+      <div id="trkCap" class="abs" style="left:84px;bottom:70px;width:1100px;z-index:3;"></div>
+    </div>
+
+    <!-- ==================== [SECTION S4b] DUAL CARDS & TOGGLE SWITCH (00:44 - 00:52) ==================== -->
+    <div id="s4b" class="scene">
+      <div id="tc1" class="card abs" style="left:200px;top:96px;width:1520px;height:470px;padding:44px 52px;">
+        <div class="eyebrow">Showcase · 08 Aplikasi</div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-top:14px;">
+          <div style="font-size:84px;font-weight:800;letter-spacing:-0.04em;line-height:1;"><span class="em">+ Mobile
+              App</span> <span class="em">+ AI Qur'ani</span></div>
+          <div style="display:flex;align-items:center;gap:18px;">
+            <div style="font-size:18px;font-weight:800;color:#9AA3AD;letter-spacing:0.08em;text-align:right;">
+              SHOWCASE<br><span id="tgState" style="color:#6B7580;">OFF</span></div>
+            <div id="tgTrack" style="width:150px;height:78px;border-radius:99px;background:#2a2e34;position:relative;">
+              <div id="tgKnob"
+                style="position:absolute;left:8px;top:8px;width:62px;height:62px;border-radius:50%;background:#fff;">
+              </div>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;gap:22px;margin-top:34px;">
+          <div class="pil"
+            style="flex:1;padding:22px 26px;border-radius:24px;background:#0b0d0f;border:1.5px solid rgba(255,255,255,0.08);">
+            <div style="font-size:30px;font-weight:800;">🕌 Ibadah &amp; Tilawah</div>
+            <div style="font-size:17px;color:#9AA3AD;margin-top:6px;">Ritun · DZIKR · TARTILENS</div>
+          </div>
+          <div class="pil"
+            style="flex:1;padding:22px 26px;border-radius:24px;background:#0b0d0f;border:1.5px solid rgba(255,255,255,0.08);">
+            <div style="font-size:30px;font-weight:800;">📖 Ilmu &amp; Kaligrafi</div>
+            <div style="font-size:17px;color:#9AA3AD;margin-top:6px;">Fiqih Pedia · KHATIN · Learning</div>
+          </div>
+          <div class="pil"
+            style="flex:1;padding:22px 26px;border-radius:24px;background:#0b0d0f;border:1.5px solid rgba(255,255,255,0.08);">
+            <div style="font-size:30px;font-weight:800;">🤖 Visi AI &amp; Ekosistem</div>
+            <div style="font-size:17px;color:#9AA3AD;margin-top:6px;">ABSAR · Rizcycle</div>
+          </div>
+        </div>
+      </div>
+      <div id="tc2" class="card abs"
+        style="left:140px;top:610px;width:1640px;height:420px;padding:34px 0 0 0;overflow:hidden;">
+        <div class="eyebrow" style="padding-left:52px;">Demo Aplikasi Mobile · 08 Layar</div>
+        <div id="mphClip" class="abs" style="left:0;right:0;top:92px;height:340px;overflow:hidden;">
+          <div id="mphTrack" class="abs" style="left:0;top:0;height:340px;width:4000px;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== [SECTION S4c] GLASSY PHONE FAN & CAROUSEL - 8 APPS (00:52 - 01:13) ==================== -->
+    <div id="s4c" class="scene">
+      <div id="sphTexts"></div>
+      <div id="sphRow"></div>
+      <div id="sphDots" class="abs"
+        style="left:0;right:0;top:1008px;display:flex;justify-content:center;align-items:center;gap:10px;z-index:50;">
+      </div>
+    </div>
+
+    <!-- ==================== [SECTION S5a] SDH-STYLE PINBOARD PHOTO COLLAGE (01:13 - 01:22) ==================== -->
+    <div id="s5a" class="scene">
+      <div id="gp" class="abs"
+        style="left:50%;top:50%;width:2460px;height:1340px;margin-left:-1230px;margin-top:-670px;"></div>
+      <div id="gpCap" class="abs"
+        style="left:60px;top:48px;z-index:40;padding:18px 28px;border-radius:20px;background:rgba(15,18,22,0.88);backdrop-filter:blur(8px);border:1.5px solid rgba(16,185,129,0.45);box-shadow:0 20px 50px rgba(0,0,0,0.75);">
+        <div class="eyebrow">Rangkuman Satu Periode</div>
+        <div style="font-size:66px;font-weight:800;letter-spacing:-0.04em;line-height:1.05;margin-top:4px;"><span
+            class="em">15</span> Karya · 2026</div>
+      </div>
+    </div>
+
+    <!-- ==================== [SECTION S5b] ROTATING 3D MACBOOK OUTRO (01:22 - 01:28) ==================== -->
+    <div id="s5b" class="scene" style="z-index:14;">
+      <div id="s5bTxt" class="abs" style="left:0;right:0;top:54px;text-align:center;">
+        <div class="lt-eyebrow">Pembinaan DAQ 2026 · saatnya kamu Berkarya</div>
+        <div class="lt-h" style="font-size:90px;margin-top:10px;">See You <span style="color:#059669;">Next Year!</span>
+        </div>
+      </div>
+      <div id="lpB"></div>
+    </div>
+
+    <!-- ==================== [SECTION S6] CLOSING EMBLEM & CTA PEMBINAAN (01:28 - 01:42) ==================== -->
+    <div id="s6" class="scene">
+      <div id="emblem" class="abs" style="left:0;top:0;width:360px;height:360px;transform-origin:0 0;">
+        <svg id="embSvg" width="360" height="360" viewBox="0 0 360 360">
+          <circle cx="180" cy="180" r="150" fill="none" stroke="rgba(16,185,129,0.18)" stroke-width="3" />
+          <circle id="embArc" cx="180" cy="180" r="150" fill="none" stroke="#10B981" stroke-width="7"
+            stroke-linecap="round" stroke-dasharray="942" stroke-dashoffset="942" transform="rotate(-90 180 180)" />
+          <circle cx="180" cy="180" r="122" fill="#ffffff" stroke="rgba(16,185,129,0.45)" stroke-width="3" />
+        </svg>
+        <img id="embLogoImg" class="abs"
+          style="left:64px;top:64px;width:232px;height:232px;border-radius:50%;object-fit:contain;background:#fff;padding:8px;">
+      </div>
+      <div id="ctaLeft" class="abs" style="left:96px;top:330px;width:880px;">
+        <div class="eyebrow">Pembinaan Desain Aplikasi Al-Qur'an</div>
+        <div style="font-size:84px;font-weight:800;line-height:1.04;letter-spacing:-0.04em;margin:16px 0 20px;">
+          Pembinaan DAQ<br><span class="em">UKM ASC UM 2026</span></div>
+        <div style="font-size:26px;font-weight:600;color:#9AA3AD;line-height:1.45;margin-bottom:34px;">Universitas
+          Negeri Malang</div>
+        <div id="igChip"
+          style="display:inline-flex;align-items:center;gap:16px;padding:16px 28px;border-radius:999px;border:2px solid rgba(16,185,129,0.6);background:rgba(16,185,129,0.1);">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2">
+            <rect x="3" y="3" width="18" height="18" rx="5.5" />
+            <circle cx="12" cy="12" r="4.2" />
+            <circle cx="17.2" cy="6.8" r="1.1" fill="#10B981" />
+          </svg>
+          <span style="font-size:38px;font-weight:800;letter-spacing:-0.01em;">@daq_asc_um</span>
+        </div>
+      </div>
+      <div id="ctaCard" class="card abs" style="left:1030px;top:120px;width:800px;height:840px;padding:50px 52px;">
+        <svg class="abs" style="left:0;top:0;" width="800" height="840" viewBox="0 0 800 840">
+          <rect id="ctaDraw" x="3" y="3" width="794" height="834" rx="34" fill="none" stroke="#10B981" stroke-width="4"
+            stroke-dasharray="3400" stroke-dashoffset="3400" />
+        </svg>
+        <div style="font-size:50px;font-weight:800;letter-spacing:-0.02em;position:relative;">📢 Pembinaan Rutin 📢
+        </div>
+        <div style="position:relative;margin-top:30px;display:flex;flex-direction:column;gap:16px;">
+          <div id="cr1"
+            style="padding:20px 26px;border-radius:22px;background:#0b0d0f;border:1.5px solid rgba(255,255,255,0.08);font-size:36px;font-weight:800;">
+            🗓️ Hari Rabu &amp; Jumat</div>
+          <div id="cr2"
+            style="padding:20px 26px;border-radius:22px;background:#0b0d0f;border:1.5px solid rgba(255,255,255,0.08);font-size:36px;font-weight:800;">
+            📍 Masjid Al-Hikmah UM</div>
+          <div id="cr3"
+            style="padding:20px 26px;border-radius:22px;background:#0b0d0f;border:1.5px solid rgba(255,255,255,0.08);font-size:36px;font-weight:800;">
+            🕰️ 15.45—17.00 WIB</div>
+        </div>
+        <div id="addr"
+          style="position:relative;margin-top:22px;font-size:19px;line-height:1.5;color:#8A939E;font-weight:600;">
+          Kompleks Masjid Al-Hikmah Universitas Negeri Malang,<br>Jl. Semarang No. 5 Sumbersari, Malang 65145</div>
+        <div style="position:relative;margin-top:30px;display:flex;gap:18px;">
+          <div id="ct1"
+            style="flex:1;padding:22px 24px;border-radius:22px;background:rgba(16,185,129,0.10);border:2px solid rgba(16,185,129,0.5);">
+            <div style="font-size:30px;font-weight:800;color:#fff;">085601182182</div>
+            <div style="font-size:20px;font-weight:700;color:#6EE7B7;margin-top:4px;">Nabila</div>
+          </div>
+          <div id="ct2"
+            style="flex:1;padding:22px 24px;border-radius:22px;background:rgba(16,185,129,0.10);border:2px solid rgba(16,185,129,0.5);">
+            <div style="font-size:30px;font-weight:800;color:#fff;">085895225116</div>
+            <div style="font-size:20px;font-weight:700;color:#6EE7B7;margin-top:4px;">Citra</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <canvas id="mbCanvas" width="1920" height="1080" class="abs"
+      style="left:0;top:0;width:1920px;height:1080px;pointer-events:none;z-index:12;display:none;"></canvas>
+    <div id="streaks"></div>
+    <div id="flash"></div>
+    <div id="fadeBlack"></div>
+  </div>
+
+  <script>
+    const PRODS = [
+      { k: 'almumtazah', n: 'Al Mumtazah', tag: "Teman Perjalanan Al-Qur'an", team: 'M. Risky Hermawan' },
+      { k: 'hifzflow', n: 'HIFZFLOW', tag: "Pendamping Qur'ani Harian Berbasis Murajaah Adaptif", team: 'Dewi Nor Laila · Aisya Jaziera · Rosyada Nur M.' },
+      { k: 'harfi', n: 'HARFI', tag: 'Belajar Bahasa Arab, Seru Kayak Main Game!', team: 'Citra Nurmagumita Sani' },
+      { k: 'daqdaily', n: 'DAQDaily', tag: 'Pembinaan Tertata, dari Presensi hingga Sertifikat', team: 'Citra Nurmagumita Sani' },
+      { k: 'baitul', n: 'Baitul-Amanah', tag: 'Muamalah Keluarga Transparan & Anti-Gharar', team: 'Siti Nabila Septiani' },
+      { k: 'atsar', n: 'Atsar', tag: 'Transparansi Wakaf & Donasi Berprinsip Amanah', team: 'Sahda Tsabita Khansa · Fitri Salwa Hervanda' },
+      { k: 'qalbucare', n: 'QalbuCare', tag: "Al-Qur'an untuk Kesehatan Mental Remaja", team: 'Dewi Nor Laila · Najwa Azizah Khairunnisa' },
+      { k: 'ritun', n: 'Ritun', tag: 'Recite-to-Unlock: Disiplin Diri lewat Murajaah', team: 'M. Rifky Wicaksana · Asyam Sakhi M. · Mukaromah' },
+      { k: 'dzikr', n: 'DZIKR', tag: 'Smart Reminder Lock Screen untuk Konsistensi Berdzikir', team: 'Shofiyyah Awwalur Rohmah' },
+      { k: 'fiqih', n: 'Fiqih Pedia', tag: "Ensiklopedi Fiqih Empat Mazhab Berbasis Al-Qur'an", team: 'Fitri Salwa Hervanda · Sahda Tsabita Khansa' },
+      { k: 'khatin', n: 'KHATIN', tag: 'Kaligrafi Khat Naskhi Berbasis AI', team: 'Muhammad Ammar Ayyash · Habibulloh Zamzami' },
+      { k: 'learning', n: "Learning Qur'an", tag: 'Menulis Huruf Hijaiyah untuk Anak Usia 3–12 Tahun', team: 'Shofiyyah Awwalur Rohmah' },
+      { k: 'rizcycle', n: 'Rizcycle', tag: 'Smart Circular Waste Management Berbasis AI', team: 'Citra Nurmagumita Sani' },
+      { k: 'absar', n: 'ABSAR', tag: 'Aplikasi Pengenalan Wajah Berbasis AI untuk Presensi 1 Kamera', team: 'Asyam Sakhi Maulana · Emil Mustafidul Walida Ismani' },
+      { k: 'tartilens', n: 'TARTILENS', tag: "Pengenalan Ayat Al-Qur'an via Pemindaian Teks Arab", team: 'Amarsya Windy Nurdiana' },
+    ];
+    const pad2 = n => String(n).padStart(2, '0');
+    const WEB = [0, 1, 2, 3, 4, 5, 6];
+    const APP = [7, 8, 9, 10, 11, 12, 13, 14];
+    const PHONE_FOR = { 7: 'ritun', 8: 'dzikr', 9: 'fiqih', 10: 'khatin', 11: 'learning', 12: 'rizcycle', 13: 'absar', 14: 'tartilens' };
+    const IS_CDP_SERVER = location.protocol === 'http:' && location.hostname === '127.0.0.1' && location.pathname === '/index.html';
+    const ASSET_BASE = IS_CDP_SERVER ? '/assets' : 'master_assets';
+    const imgA = k => `${ASSET_BASE}/still_${k}_A.jpg`;
+    const imgB = k => `${ASSET_BASE}/still_${k}_B.jpg`;
+    const imgP = k => `${ASSET_BASE}/phone_${k}.jpg`;
+    const imgLogo = () => `${ASSET_BASE}/logo_daq.jpg`;
+
+    function clamp(x, a = 0, b = 1) { return Math.max(a, Math.min(b, x)); }
+    function prog(t, t0, t1) { return clamp((t - t0) / Math.max(1e-6, t1 - t0)); }
+    const lerp = (a, b, t) => a + (b - a) * t;
+    function easeOutCubic(x) { return 1 - Math.pow(1 - clamp(x), 3); }
+    function easeInCubic(x) { x = clamp(x); return x * x * x; }
+    function easeInOutCubic(x) { x = clamp(x); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+    function easeOutBack(x) { x = clamp(x); const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); }
+    // TEMPEL KODE TAMBAHAN DI SINI
+    function easeOutQuint(x) {
+      x = clamp(x);
+      return 1 - Math.pow(1 - x, 5);
+    }
+    function smoothStep(x) {
+      x = clamp(x);
+      return x * x * (3 - 2 * x);
+    }
+    function smootherStep(x) {
+      x = clamp(x);
+      return x * x * x * (x * (x * 6 - 15) + 10);
+    }
+
+    function hash(n) { const x = Math.sin(n * 127.1) * 43758.5453; return x - Math.floor(x); }
+    function hash(n) { const x = Math.sin(n * 127.1) * 43758.5453; return x - Math.floor(x); }
+    const $ = id => document.getElementById(id);
+
+    function chev(up, w) {
+      const a = up ? '10,50 55,12 100,50' : '10,12 55,50 100,12';
+      const b = up ? '10,84 55,46 100,84' : '10,46 55,84 100,46';
+      return `<svg width="${w}" height="${w * 0.873}" viewBox="0 0 110 96" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"><polyline points="${a}"/><polyline points="${b}"/></svg>`;
+    }
+    function laptopHTML(inner) {
+      const rows = [
+        Array(14).fill(1),
+        [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1.6],
+        [1.5, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1.1],
+        [1.8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1.9],
+        [2.3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2.4],
+        [1.1, 1.1, 1.1, 1.4, 5.4, 1.4, 1.1, 1, 1, 1]
+      ];
+      const kb = rows.map(r => `<div class="lpKRow">${r.map(w => `<div class="lpKey" style="flex:${w};"></div>`).join('')}</div>`).join('');
+      return `<div class="lp">
+    <div class="lpShadow"></div>
+    <div class="lpLid">
+      <div class="lpLidBack"></div>
+      <div class="lpLidRim"><div class="lpCam"></div><div class="lpScr">${inner}</div></div>
+    </div>
+    <div class="lpHinge"></div>
+    <div class="lpDeck">
+      <div class="lpDeckBottom"></div>
+      <div class="lpDeckSideL"></div>
+      <div class="lpDeckSideR"></div>
+      <div class="lpDeckFront"><div class="lpNotch"></div></div>
+      <div class="lpDeckTop">
+        <div class="lpSpkL"></div><div class="lpSpkR"></div>
+        <div class="lpKeys">${kb}</div>
+        <div class="lpPad"></div>
+      </div>
+    </div>
+  </div>`;
+    }
+
+    /* ---------- Build DOM ---------- */
+    function build() {
+      // ==================== [BUILD S1] Chevron Guides + 6-Card Masonry Feed ====================
+      $('chTop').innerHTML = chev(false, 72);
+      ['chB0', 'chB1', 'chB2'].forEach(id => $(id).innerHTML = chev(true, 72));
+      const FEED_SPEC = [
+        { p: 0, x: 20, y: 12, w: 315, h: 242, d: 2.05 },
+        { p: 1, x: 355, y: 0, w: 330, h: 195, d: 2.18 },
+        { p: 14, x: 20, y: 272, w: 315, h: 226, d: 2.30 },
+        { p: 13, x: 355, y: 214, w: 330, h: 286, d: 2.24 }, // Featured Center Card (ABSAR)
+        { p: 7, x: 705, y: 14, w: 315, h: 232, d: 2.38 },
+        { p: 3, x: 705, y: 264, w: 315, h: 234, d: 2.46 },
+      ];
+      window.__S1_FEED = FEED_SPEC;
+      $('s1Feed').innerHTML = FEED_SPEC.map((f, i) => {
+        const P = PRODS[f.p];
+        return `<div class="s1card" id="s1c${i}" style="left:${f.x}px;top:${f.y}px;width:${f.w}px;height:${f.h}px;">
+      <img id="s1im${i}" src="${imgA(P.k)}">
+      <div class="s1lbl" id="s1lb${i}"><span class="em">${pad2(f.p + 1)}</span> · ${P.n}</div>
+    </div>`;
+      }).join('');
+
+      // S2 phones
+      const ph = [['ritun'], ['fiqih'], ['rizcycle']];
+      $('phonesWrap').innerHTML = ph.map((p, i) => `<div class="fph" id="fph${i}"><img src="${imgP(p[0])}"></div>`).join('');
+      // S2 grid tiles
+      let gh = '';
+      const cells = 15;
+      for (let i = 0; i < cells; i++) {
+        gh += `<div class="tile" id="tl${i}"><img src="${imgA(PRODS[i].k)}"></div>`;
+      }
+      $('gridWrap').innerHTML = gh;
+
+      // S3a 3D MacBook Pro M3 handles WebGL screen textures; dots indicator stays HTML
+      $('lpA').innerHTML = '';
+      let dd = '<div class="abs" style="left:0;right:0;top:1000px;display:flex;justify-content:center;gap:14px;" id="dots3aIn">';
+      for (let i = 0; i < 7; i++) dd += `<div id="d3a${i}" style="width:14px;height:14px;border-radius:50%;background:#C2C7CE;"></div>`;
+      $('dots3a').innerHTML = dd + '</div>';
+
+      // S3b orbit
+      let oi = '', ol = '', od = '', os = '';
+      WEB.forEach((pi, j) => {
+        const P = PRODS[pi];
+        oi += `<div class="orb" id="orb${j}"><img src="${imgA(P.k)}"></div>`;
+        os += `<img id="osA${j}" class="abs" style="left:0;top:0;width:100%;height:100%;object-fit:cover;" src="${imgA(P.k)}"><img id="osB${j}" class="abs" style="left:0;top:0;width:100%;height:100%;object-fit:cover;opacity:0;" src="${imgB(P.k)}">`;
+        ol += `<div class="olab" id="olab${j}"><div style="font-size:30px;font-weight:800;letter-spacing:.16em;color:#10B981;">[${pad2(j + 1)}/07] · ${pad2(pi + 1)}</div><div style="font-size:78px;font-weight:800;letter-spacing:-0.04em;line-height:1.05;margin-top:4px;">${P.n}</div><div style="font-size:30px;font-weight:600;color:#C5CCD5;margin-top:6px;">${P.tag}</div><div style="font-size:22px;font-weight:700;color:#6B7580;margin-top:8px;">${P.team}</div></div>`;
+        od += `<div id="od${j}" style="width:12px;height:12px;border-radius:50%;background:#2c3138;"></div>`;
+      });
+      $('orbItems').innerHTML = oi; $('orbLabels').innerHTML = ol; $('orbDots').innerHTML = od; $('orbScreen').innerHTML = os;
+
+      // S4a track
+      let tc = '';
+      APP.forEach((pi, i) => {
+        const P = PRODS[pi];
+        tc += `<div class="tcard" id="tcd${i}" style="left:${i * 700 - 300}px;"><img src="${imgA(P.k)}"><div class="tstrip">${pad2(pi + 1)} · ${P.n}</div></div>`;
+      });
+      $('trk').innerHTML = tc;
+
+      // S4b mini phones (12 for seamless loop)
+      let mp = '';
+      for (let r = 0; r < 2; r++) APP.forEach((pi, i) => {
+        mp += `<div class="mph" style="left:${(r * 8 + i) * 230 + 40}px;"><img src="${imgP(PHONE_FOR[pi])}"></div>`;
+      });
+      $('mphTrack').innerHTML = mp;
+
+      // ==================== [BUILD S4c] 3D Fan-Unfurl + Glassy Carousel V2 ====================
+      let sp = '', st = '', sd = '';
+      APP.forEach((pi, j) => {
+        const P = PRODS[pi];
+        sp += `<div class="sph" id="sph${j}"><div class="isl"></div><div class="scr"><img id="simg${j}" src="${imgP(PHONE_FOR[pi])}"><div class="frost" id="sfr${j}"></div></div><div class="shd"></div></div>`;
+        st += `<div class="abs" id="stx${j}" style="left:0;right:0;top:46px;text-align:center;"><div class="lt-eyebrow">[${pad2(j + 1)}/08] · Mobile App &amp; AI · ${pad2(pi + 1)}</div><div class="lt-h" style="font-size:80px;margin:8px 0 8px;line-height:1.05;">${P.n}</div><div class="lt-sub" style="font-size:28px;">${P.tag}</div><div style="font-size:21px;font-weight:700;color:#6B7280;margin-top:8px;">${P.team}</div></div>`;
+        sd += `<div class="s4dot" id="s4d${j}" style="width:10px;"></div>`;
+      });
+      $('sphRow').innerHTML = sp; $('sphTexts').innerHTML = st; $('sphDots').innerHTML = sd;
+
+      // ==================== [BUILD S5a] SDH Pinboard Collage (15 Karya + 1 Stat) ====================
+      // Catatan geser/urut: koordinat x,y pada papan 2460x1340, rot = kemiringan (-3..+3 deg),
+      // z = lapisan tumpukan, st = detik masuk kartu, fx/fy = arah datang kartu.
+      const PIN_CARDS = [
+        // Band 2 Center Heart (Hero Wave 1 — muncul duluan saat kamera masih zoom-in)
+        { p: -1, x: 1230, y: 355, w: 560, h: 294, rot: 1.4, z: 15, fx: 0, fy: 0, st: 73.05 },
+        { p: 0, x: 645, y: 348, w: 565, h: 296, rot: -1.9, z: 12, fx: -80, fy: -60, st: 73.25 },
+        { p: 13, x: 675, y: 660, w: 570, h: 298, rot: 2.0, z: 13, fx: -120, fy: 220, st: 73.50 },
+        { p: 14, x: 1265, y: 665, w: 565, h: 296, rot: -1.7, z: 14, fx: 160, fy: 220, st: 73.75 },
+        // Band 1 Top Row (Wave 2 — meluncur masuk dari atas saat kamera mulai zoom-out)
+        { p: 1, x: 140, y: 55, w: 540, h: 284, rot: -2.3, z: 7, fx: -320, fy: -340, st: 74.25 },
+        { p: 2, x: 705, y: 42, w: 545, h: 286, rot: 1.6, z: 9, fx: 0, fy: -380, st: 74.50 },
+        { p: 3, x: 1275, y: 58, w: 540, h: 284, rot: -1.8, z: 8, fx: 260, fy: -360, st: 74.75 },
+        { p: 4, x: 1830, y: 45, w: 520, h: 274, rot: 2.2, z: 7, fx: 380, fy: -320, st: 75.00 },
+        // Band 2 & 3 Side Wings (Wave 2/3 — masuk dari kiri dan kanan)
+        { p: 5, x: 105, y: 365, w: 525, h: 276, rot: 2.1, z: 8, fx: -440, fy: 20, st: 75.25 },
+        { p: 8, x: 1805, y: 345, w: 535, h: 280, rot: -2.2, z: 9, fx: 420, fy: -30, st: 75.50 },
+        { p: 6, x: 125, y: 665, w: 535, h: 280, rot: -2.0, z: 9, fx: -430, fy: 120, st: 75.75 },
+        { p: 9, x: 1845, y: 655, w: 520, h: 274, rot: 2.4, z: 8, fx: 440, fy: 100, st: 76.00 },
+        // Band 4 Bottom Row (Wave 3 — menutup kolase penuh dari bawah)
+        { p: 7, x: 150, y: 975, w: 535, h: 280, rot: 1.9, z: 7, fx: -340, fy: 360, st: 76.25 },
+        { p: 10, x: 705, y: 980, w: 540, h: 284, rot: -2.2, z: 9, fx: -80, fy: 380, st: 76.50 },
+        { p: 11, x: 1270, y: 975, w: 545, h: 286, rot: 1.6, z: 10, fx: 120, fy: 380, st: 76.75 },
+        { p: 12, x: 1830, y: 965, w: 525, h: 276, rot: -1.8, z: 8, fx: 380, fy: 350, st: 77.00 },
+      ];
+      window.__PIN_CARDS = PIN_CARDS;
+      let g = '';
+      PIN_CARDS.forEach((c, i) => {
+        const baseStyle = `left:${c.x}px;top:${c.y}px;width:${c.w}px;height:${c.h}px;z-index:${c.z};`;
+        if (c.p === -1) {
+          g += `<div class="gc stat" id="gc${i}" style="${baseStyle}"><div class="gcf"><div style="font-size:112px;font-weight:800;color:#10B981;line-height:1;letter-spacing:-0.04em;">15</div><div style="font-size:24px;font-weight:800;letter-spacing:.2em;color:#E5E7EB;margin-top:8px;">KARYA · 2026</div><div style="font-size:14px;font-weight:700;letter-spacing:.18em;color:#6EE7B7;margin-top:10px;">@DAQ_ASC_UM</div></div></div>`;
+        } else {
+          const P = PRODS[c.p];
+          g += `<div class="gc" id="gc${i}" style="${baseStyle}"><div class="gcf"><img src="${imgA(P.k)}"><div class="gcl"><span class="em">${pad2(c.p + 1)}</span><span>${P.n}</span></div></div></div>`;
+        }
+      });
+      g += `<div id="gpSweep" class="abs" style="left:0;top:0;width:2460px;height:1340px;z-index:25;pointer-events:none;background:linear-gradient(108deg, rgba(16,185,129,0) 38%, rgba(255,255,255,0.22) 50%, rgba(16,185,129,0.24) 53%, rgba(16,185,129,0) 63%);background-size:300% 100%;mix-blend-mode:screen;"></div>`;
+      $('gp').innerHTML = g;
+
+      // S1, S5b, S6 official logo asset binding
+      $('s1LogoImg').src = imgLogo();
+      $('embLogoImg').src = imgLogo();
+
+      // S5b 3D WebGL MacBook Pro M3 handles CTA Retina screen directly; keep container empty
+      $('lpB').innerHTML = '';
+
+      // Streaks
+      let sk = '';
+      for (let i = 0; i < 16; i++) sk += `<div class="streak" id="sk${i}"></div>`;
+      $('streaks').innerHTML = sk;
+
+      // Kick off async WebGL MacBook Pro M3 GLB + screen texture decode immediately
+      if (window.__mbReady) window.__mbReady();
+    }
+
+    /* ==================== [ENGINE 3D] THREE.JS MACBOOK PRO M3 16" (S3a & S5b) ==================== */
+    const MB3D = {
+      promise: null,
+      ready: false,
+      failed: false,
+      renderer: null,
+      scene: null,
+      camera: null,
+      pivot: null,
+      shadowMesh: null,
+      screenMat: null,
+      texA: null,
+      cvsA: null,
+      ctxA: null,
+      texB: null,
+      cvsB: null,
+      ctxB: null,
+      webImgs: [],
+      logoImg: null,
+      lastKeyA: '',
+      lastKeyB: '',
+    };
+
+    function mbLoadImg(src, key) {
+      return new Promise(resolve => {
+        const im = new Image();
+        im.onload = () => {
+          if (im.decode) im.decode().catch(() => { }).finally(() => resolve(im));
+          else resolve(im);
+        };
+        im.onerror = () => resolve(null);
+        im.src = (window.MB_SCR_B64 && key && window.MB_SCR_B64[key]) ? window.MB_SCR_B64[key] : src;
+      });
+    }
+
+    function mbContain16x9(ctx, im, y0, hArea) {
+      if (!im || !im.naturalWidth) return;
+      const dw = 1600;
+      const dh = Math.min(hArea, Math.round(dw / (im.naturalWidth / im.naturalHeight)));
+      const dy = y0 + Math.round((hArea - dh) * 0.5);
+      ctx.drawImage(im, 0, 0, im.naturalWidth, im.naturalHeight, 0, dy, dw, dh);
+    }
+
+    function mbDrawTopBar(ctx, title) {
+      ctx.save();
+      ctx.fillStyle = '#090d0c';
+      ctx.fillRect(0, 0, 1600, 40);
+      ctx.fillStyle = 'rgba(255,255,255,0.06)';
+      ctx.fillRect(0, 39, 1600, 1);
+      // Subtle macOS traffic dots far left (notch-safe)
+      const cols = ['#ef4444', '#f59e0b', '#10b981'];
+      cols.forEach((c, idx) => {
+        ctx.beginPath();
+        ctx.arc(28 + idx * 22, 20, 6.5, 0, Math.PI * 2);
+        ctx.fillStyle = c;
+        ctx.fill();
+      });
+      ctx.fillStyle = '#9CA3AF';
+      ctx.font = '600 16px "Plus Jakarta Sans", "Segoe UI", sans-serif';
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(title, 1572, 20);
+      ctx.restore();
+    }
+
+    function mbUpdateTexA(lt) {
+      const { ctxA, texA, webImgs } = MB3D;
+      if (!ctxA || !texA) return;
+      // Switch evenly across 01 Al Mumtazah, 02 HIFZFLOW, 03 HARFI with silky 0.22s dissolve
+      const fadeDur = 0.22;
+      let idx = Math.min(2, Math.floor(Math.max(0, lt) / 1.05));
+      let prev = idx, mix = 1.0;
+      const seg = Math.max(0, lt) / 1.05;
+      const frac = seg - Math.floor(seg);
+      if (idx > 0 && frac < fadeDur / 1.05) {
+        prev = idx - 1;
+        mix = easeInOutCubic(clamp(frac / (fadeDur / 1.05)));
+      }
+      const qMix = mix >= 0.995 ? 1 : Math.round(mix * 20) / 20;
+      const key = `${prev}_${idx}_${qMix}`;
+      if (MB3D.lastKeyA === key) return;
+      MB3D.lastKeyA = key;
+
+      const titles = ['01 · Al Mumtazah — Pembinaan DAQ 2026', '02 · HIFZFLOW — Pembinaan DAQ 2026', '03 · HARFI — Pembinaan DAQ 2026'];
+      const captions = [
+        '01 / 07  ·  AL MUMTAZAH  ·  M. RISKY HERMAWAN',
+        '02 / 07  ·  HIFZFLOW  ·  DEWI NOR LAILA DKK.',
+        '03 / 07  ·  HARFI  ·  CITRA NURMAGUMITA SANI'
+      ];
+      ctxA.fillStyle = '#070b0a';
+      ctxA.fillRect(0, 0, 1600, 1000);
+      if (qMix < 0.995 && webImgs[prev]) {
+        ctxA.globalAlpha = 1.0;
+        mbContain16x9(ctxA, webImgs[prev], 40, 900);
+      }
+      if (webImgs[idx]) {
+        ctxA.globalAlpha = qMix;
+        mbContain16x9(ctxA, webImgs[idx], 40, 900);
+      }
+      ctxA.globalAlpha = 1.0;
+
+      // Bottom clean dark status deck (notch/dock feel, keeps native 16:9 image 100% uncropped)
+      ctxA.fillStyle = '#090d0c';
+      ctxA.fillRect(0, 940, 1600, 60);
+      ctxA.fillStyle = 'rgba(16,185,129,0.28)';
+      ctxA.fillRect(0, 940, 1600, 1.5);
+      ctxA.fillStyle = '#10B981';
+      ctxA.beginPath();
+      ctxA.arc(38, 970, 5.5, 0, Math.PI * 2);
+      ctxA.fill();
+      ctxA.fillStyle = '#E5E7EB';
+      ctxA.font = '700 18px "Plus Jakarta Sans", "Segoe UI", sans-serif';
+      ctxA.textAlign = 'left';
+      ctxA.textBaseline = 'middle';
+      ctxA.fillText(captions[idx], 58, 970);
+      ctxA.fillStyle = '#10B981';
+      ctxA.font = '800 17px "Plus Jakarta Sans", "Segoe UI", sans-serif';
+      ctxA.textAlign = 'right';
+      ctxA.fillText('KLASTER WEB  ·  UKM ASC UM', 1564, 970);
+
+      // Subtle retina anti-glare diagonal reflection
+      const g = ctxA.createLinearGradient(0, 0, 1200, 900);
+      g.addColorStop(0, 'rgba(255,255,255,0.055)');
+      g.addColorStop(0.36, 'rgba(255,255,255,0.015)');
+      g.addColorStop(0.50, 'rgba(255,255,255,0)');
+      ctxA.fillStyle = g;
+      ctxA.fillRect(0, 40, 1600, 960);
+      mbDrawTopBar(ctxA, titles[idx]);
+      texA.needsUpdate = true;
+    }
+
+    function mbUpdateTexB(typedText, pulse) {
+      const { ctxB, texB, logoImg } = MB3D;
+      if (!ctxB || !texB) return;
+      const qPulse = Math.round(pulse * 12);
+      const key = `${typedText.length}_${qPulse}`;
+      if (MB3D.lastKeyB === key) return;
+      MB3D.lastKeyB = key;
+
+      ctxB.clearRect(0, 0, 1600, 1000);
+      // Radial dark studio emerald backdrop
+      const bg = ctxB.createRadialGradient(800, 390, 40, 800, 440, 920);
+      bg.addColorStop(0, '#13352a');
+      bg.addColorStop(0.48, '#08130f');
+      bg.addColorStop(1, '#020403');
+      ctxB.fillStyle = bg;
+      ctxB.fillRect(0, 0, 1600, 1000);
+
+      // Subtle architectural dot matrix
+      ctxB.fillStyle = 'rgba(16,185,129,0.095)';
+      for (let x = 80; x < 1600; x += 64) {
+        for (let y = 80; y < 960; y += 64) {
+          ctxB.fillRect(x, y, 2, 2);
+        }
+      }
+      mbDrawTopBar(ctxB, 'DAQ Showcase · UKM ASC UM 2026');
+
+      // Official DAQ circular medallion
+      const cx = 800, cy = 360, r = 144;
+      ctxB.save();
+      ctxB.shadowColor = `rgba(16,185,129,${(0.58 + 0.25 * (qPulse / 12)).toFixed(2)})`;
+      ctxB.shadowBlur = 58;
+      ctxB.beginPath();
+      ctxB.arc(cx, cy, r + 6, 0, Math.PI * 2);
+      ctxB.fillStyle = '#10B981';
+      ctxB.fill();
+      ctxB.restore();
+
+      ctxB.save();
+      ctxB.beginPath();
+      ctxB.arc(cx, cy, r, 0, Math.PI * 2);
+      ctxB.fillStyle = '#ffffff';
+      ctxB.fill();
+      ctxB.clip();
+      if (logoImg && logoImg.naturalWidth) {
+        const pad = 16;
+        const sz = r * 2 - pad * 2;
+        ctxB.drawImage(logoImg, cx - r + pad, cy - r + pad, sz, sz);
+      }
+      ctxB.restore();
+
+      // Headline live typing
+      ctxB.textAlign = 'center';
+      ctxB.textBaseline = 'middle';
+      ctxB.font = '800 62px "Plus Jakarta Sans", "Segoe UI", sans-serif';
+      ctxB.fillStyle = '#ffffff';
+      const showCaret = typedText.length > 0 && typedText.length < 29;
+      const line = typedText + (showCaret ? '|' : '');
+      ctxB.fillText(line || 'Pembinaan DAQ UKM ASC UM 2026'.slice(0, 1), 800, 610);
+
+      // Handle CTA + pill tags
+      ctxB.font = '800 34px "Plus Jakarta Sans", "Segoe UI", sans-serif';
+      ctxB.fillStyle = '#10B981';
+      ctxB.fillText('@daq_asc_um', 800, 696);
+
+      // Clean minimal pill badge at bottom
+      const pw = 540, ph = 56, px = 800 - pw / 2, py = 766;
+      ctxB.fillStyle = 'rgba(16,185,129,0.12)';
+      ctxB.strokeStyle = 'rgba(16,185,129,0.52)';
+      ctxB.lineWidth = 2;
+      ctxB.beginPath();
+      ctxB.roundRect(px, py, pw, ph, 28);
+      ctxB.fill();
+      ctxB.stroke();
+      ctxB.font = '700 22px "Plus Jakarta Sans", "Segoe UI", sans-serif';
+      ctxB.fillStyle = '#A7F3D0';
+      ctxB.fillText('15 KARYA  ·  WEB  ·  MOBILE APP  ·  AI', 800, py + ph / 2);
+
+      texB.needsUpdate = true;
+    }
+
+    window.__mbReady = function () {
+      if (MB3D.promise) return MB3D.promise;
+      MB3D.promise = (async () => {
+        try {
+          if (typeof THREE === 'undefined' || !THREE.GLTFLoader || !window.MACBOOK_GLB_B64) {
+            MB3D.failed = true;
+            return;
+          }
+          const canvas = $('mbCanvas');
+          const renderer = new THREE.WebGLRenderer({
+            canvas,
+            antialias: true,
+            alpha: true,
+            powerPreference: 'high-performance',
+            preserveDrawingBuffer: true
+          });
+          renderer.setPixelRatio(1);
+          renderer.setSize(1920, 1080, false);
+          renderer.outputEncoding = THREE.sRGBEncoding;
+          renderer.toneMapping = THREE.ACESFilmicToneMapping;
+          renderer.toneMappingExposure = 1.12;
+
+          const scene = new THREE.Scene();
+          if (THREE.RoomEnvironment) {
+            const pmrem = new THREE.PMREMGenerator(renderer);
+            scene.environment = pmrem.fromScene(new THREE.RoomEnvironment(), 0.04).texture;
+          }
+          scene.add(new THREE.AmbientLight(0xffffff, 0.28));
+          const key = new THREE.DirectionalLight(0xffffff, 1.38);
+          key.position.set(3.6, 5.8, 4.4);
+          scene.add(key);
+          const fill = new THREE.DirectionalLight(0xe2e8f0, 0.42);
+          fill.position.set(-4.5, 2.2, 3.0);
+          scene.add(fill);
+          const rim = new THREE.DirectionalLight(0x10B981, 0.95);
+          rim.position.set(-2.4, 2.6, -4.6);
+          scene.add(rim);
+
+          const camera = new THREE.PerspectiveCamera(24, 1920 / 1080, 0.1, 40);
+          camera.position.set(0, 1.84, 6.35);
+          camera.lookAt(0, 0.82, 0);
+
+          // Soft studio contact floor shadow
+          const shCvs = document.createElement('canvas');
+          shCvs.width = 512; shCvs.height = 512;
+          const sctx = shCvs.getContext('2d');
+          const sg = sctx.createRadialGradient(256, 256, 12, 256, 256, 248);
+          sg.addColorStop(0.00, 'rgba(15,23,42,0.44)');
+          sg.addColorStop(0.42, 'rgba(15,23,42,0.23)');
+          sg.addColorStop(0.75, 'rgba(15,23,42,0.06)');
+          sg.addColorStop(1.00, 'rgba(15,23,42,0)');
+          sctx.fillStyle = sg;
+          sctx.fillRect(0, 0, 512, 512);
+          const shTex = new THREE.CanvasTexture(shCvs);
+          const shMesh = new THREE.Mesh(
+            new THREE.PlaneGeometry(3.85, 3.25),
+            new THREE.MeshBasicMaterial({ map: shTex, transparent: true, depthWrite: false, opacity: 0.80 })
+          );
+          shMesh.rotation.x = -Math.PI / 2;
+          shMesh.position.set(0, -0.10, -0.05);
+          scene.add(shMesh);
+
+          // Preload screen textures from inline base64 data URIs (taint-free on file:/// & HTTP)
+          const [w0, w1, w2, logoIm] = await Promise.all([
+            mbLoadImg(imgA('almumtazah'), 'almumtazah'),
+            mbLoadImg(imgA('hifzflow'), 'hifzflow'),
+            mbLoadImg(imgA('harfi'), 'harfi'),
+            mbLoadImg(imgLogo(), 'logo')
+          ]);
+          MB3D.webImgs = [w0, w1, w2];
+          MB3D.logoImg = logoIm;
+
+          const maxAniso = Math.min(8, renderer.capabilities.getMaxAnisotropy() || 1);
+          const cvsA = document.createElement('canvas');
+          cvsA.width = 1600; cvsA.height = 1000;
+          const texA = new THREE.CanvasTexture(cvsA);
+          texA.flipY = true;
+          texA.encoding = THREE.sRGBEncoding;
+          texA.anisotropy = maxAniso;
+
+          const cvsB = document.createElement('canvas');
+          cvsB.width = 1600; cvsB.height = 1000;
+          const texB = new THREE.CanvasTexture(cvsB);
+          texB.flipY = true;
+          texB.encoding = THREE.sRGBEncoding;
+          texB.anisotropy = maxAniso;
+
+          // Decode offline Base64 GLB -> ArrayBuffer -> GLTFLoader.parse
+          const bin = atob(window.MACBOOK_GLB_B64);
+          const u8 = new Uint8Array(bin.length);
+          for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+
+          const gltf = await new Promise((resolve, reject) => {
+            new THREE.GLTFLoader().parse(u8.buffer, '', resolve, reject);
+          });
+
+          const model = gltf.scene;
+          const box = new THREE.Box3().setFromObject(model);
+          const c = new THREE.Vector3();
+          const sz = new THREE.Vector3();
+          box.getCenter(c);
+          box.getSize(sz);
+
+          const sc = 2.34 / Math.max(sz.x, sz.y, sz.z);
+          const norm = new THREE.Group();
+          model.position.set(-c.x, -box.min.y, -c.z);
+          norm.add(model);
+          norm.scale.setScalar(sc);
+
+          const pivot = new THREE.Group();
+          pivot.add(norm);
+          scene.add(pivot);
+
+          const screenMat = new THREE.MeshBasicMaterial({ map: texA, toneMapped: false });
+          model.traverse(obj => {
+            if (obj.isMesh && obj.name === 'Object_123') {
+              obj.material = screenMat;
+            }
+          });
+
+          MB3D.renderer = renderer;
+          MB3D.scene = scene;
+          MB3D.camera = camera;
+          MB3D.pivot = pivot;
+          MB3D.shadowMesh = shMesh;
+          MB3D.screenMat = screenMat;
+          MB3D.texA = texA; MB3D.cvsA = cvsA; MB3D.ctxA = cvsA.getContext('2d');
+          MB3D.texB = texB; MB3D.cvsB = cvsB; MB3D.ctxB = cvsB.getContext('2d');
+          MB3D.ready = true;
+          mbUpdateTexA(0);
+          mbUpdateTexB('', 0.5);
+        } catch (err) {
+          console.error('MB3D init failed:', err);
+          MB3D.failed = true;
+        }
+      })();
+      return MB3D.promise;
+    };
+
+    function renderMacbook3D(mode, lt, t) {
+      if (!MB3D.ready) return;
+      const { renderer, scene, camera, pivot, shadowMesh, screenMat, texA, texB } = MB3D;
+      if (mode === 's3a') {
+        if (screenMat.map !== texA) { screenMat.map = texA; screenMat.needsUpdate = true; }
+        mbUpdateTexA(lt);
+        const e = easeOutCubic(prog(lt, -0.2, 1.55));
+        const floatY = Math.sin(t * 2.1) * 0.022;
+        pivot.position.set(0, lerp(-0.24, 0.04, e) + floatY, 0);
+        pivot.rotation.set(
+          lerp(0.06, -0.015, e) + Math.cos(t * 1.4) * 0.012,
+          lerp(-1.02, -0.22, e) + prog(lt, 1.4, 3.5) * 0.30,
+          lerp(0.045, 0.01, e)
+        );
+        pivot.scale.setScalar(lerp(0.92, 1.0, e));
+        shadowMesh.scale.set(1.0 + floatY * 0.6, 1.0 + floatY * 0.6, 1);
+        shadowMesh.material.opacity = 0.72 * lerp(0.55, 1.0, e);
+      } else if (mode === 's5b') {
+        if (screenMat.map !== texB) { screenMat.map = texB; screenMat.needsUpdate = true; }
+        const S = 'Pembinaan DAQ UKM ASC UM 2026';
+        const typed = S.slice(0, Math.floor(prog(lt, 1.0, 3.55) * S.length));
+        mbUpdateTexB(typed, 0.5 + 0.5 * Math.sin(t * 3.2));
+
+        // Silky 360-deg showcase orbital pass: fast over rear lid & side edge, graceful slowdown over hero display!
+        const u = clamp(lt / 6.0);
+        const g = u + 0.118 * Math.sin(2 * Math.PI * u);
+        const heroBell = Math.sin(Math.PI * u);
+        const floatY = Math.sin(t * 2.0) * 0.024;
+        pivot.position.set(0, 0.03 + floatY, 0);
+        pivot.rotation.set(
+          0.04 - 0.08 * heroBell,
+          lerp(-3.45, 2.90, g),
+          Math.sin(u * Math.PI * 2) * -0.035
+        );
+        pivot.scale.setScalar(0.95 + 0.07 * heroBell);
+        // Elongate ground shadow softly with silhouette footprint
+        const cosY = Math.abs(Math.cos(pivot.rotation.y));
+        shadowMesh.scale.set(lerp(0.76, 1.06, cosY), lerp(0.88, 1.02, cosY), 1);
+        shadowMesh.material.opacity = 0.74;
+      }
+      renderer.render(scene, camera);
+    }
+
+    function syncMbCanvas(t) {
+      const c = $('mbCanvas');
+      if (!MB3D.ready) { c.style.display = 'none'; return; }
+      const s3aEl = $('s3a'), s5bEl = $('s5b');
+      const s3aOn = s3aEl.style.display !== 'none';
+      const s5bOn = s5bEl.style.display !== 'none';
+      const activeEl = s3aOn ? s3aEl : (s5bOn ? s5bEl : null);
+      if (!activeEl) { c.style.display = 'none'; return; }
+      c.style.display = 'block';
+      c.style.opacity = activeEl.style.opacity || '1';
+      c.style.transform = activeEl.style.transform || 'none';
+      c.style.filter = activeEl.style.filter || 'none';
+    }
+
+    window.preloadAssets = async function () {
+      window.__CDP_MODE = true;
+      if (!document.getElementById('chTop').innerHTML) build();
+      await Promise.all([
+        ...Array.from(document.images).map(i => i.decode().catch(() => null)),
+        window.__mbReady ? window.__mbReady() : Promise.resolve()
+      ]);
+    };
+
+    /* ==================== [TIMELINE MASTER] URUTAN & DURASI TIAP SECTION ====================
+       Format SC: [id_section, detik_mulai, detik_selesai, transisi_masuk, transisi_keluar]
+       Kalau mau geser/tukar urutan section, cukup ubah jam mulai-selesai di SC, BND, LIGHT.
+       Catatan: S1 berdurasi 6.0s (0..6.0s), sedangkan fungsi update S2..S6 otomatis digeser T_SHIFT = +2.0s!
+    ====================================================================================== */
+    const T_SHIFT = 2.0;
+    const H = 0.25;
+    const SC = [
+      ['s1', 0.0, 6.0, '', 'zoom'], // S1: Mixed Opening Teaser + Search + Feed (6s)
+      ['s2', 6.0, 11.0, 'zoom', 'spin'], // S2: Bento Hero & STEKO Kinetic Typography (5s)
+      ['s3a', 11.0, 14.5, 'spin', 'flip'], // S3a: Light Studio MacBook Pro Klaster Web (3.5s)
+      ['s3b', 14.5, 36.0, 'flip', 'tilt'], // S3b: 3D Radial Orbit - 7 Web Karya (21.5s)
+      ['s4a', 36.0, 46.0, 'tilt', 'spin'], // S4a: Diagonal Track - 8 Mobile/AI (10s)
+      ['s4b', 46.0, 54.0, 'spin', 'flip'], // S4b: Dual Floating Cards + Toggle ON (8s)
+      ['s4c', 54.0, 75.0, 'flip', 'zoom'], // S4c: 3D Phone Fan + Glassy Carousel V2 - 8 Apps (21s)
+      ['s5a', 75.0, 84.0, 'zoom', 'spin'], // S5a: SDH Pinboard Photo Collage - 15 Karya (9s)
+      ['s5b', 84.0, 90.0, 'spin', 'zoom'], // S5b: Rotating 3D MacBook Pro Outro (6s)
+      ['s6', 90.0, 104.0, 'zoom', ''], // S6: Closing Emblem & CTA Pembinaan (14s)
+    ];
+    const BND = [6.0, 11.0, 14.5, 36.0, 46.0, 54.0, 75.0, 84.0, 90.0];
+    const LIGHT = [[11.0, 14.5], [54.0, 75.0], [84.0, 90.0]];
+
+
+    /* =========================================================
+       FINAL SCENE TRANSITIONS — CINEMATIC SOFT DEPTH
+    ========================================================= */
+
+    function trf(style, p, sgn) {
+      p = smootherStep(p);
+
+      switch (style) {
+        case 'spin':
+          return `
+        perspective(2400px)
+        rotateZ(${(sgn * p * 7).toFixed(2)}deg)
+        translateY(${(sgn * p * 16).toFixed(1)}px)
+        scale(${(1 + p * 0.075).toFixed(4)})
+      `;
+
+        case 'flip':
+          return `
+        perspective(2600px)
+        rotateY(${(sgn * p * 12).toFixed(2)}deg)
+        rotateX(${(-sgn * p * 3).toFixed(2)}deg)
+        scale(${(1 + p * 0.035).toFixed(4)})
+      `;
+
+        case 'tilt':
+          return `
+        perspective(2400px)
+        rotateX(${(sgn * p * 9).toFixed(2)}deg)
+        rotateZ(${(-sgn * p * 2.5).toFixed(2)}deg)
+        translateY(${(-sgn * p * 22).toFixed(1)}px)
+        scale(${(1 + p * 0.025).toFixed(4)})
+      `;
+
+        case 'zoom':
+          return `
+        scale(${(1 + p * (sgn > 0 ? 0.085 : -0.055)).toFixed(4)})
+      `;
+      }
+
+      return 'none';
+    }
+
+    function applyScenes(t) {
+      SC.forEach(([id, a, b, sIn, sOut], idx) => {
+        const e = $(id);
+
+        const vis =
+          t >= a - H - 0.01 &&
+          t <= b + H + 0.01;
+
+        if (!vis) {
+          e.style.display = 'none';
+          return;
+        }
+
+        e.style.display = 'block';
+
+        const inP = idx === 0
+          ? 1
+          : smootherStep(prog(t, a - H, a + H));
+
+        const outP = idx === SC.length - 1
+          ? 0
+          : smootherStep(prog(t, b - H, b + H));
+
+        const op = clamp(inP * (1 - outP));
+
+        e.style.opacity = op.toFixed(4);
+
+        let tr = 'none';
+        let blur = 0;
+
+        if (outP > 0.0001) {
+          tr = trf(sOut, outP, -1);
+          blur = outP * 5;
+        } else if (inP < 0.9999) {
+          tr = trf(sIn, 1 - inP, 1);
+          blur = (1 - inP) * 5;
+        }
+
+        e.style.transform = tr;
+        e.style.filter =
+          blur > 0.25
+            ? `blur(${blur.toFixed(2)}px)`
+            : 'none';
+      });
+    }
+
+    function lightWeight(t) {
+      let m = 0;
+      LIGHT.forEach(([a, b]) => { m = Math.max(m, easeInOutCubic(prog(t, a - H, a + H)) * (1 - easeInOutCubic(prog(t, b - H, b + H)))); });
+      return m;
+    }
+
+    /* =========================================================
+       FINAL TRANSITION ACCENTS — SOFT LIGHT & STREAKS
+    ========================================================= */
+
+    function flashAt(t) {
+      let intensity = 0;
+
+      BND.forEach(b => {
+
+        const d = (t - (b + 0.015)) / 0.105;
+
+        const pulse = Math.exp(-0.5 * d * d);
+
+        intensity = Math.max(
+          intensity,
+          0.30 * pulse
+        );
+
+      });
+
+      return intensity;
+    }
+
+    const AX = Math.cos(-28 * Math.PI / 180);
+    const AY = Math.sin(-28 * Math.PI / 180);
+
+    function streaks(t) {
+
+      for (let i = 0; i < 16; i++) {
+
+        const e = $('sk' + i);
+
+        let best = 0;
+        let pos = null;
+
+        BND.forEach(b => {
+
+          const s0 =
+            b - 0.35 + (i % 8) * 0.045;
+
+          const p = prog(t, s0, s0 + 0.75);
+
+          if (p > 0 && p < 1) {
+
+            const envelope = Math.pow(
+              Math.sin(Math.PI * p),
+              0.8
+            );
+
+            if (envelope > best) {
+              best = envelope;
+              pos = p;
+            }
+          }
+
+        });
+
+        if (pos === null) {
+          e.style.opacity = '0';
+          continue;
+        }
+
+        const len = 620 + (i * 53) % 520;
+        const th = 1.5 + (i % 3) * 1.5;
+
+        const off = ((i * 97) % 1500) - 750;
+
+        const u = -1900 + pos * 3800;
+
+        const x = 960 + AX * u + (-AY) * off;
+        const y = 540 + AY * u + AX * off;
+
+        e.style.width = len + 'px';
+        e.style.height = th + 'px';
+
+        e.style.opacity =
+          (0.62 * best).toFixed(4);
+
+        e.style.transform = `
+      translate3d(
+        ${x.toFixed(2)}px,
+        ${y.toFixed(2)}px,
+        0
+      )
+      rotate(-28deg)
+    `;
+
+      }
+    }
+
+    /* ==================== [UPDATE S1] MIX OPENING TEASER + SEARCH + FEED (00:00 - 00:06) ==================== */
+    function u_s1(t) {
+      // Fase 1 (0.00 - 1.85s): Teks pembuka cepat dengan aura hijau emerald lalu badge DAQ (ref ssstik.io_1796354082370.mp4)
+      const aura = $('s1Aura'), teaser = $('s1Teaser'), sWord = $('s1Word'), badge = $('s1Badge');
+      const inTeaser = t < 1.98;
+      teaser.style.display = inTeaser ? 'flex' : 'none';
+      if (inTeaser) {
+        const words = ['15 Karya', 'Satu Periode', 'UKM ASC UM'];
+        const wi = Math.floor(t / 0.44);
+        const outF = 1 - prog(t, 1.72, 1.96);
+        aura.style.opacity = (clamp(prog(t, 0.0, 0.25)) * outF * (0.85 + 0.15 * Math.sin(t * 7))).toFixed(3);
+        if (wi < 3) {
+          const lt = t - wi * 0.44;
+          const p = easeOutBack(prog(lt, 0, 0.16));
+          sWord.style.display = 'block';
+          badge.style.display = 'none';
+          sWord.textContent = words[wi];
+          sWord.style.opacity = (clamp(prog(lt, 0, 0.08)) * (1 - prog(lt, 0.36, 0.44))).toFixed(3);
+          sWord.style.transform = `scale(${lerp(0.84, 1.0, p).toFixed(3)})`;
+        } else {
+          const lt = t - 1.32;
+          const p = easeOutBack(prog(lt, 0, 0.22));
+          sWord.style.display = 'none';
+          badge.style.display = 'flex';
+          badge.style.opacity = (clamp(prog(lt, 0, 0.10)) * outF).toFixed(3);
+          badge.style.transform = `scale(${(lerp(0.65, 1.0, p) * lerp(1.0, 0.72, prog(t, 1.72, 1.96))).toFixed(3)})`;
+        }
+      } else {
+        aura.style.opacity = '0';
+      }
+
+      // Fase 2 (1.80 - 5.15s): Search Pill dengan aura glow di atas + 6 kartu skeleton -> gambar produk live
+      const g = easeInOutCubic(prog(t, 1.82, 2.38));
+      const pillW = 980 * g;
+      const pill = $('pill');
+      pill.style.width = pillW + 'px';
+      pill.style.padding = `0 ${Math.min(44, pillW * 0.1)}px`;
+      pill.style.opacity = (g * clamp(prog(t, 1.78, 1.98))).toFixed(3);
+
+      const gx = 960 + pillW / 2 + 78 * g;
+      const click = (t >= 5.05 && t <= 5.28) ? Math.sin(prog(t, 5.05, 5.28) * Math.PI) : 0;
+      const clicked = t >= 5.05;
+      const gl = $('glass');
+      const glOp = clamp(prog(t, 1.78, 2.02));
+      gl.style.left = (gx - 44) + 'px';
+      gl.style.top = (220 - 44) + 'px';
+      gl.style.opacity = glOp.toFixed(3);
+      gl.style.transform = `scale(${(glOp * (1 - 0.2 * click)).toFixed(3)})`;
+      gl.style.color = clicked ? '#10B981' : '#fff';
+      gl.style.filter = clicked ? 'drop-shadow(0 0 18px #10B981)' : 'none';
+
+      const S = 'Pembinaan DAQ 2026';
+      const n = Math.floor(prog(t, 2.25, 3.55) * S.length);
+      $('pillTxt').textContent = S.slice(0, n);
+      $('caret').style.opacity = (t > 2.15 && t < 3.90 && Math.floor(t * 7) % 2 === 0) ? 1 : 0;
+      if (clicked) pill.style.boxShadow = '0 0 0 6px rgba(16,185,129,0.42), 0 0 70px rgba(16,185,129,0.65)';
+      else pill.style.boxShadow = '0 0 38px rgba(16,185,129,0.42), 0 0 80px rgba(16,185,129,0.18)';
+
+      // Chevron signature tetap tampil mengapit atas dan bawah komposisi
+      const chA = prog(t, 1.95, 2.40) * (1 - prog(t, 5.45, 5.85));
+      ['chTop', 'chB0', 'chB1', 'chB2'].forEach((id, i) => {
+        $(id).style.opacity = (chA * (0.35 + 0.65 * (Math.sin(t * 6 - i * 0.9) * 0.5 + 0.5))).toFixed(3);
+      });
+
+      // Kartu Skeleton -> Foto Produk Live Pop-in (terinspirasi Pinterest Masonry Video Referensi)
+      const feed = window.__S1_FEED || [];
+      feed.forEach((f, i) => {
+        const cEl = $('s1c' + i), imEl = $('s1im' + i), lbEl = $('s1lb' + i);
+        const pSk = easeOutCubic(prog(t, f.d, f.d + 0.42));
+        const pImg = easeOutCubic(prog(t, f.d + 1.45, f.d + 1.95));
+        const pulse = (t >= f.d && pImg < 0.95) ? (0.88 + 0.12 * Math.sin(t * 6 + i)) : 1;
+        const feat = (i === 3 && t >= 4.45); // Spotlight kartu unggulan ABSAR saat cursor masuk
+        const fGlow = feat ? prog(t, 4.45, 4.85) : 0;
+        cEl.style.opacity = (pSk * pulse).toFixed(3);
+        cEl.style.transform = `translateY(${((1 - pSk) * 34).toFixed(1)}px) scale(${(0.94 + 0.06 * pSk + 0.03 * fGlow).toFixed(3)})`;
+        cEl.style.borderColor = fGlow > 0.1 ? `rgba(16,185,129,${(0.3 + 0.65 * fGlow).toFixed(2)})` : 'rgba(255,255,255,0.10)';
+        cEl.style.boxShadow = fGlow > 0.1 ? `0 0 36px rgba(16,185,129,${(0.55 * fGlow).toFixed(2)}), 0 22px 48px rgba(0,0,0,0.8)` : '0 20px 44px rgba(0,0,0,0.65)';
+        imEl.style.opacity = pImg.toFixed(3);
+        lbEl.style.opacity = pImg.toFixed(3);
+      });
+
+      // Fase 3 (4.35 - 5.95s): Kursor mengklik ikon Search + Pill konfirmasi "15 Karya · Pembinaan DAQ ✓"
+      const cm = easeInOutCubic(prog(t, 4.35, 5.02));
+      const cx = lerp(1680, 1522, cm), cy = lerp(880, 232, cm);
+      const cur = $('cur1');
+      cur.style.left = cx + 'px'; cur.style.top = cy + 'px';
+      cur.style.opacity = (prog(t, 4.20, 4.45) * (1 - prog(t, 5.45, 5.75))).toFixed(3);
+      cur.style.transform = `scale(${(1 - 0.22 * click).toFixed(3)})`;
+
+      const rp = prog(t, 5.05, 5.75);
+      const r = $('ring1');
+      r.style.left = (gx - 60) + 'px'; r.style.top = (220 - 60) + 'px';
+      r.style.opacity = rp > 0 && rp < 1 ? (1 - rp).toFixed(3) : 0;
+      r.style.transform = `scale(${(0.5 + rp * 3.0).toFixed(3)})`;
+
+      const confP = easeOutBack(prog(t, 5.10, 5.42));
+      const confEl = $('s1Confirm');
+      confEl.style.opacity = (clamp(prog(t, 5.10, 5.26)) * (1 - prog(t, 5.75, 5.98))).toFixed(3);
+      confEl.style.transform = `translate(-50%, -50%) scale(${(0.75 + 0.25 * confP).toFixed(3)})`;
+    }
+
+    /* [DATA S2] Teks Kinetik Gaya STEKO (Triple Outline, Split-Merge, Watermark Drift, Giant Shrink) */
+    const KW = [
+      { a: 4.00, b: 5.05, l: 'RECAP', sep: '', r: '', plain: 'RECAP', sz: 144, ey: 'Recap Pembinaan DAQ', sub: 'Rekap perjalanan satu periode', mode: 'triple', emOut: false },
+      { a: 5.05, b: 6.25, l: 'IDE-IDE', sep: '&nbsp;', r: '<span class="em">DAQ</span>', plain: 'IDE-IDE DAQ', sz: 108, ey: "Pembinaan Desain Aplikasi Al-Qur'an", sub: 'Dari ruang kelas menjadi karya nyata', mode: 'split', emOut: false, wm: 'IDE-IDE DAQ · IDE-IDE DAQ' },
+      { a: 6.25, b: 6.62, l: '15', sep: '&nbsp;', r: '<span class="em">KARYA</span>', plain: '15 KARYA', sz: 120, ey: 'Satu Periode Pembinaan', sub: 'Web &amp; Aplikasi AI Islami', mode: 'punch', emOut: false, wm: '15 KARYA' },
+      { a: 6.62, b: 7.50, l: 'SATU', sep: '&nbsp;', r: 'PERIODE', plain: 'SATU PERIODE', sz: 96, ey: 'Satu Periode Pembinaan', sub: '15 ide · web &amp; aplikasi Islami', mode: 'shrink', emOut: false, wm: 'PERIODE' },
+      { a: 7.50, b: 9.05, l: '<span class="em">20</span>', sep: '', r: '<span class="em">26</span>', plain: '2026', sz: 164, ey: 'Showcase 15 Karya', sub: 'UKM ASC Universitas Negeri Malang', mode: 'finale', emOut: true, wm: '2026' },
+    ];
+    /* ==================== [UPDATE S2] BENTO HERO & KINETIC TEXT (00:04 - 00:09) ==================== */
+    function u_s2(t) {
+      const sp = easeOutCubic(prog(t, 3.85, 4.5));
+      $('strat').style.transform = `perspective(2000px) translateX(${((1 - sp) * -140).toFixed(1)}px) rotateY(${(16 - 6 * (1 - sp) + Math.sin(t * 1.3) * 1.5).toFixed(2)}deg)`;
+      $('strat').style.opacity = clamp(sp * 1.6).toFixed(3);
+      const cfg = [
+        { x: -225, y: 30, rz: -14, ry: 20, st: 4.1 },
+        { x: 0, y: -70, rz: 0, ry: 0, st: 4.25 },
+        { x: 225, y: 30, rz: 14, ry: -20, st: 4.4 },
+      ];
+      cfg.forEach((c, i) => {
+        const p = easeOutBack(prog(t, c.st, c.st + 0.5));
+        const fl = Math.sin(t * 1.7 + i * 1.3) * 12;
+        const e = $('fph' + i);
+        e.style.opacity = clamp(prog(t, c.st, c.st + 0.25)).toFixed(3);
+        e.style.transform = `perspective(1800px) translate(${c.x}px, ${(c.y + fl + (1 - p) * 120).toFixed(1)}px) rotateZ(${c.rz}deg) rotateY(${c.ry}deg) scale(${(0.6 + 0.4 * p).toFixed(3)})`;
+        e.style.zIndex = i === 1 ? 1 : 2;
+      });
+
+      // Kinetic Typography Tengah Gaya STEKO (ssstik.io_1796352456538.mp4)
+      let ki = 0;
+      KW.forEach((k, i) => { if (t >= k.a) ki = i; });
+      const k = KW[ki];
+      const lt = t - k.a;
+      const dur = k.b - k.a;
+      $('kwL').innerHTML = k.l;
+      $('kwSep').innerHTML = k.sep;
+      $('kwR').innerHTML = k.r;
+      $('kinEy').innerHTML = k.ey;
+      $('kinSub').innerHTML = k.sub;
+      $('kinWord').style.fontSize = k.sz + 'px';
+
+      const topEl = $('kinEchoTop'), botEl = $('kinEchoBot'), wmEl = $('kinWatermark');
+      topEl.textContent = k.plain; botEl.textContent = k.plain;
+      topEl.style.fontSize = k.sz + 'px'; botEl.style.fontSize = k.sz + 'px';
+      topEl.className = 'kinOutline abs' + (k.emOut ? ' em-stroke' : '');
+      botEl.className = 'kinOutline abs' + (k.emOut ? ' em-stroke' : '');
+
+      let lx = 0, rx = 0, wScale = 1, wBlur = 0, echoDist = 0, echoOp = 0, wmOp = 0, wmX = 0, wmSc = 1, chroma = 0;
+
+      if (k.mode === 'triple') {
+        const pIn = easeOutBack(prog(lt, 0, 0.25));
+        wScale = lerp(1.22, 1.0, pIn);
+        chroma = 1 - prog(lt, 0, 0.28);
+        const bloom = Math.sin(Math.PI * prog(lt, 0.18, 0.92));
+        echoDist = 92 * Math.pow(clamp(bloom), 0.72);
+        echoOp = clamp(bloom * 1.45);
+      } else if (k.mode === 'split') {
+        const col = 1 - easeOutCubic(prog(lt, 0, 0.34));
+        lx = -190 * col;
+        rx = 190 * col;
+        const hit = Math.sin(Math.PI * prog(lt, 0.30, 0.48));
+        wScale = 1 + 0.06 * hit;
+        chroma = hit * 0.7;
+        wmOp = 0.11 * prog(lt, 0.22, 0.42) * (1 - prog(lt, dur - 0.18, dur));
+        wmX = lerp(95, -115, prog(lt, 0.20, dur));
+      } else if (k.mode === 'punch') {
+        const p = easeOutCubic(prog(lt, 0, 0.18));
+        wScale = lerp(1.65, 1.0, p);
+        wBlur = (1 - p) * 6;
+        wmOp = 0.10 * prog(lt, 0, 0.12);
+        wmSc = lerp(1.35, 1.05, prog(lt, 0, dur));
+      } else if (k.mode === 'shrink') {
+        const p = easeOutCubic(prog(lt, 0, 0.24));
+        wScale = lerp(1.68, 1.0, p);
+        chroma = (1 - p) * 0.85;
+        const bloom = Math.sin(Math.PI * prog(lt, 0.24, 0.80));
+        echoDist = 78 * Math.pow(clamp(bloom), 0.75);
+        echoOp = clamp(bloom * 1.4);
+        wmOp = 0.09 * prog(lt, 0.08, 0.25) * (1 - prog(lt, dur - 0.16, dur));
+        wmSc = 1.25;
+      } else if (k.mode === 'finale') {
+        const col = 1 - easeInOutCubic(prog(lt, 0, 0.32));
+        lx = -75 * col;
+        rx = 75 * col;
+        const bloom = Math.sin(Math.PI * prog(lt, 0.30, 1.22));
+        echoDist = 104 * Math.pow(clamp(bloom), 0.70);
+        echoOp = clamp(bloom * 1.45);
+        chroma = (1 - prog(lt, 0.26, 0.48)) * (lt > 0.25 ? 0.8 : 0);
+        wmOp = 0.09 * prog(lt, 0.30, 0.55);
+        wmSc = lerp(1.15, 1.35, prog(lt, 0.30, dur));
+      }
+
+      $('kwL').style.transform = `translateX(${lx.toFixed(1)}px)`;
+      $('kwR').style.transform = `translateX(${rx.toFixed(1)}px)`;
+      $('kinWord').style.transform = `scale(${wScale.toFixed(3)})`;
+      $('kinWord').style.filter = wBlur > 0.2 ? `blur(${wBlur.toFixed(1)}px)` : 'none';
+      $('kinWord').style.textShadow = chroma > 0.03
+        ? `${(-7 * chroma).toFixed(1)}px 0 rgba(16,185,129,0.9), ${(7 * chroma).toFixed(1)}px 0 rgba(239,68,68,0.75), 0 10px 50px rgba(0,0,0,0.9)`
+        : '0 10px 50px rgba(0,0,0,0.9), 0 0 60px rgba(0,0,0,0.9)';
+
+      topEl.style.opacity = echoOp.toFixed(3);
+      botEl.style.opacity = echoOp.toFixed(3);
+      topEl.style.transform = `translateY(${(-echoDist).toFixed(1)}px)`;
+      botEl.style.transform = `translateY(${echoDist.toFixed(1)}px)`;
+
+      wmEl.textContent = k.wm || '';
+      wmEl.style.opacity = wmOp.toFixed(3);
+      wmEl.style.transform = `translateX(${wmX.toFixed(1)}px) scale(${wmSc.toFixed(3)})`;
+
+      // Eyebrow dan Subteks otomatis memberi ruang vertikal saat Triple Outline Echo mekar
+      const gapShift = echoDist > 1 ? (echoDist * 1.12 + k.sz * 0.12) : 0;
+      const eyOp = clamp(prog(t, 4.10, 4.28)) * clamp(prog(lt, 0, 0.14));
+      $('kinEy').style.opacity = eyOp.toFixed(3);
+      $('kinSub').style.opacity = eyOp.toFixed(3);
+      $('kinEy').style.transform = `translateY(${(-gapShift).toFixed(1)}px)`;
+      $('kinSub').style.transform = `translateY(${gapShift.toFixed(1)}px)`;
+      $('kin').style.opacity = clamp(prog(t, 4.05, 4.22)).toFixed(3);
+      $('kin').style.transform = 'none';
+      $('gridHead').style.opacity = prog(t, 4.3, 4.6).toFixed(3);
+      const act = Math.floor((t - 5.0) / 0.3);
+      for (let i = 0; i < 15; i++) {
+        const col = i % 3, row = Math.floor(i / 3);
+        const st = 4.35 + i * 0.07;
+        const p = easeOutBack(prog(t, st, st + 0.4));
+        const e = $('tl' + i);
+        e.style.left = (1346 + col * 184) + 'px'; e.style.top = (250 + row * 108) + 'px';
+        e.style.opacity = clamp(prog(t, st, st + 0.18)).toFixed(3);
+        const lit = i < 15 && t > 5.0 && (act % 15) === i;
+        e.style.transform = `perspective(1400px) rotateY(${(-16 * (1 - p) - 6).toFixed(1)}deg) scale(${((0.7 + 0.3 * p) * (lit ? 1.08 : 1)).toFixed(3)})`;
+        e.style.borderColor = lit ? '#10B981' : 'rgba(255,255,255,0.10)';
+        e.style.boxShadow = lit ? '0 0 26px rgba(16,185,129,0.8)' : 'none';
+      }
+    }
+
+    /* ==================== [UPDATE S3a] STUDIO LIGHT MACBOOK INTRO (00:09 - 00:12.5) ==================== */
+    function u_s3a(t) {
+      const lt = t - 9.0;
+      renderMacbook3D('s3a', lt, t);
+      const tp = easeOutBack(prog(t, 9.05, 9.6));
+      $('s3aTxt').style.opacity = clamp(prog(t, 9.0, 9.35)).toFixed(3);
+      $('s3aTxt').style.transform = `translateY(${((1 - tp) * 36).toFixed(1)}px)`;
+      for (let i = 0; i < 7; i++) {
+        const p = prog(t, 9.4 + i * 0.1, 9.7 + i * 0.1);
+        $('d3a' + i).style.background = (i <= Math.floor((t - 9.5) / 0.4) ? '#059669' : '#C2C7CE');
+        $('d3a' + i).style.opacity = p;
+      }
+    }
+
+    /* ==================== [UPDATE S3b] 3D RADIAL ORBIT - 7 WEB KARYA (00:12.5 - 00:34) ==================== */
+    function u_s3b(t) {
+      const lt = t - 12.5;
+      const k = Math.min(6, Math.floor(lt / 3.0));
+      const frac = lt / 3.0 - k;
+      let f = k + (k < 6 ? easeInOutCubic(clamp((frac - 0.8) / 0.2)) : 0);
+      f = clamp(f, 0, 6);
+      const cx = 780, cy = 330, rx = 690, ry = 270;
+      const ci = $('orbCard');
+      const ein = easeOutCubic(prog(t, 12.4, 13.2));
+      ci.style.transform = `perspective(2600px) rotateX(${(16 + (1 - ein) * 10).toFixed(2)}deg) rotateY(${(-14 + Math.sin(t * 0.6) * 3).toFixed(2)}deg) rotateZ(-1.5deg) translateY(${((1 - ein) * 60).toFixed(1)}px)`;
+      for (let j = 0; j < 7; j++) {
+        const ang = (90 + (j - f) * 360 / 7) * Math.PI / 180;
+        const x = cx + rx * Math.cos(ang), y = cy + ry * Math.sin(ang);
+        const sd = (Math.sin(ang) + 1) / 2;
+        const act = Math.max(0, 1 - Math.abs(j - f) * 2.4);
+        const sc = (0.74 + 0.4 * sd) * (1 + 0.3 * act);
+        const e = $('orb' + j);
+        e.style.transform = `translate(${(x - 56).toFixed(1)}px, ${(y - 56).toFixed(1)}px) scale(${sc.toFixed(3)})`;
+        e.style.zIndex = Math.round(sd * 10) + (act > 0.5 ? 20 : 0);
+        e.style.opacity = (0.45 + 0.55 * sd).toFixed(3);
+        e.style.borderColor = act > 0.02 ? `rgba(16,185,129,${(0.35 + 0.65 * act).toFixed(2)})` : 'rgba(255,255,255,0.18)';
+        e.style.boxShadow = act > 0.02 ? `0 0 ${(14 + 34 * act).toFixed(0)}px rgba(16,185,129,${(0.9 * act).toFixed(2)})` : 'none';
+        // screen + labels
+        const w = clamp(1 - Math.abs(j - f) * 2.0);
+        const lT = lt - 3.0 * j;
+        const b = easeInOutCubic(prog(lT, 1.2, 1.8));
+        $('osA' + j).style.opacity = (w * (1 - b)).toFixed(3);
+        $('osB' + j).style.opacity = (w * b).toFixed(3);
+        const kb = 1.02 + 0.05 * clamp(lT / 3.0);
+        $('osA' + j).style.transform = `scale(${kb.toFixed(3)})`;
+        $('osB' + j).style.transform = `scale(${kb.toFixed(3)})`;
+        const lw = clamp(1 - Math.abs(j - f) * 2.2);
+        const lb = $('olab' + j);
+        lb.style.opacity = lw.toFixed(3);
+        lb.style.transform = `translateY(${((j - f) * 36).toFixed(1)}px)`;
+        $('od' + j).style.background = Math.round(f) === j ? '#10B981' : '#2c3138';
+      }
+      $('orbRing2').style.transform = `rotate(${(t * 6).toFixed(1)}deg)`;
+    }
+
+
+    /* =========================================================
+       FINAL S4a — CINEMATIC 3D PRODUCT TRACK
+    ========================================================= */
+
+    function u_s4a(t) {
+      const lt = t - 34.0;
+      const travel = smootherStep(prog(t, 34.05, 43.95));
+
+      const tx = lerp(900, -5400, travel);
+
+      const cameraFloat =
+        Math.sin(lt * 0.72) * 5 +
+        Math.sin(lt * 0.31) * 3;
+
+      $('trk').style.transform = `
+    perspective(2600px)
+    rotateX(56deg)
+    rotateZ(-32deg)
+    translate(${tx.toFixed(2)}px, ${cameraFloat.toFixed(2)}px)
+  `;
+
+      let near = 0;
+      let nd = Infinity;
+
+      for (let i = 0; i < 8; i++) {
+        const d = Math.abs(i * 700 + tx);
+
+        if (d < nd) {
+          nd = d;
+          near = i;
+        }
+
+        const focus = smootherStep(clamp(1 - d / 520));
+        const side = clamp(d / 1600);
+
+        const e = $('tcd' + i);
+
+        const scale = 1 + 0.105 * focus;
+
+        e.style.transform = `
+      translateY(${(-focus * 7).toFixed(2)}px)
+      scale(${scale.toFixed(4)})
+    `;
+
+        e.style.filter =
+          `brightness(${(0.72 + 0.28 * focus).toFixed(3)})`;
+
+        e.style.borderColor = focus > 0.03
+          ? `rgba(16,185,129,${(0.3 + 0.7 * focus).toFixed(3)})`
+          : 'rgba(255,255,255,0.12)';
+
+        e.style.boxShadow = `
+      0 30px 60px rgba(0,0,0,0.72),
+      0 0 ${(12 + 42 * focus).toFixed(1)}px
+      rgba(16,185,129,${(0.48 * focus).toFixed(3)})
+    `;
+
+        e.style.opacity =
+          (1 - 0.18 * side).toFixed(3);
+      }
+
+      const P = PRODS[APP[near]];
+      const cap = $('trkCap');
+
+      cap.innerHTML = `
+    <div style="
+      font-size:26px;
+      font-weight:800;
+      letter-spacing:.16em;
+      color:#10B981;
+    ">
+      [${pad2(near + 1)}/08] · ${pad2(APP[near] + 1)}
+    </div>
+
+    <div style="
+      font-size:84px;
+      font-weight:800;
+      letter-spacing:-0.04em;
+      line-height:1.05;
+    ">
+      ${P.n}
+    </div>
+
+    <div style="
+      font-size:30px;
+      font-weight:600;
+      color:#C5CCD5;
+      margin-top:5px;
+    ">
+      ${P.tag}
+    </div>
+  `;
+
+      const focus = smootherStep(clamp(1 - nd / 470));
+
+      const titleIn = easeOutQuint(prog(t, 34.2, 35.0));
+      const titleOut = 1 - smootherStep(prog(t, 36.0, 36.7));
+
+      $('trkTitle').style.opacity =
+        (titleIn * titleOut).toFixed(4);
+
+      cap.style.opacity =
+        (easeOutQuint(prog(t, 34.7, 35.2)) *
+          (0.25 + 0.75 * focus)).toFixed(4);
+
+      cap.style.transform = `
+    translateY(${((1 - focus) * 18).toFixed(2)}px)
+  `;
+    }
+
+
+    /* ==================== [UPDATE S4b] DUAL CARDS & TOGGLE SWITCH (00:44 - 00:52) ==================== */
+    function u_s4b(t) {
+      const a = easeOutCubic(prog(t, 43.8, 44.8));
+      const b = easeOutCubic(prog(t, 44.0, 45.0));
+      $('tc1').style.transform = `perspective(2600px) rotateX(${(14 + Math.sin(t * 1.1) * 1.2).toFixed(2)}deg) rotateY(${(-16 + Math.sin(t * 0.8) * 1.5).toFixed(2)}deg) rotateZ(2deg) translate(${((1 - a) * -320).toFixed(1)}px, ${(Math.sin(t * 1.5) * 8).toFixed(1)}px)`;
+      $('tc2').style.transform = `perspective(2600px) rotateX(${(10 + Math.sin(t * 1.2) * 1.2).toFixed(2)}deg) rotateY(${(-12 + Math.sin(t * 0.9) * 1.5).toFixed(2)}deg) rotateZ(-1.5deg) translate(${((1 - b) * 360).toFixed(1)}px, ${(Math.sin(t * 1.4 + 1) * 8).toFixed(1)}px)`;
+      const on = t >= 45.4;
+      const tg = easeInOutCubic(prog(t, 45.4, 45.7));
+      $('tgKnob').style.left = (8 + 72 * tg) + 'px';
+      $('tgTrack').style.background = on ? '#10B981' : '#2a2e34';
+      $('tgTrack').style.boxShadow = on ? '0 0 40px rgba(16,185,129,0.8)' : 'none';
+      $('tgState').textContent = on ? 'ON' : 'OFF';
+      $('tgState').style.color = on ? '#10B981' : '#6B7580';
+      const x = -(((t - 44.0) * 190) % 1840);
+      $('mphTrack').style.transform = `translateX(${x.toFixed(1)}px)`;
+      document.querySelectorAll('.pil').forEach((e, i) => {
+        const p = prog(t, 45.6 + i * 0.25, 45.9 + i * 0.25);
+        e.style.opacity = (0.25 + 0.75 * p).toFixed(3);
+        e.style.borderColor = p > 0.99 ? 'rgba(16,185,129,0.55)' : 'rgba(255,255,255,0.08)';
+      });
+    }
+
+    /* =========================================================
+       FINAL S4c — PREMIUM 3D GLASS PHONE SHOWCASE
+    ========================================================= */
+
+    function u_s4c(t) {
+
+      /* 1. Cinematic fan opening */
+      const uf = smootherStep(prog(t, 52.00, 53.65));
+
+      const ufSlide = easeOutQuint(uf);
+      const ufPop = easeOutCubic(prog(t, 52.00, 53.45));
+      const spread = easeOutCubic(prog(t, 52.22, 53.72));
+
+      const deckRot = (1 - ufSlide) * -34;
+      const deckScale = lerp(0.55, 1.0, ufPop);
+      const deckY = (1 - ufSlide) * 62;
+
+      $('sphRow').style.transform = `
+    perspective(1800px)
+    translateY(${deckY.toFixed(2)}px)
+    scale(${deckScale.toFixed(4)})
+    rotate(${deckRot.toFixed(2)}deg)
+  `;
+
+      /* 2. Product carousel timeline */
+      const lt = Math.max(0, t - 53.20);
+      const step = 2.40;
+
+      const k = clamp(Math.floor(lt / step), 0, 7);
+      const frac = lt / step - k;
+
+      let f = k + (
+        k < 7
+          ? smootherStep(clamp((frac - 0.70) / 0.30))
+          : 0
+      );
+
+      f = clamp(f, 0, 7);
+
+      const deckInOp =
+        clamp(prog(t, 51.85, 52.35) * 1.5);
+
+      const activeIdx = Math.min(7, Math.round(f));
+
+      /* 3. Eight independent 3D phones */
+      for (let j = 0; j < 8; j++) {
+
+        const rawD = j - f;
+        const d = rawD * spread;
+        const ad = Math.abs(d);
+
+        const stackPeekX =
+          (1 - spread) * Math.min(3, j) * -12;
+
+        const stackPeekRot =
+          (1 - spread) * Math.min(3, j) * -4;
+
+        const x = d * 222 - 170 + stackPeekX;
+
+        const y =
+          -318 +
+          Math.pow(ad, 1.18) * 28 +
+          (ad < 0.25 ? Math.sin(t * 1.6) * 3.2 : 0);
+
+        const rz = d * 4.0 + stackPeekRot;
+        const ry = -d * 12;
+
+        const s = Math.max(0.58, 1 - 0.12 * ad);
+
+        const edgeFade = smootherStep(
+          clamp(1 - Math.max(0, Math.abs(rawD) - 2.15) * 0.75)
+        );
+
+        const op = deckInOp * edgeFade;
+
+        const e = $('sph' + j);
+
+        e.style.opacity = op.toFixed(4);
+
+        e.style.zIndex =
+          String(Math.max(1, 40 - Math.round(ad * 10)));
+
+        e.style.transform = `
+      translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0)
+      perspective(1800px)
+      rotateY(${ry.toFixed(2)}deg)
+      rotateZ(${rz.toFixed(2)}deg)
+      scale(${s.toFixed(4)})
+    `;
+
+        const isHero = ad < 0.22;
+
+        e.className = 'sph' + (isHero ? ' hero' : '');
+
+        /* 4. Refined glass reflection */
+        const frostOp = smootherStep(
+          clamp((ad - 0.16) * 0.50)
+        );
+
+        const blurPx = clamp((ad - 0.20) * 1.65);
+
+        $('sfr' + j).style.opacity =
+          frostOp.toFixed(4);
+
+        $('simg' + j).style.filter =
+          blurPx > 0.15
+            ? `blur(${blurPx.toFixed(2)}px)`
+            : 'none';
+
+        /* 5. Product typography */
+        const w = smootherStep(
+          clamp(1 - Math.abs(rawD) * 2.2)
+        );
+
+        const tx = $('stx' + j);
+
+        const textIn = easeOutQuint(
+          prog(t, 52.30, 52.90)
+        );
+
+        tx.style.opacity =
+          (w * textIn).toFixed(4);
+
+        tx.style.transform = `
+      translateY(${(rawD * 18).toFixed(2)}px)
+    `;
+
+        /* 6. Premium pagination */
+        const dot = $('s4d' + j);
+        const isAct = j === activeIdx;
+
+        dot.style.width = isAct ? '34px' : '10px';
+        dot.style.background = isAct ? '#059669' : '#B6C0CE';
+
+        dot.style.opacity =
+          easeOutQuint(prog(t, 52.5, 53.2)).toFixed(4);
+      }
+    }
+
+
+    /* ==================== [UPDATE S5a] SDH-STYLE PINBOARD PHOTO COLLAGE (01:13 - 01:22) ==================== */
+
+    /* =========================================================
+       FINAL S5a — CINEMATIC GRAND PROJECT PINBOARD
+    ========================================================= */
+
+    function u_s5a(t) {
+
+      const cards = window.__PIN_CARDS || [];
+
+      /* 1. Camera choreography */
+      const zoomP = smootherStep(
+        prog(t, 73.1, 78.6)
+      );
+
+      const driftP = smootherStep(
+        prog(t, 78.6, 81.8)
+      );
+
+      const sc =
+        lerp(1.46, 0.89, zoomP) +
+        0.025 * driftP;
+
+      const camRot =
+        lerp(1.8, -0.55, zoomP) +
+        0.35 * driftP;
+
+      const camX =
+        lerp(-42, 10, zoomP) -
+        15 * driftP;
+
+      const camY =
+        lerp(-18, 0, zoomP) +
+        8 * driftP;
+
+      $('gp').style.transform = `
+    translate3d(
+      ${camX.toFixed(2)}px,
+      ${camY.toFixed(2)}px,
+      0
+    )
+    scale(${sc.toFixed(4)})
+    rotate(${camRot.toFixed(3)}deg)
+  `;
+
+      /* 2. Individual photo arrivals */
+      cards.forEach((c, i) => {
+
+        const e = $('gc' + i);
+
+        const p = prog(t, c.st, c.st + 0.58);
+
+        if (p <= 0.001) {
+          e.style.opacity = '0';
+          return;
+        }
+
+        const reveal = easeOutQuint(p);
+        const settle = smootherStep(p);
+
+        const op = easeOutQuint(
+          prog(t, c.st, c.st + 0.25)
+        );
+
+        /* Controlled physical parallax */
+        const parX =
+          Math.sin(t * 0.65 + i * 0.73) *
+          (c.z * 0.32);
+
+        const parY =
+          Math.cos(t * 0.58 + i * 0.91) *
+          (c.z * 0.27);
+
+        const dx =
+          (1 - reveal) * c.fx +
+          parX;
+
+        const dy =
+          (1 - reveal) * c.fy +
+          parY;
+
+        const cardScale = c.st < 74.0
+          ? lerp(1.035, 1.0, settle)
+          : lerp(0.91, 1.0, settle);
+
+        const tilt =
+          c.rot +
+          (1 - settle) *
+          (c.rot > 0 ? 3.8 : -3.8);
+
+        e.style.opacity = op.toFixed(4);
+
+        e.style.transform = `
+      translate3d(
+        ${dx.toFixed(2)}px,
+        ${dy.toFixed(2)}px,
+        0
+      )
+      rotate(${tilt.toFixed(3)}deg)
+      scale(${cardScale.toFixed(4)})
+    `;
+
+        e.style.filter =
+          `brightness(${(0.90 + 0.10 * reveal).toFixed(3)})`;
+      });
+
+      /* 3. Emerald light sweep */
+      const sweep = smootherStep(
+        prog(t, 77.4, 81.4)
+      );
+
+      $('gpSweep').style.backgroundPosition =
+        `${lerp(130, -30, sweep).toFixed(2)}% 0`;
+
+      /* 4. Opening caption */
+      const capIn = easeOutQuint(
+        prog(t, 73.15, 73.7)
+      );
+
+      const capOut = 1 - smootherStep(
+        prog(t, 74.25, 74.85)
+      );
+
+      $('gpCap').style.opacity =
+        (capIn * capOut).toFixed(4);
+
+      $('gpCap').style.transform = `
+    translateY(${((1 - capIn) * 20).toFixed(2)}px)
+  `;
+    }
+
+
+    /* ==================== [UPDATE S5b] ROTATING 3D MACBOOK OUTRO (01:22 - 01:28) ==================== */
+    function u_s5b(t) {
+      const lt = t - 82.0;
+      renderMacbook3D('s5b', lt, t);
+      const tp = easeOutBack(prog(t, 82.1, 82.7));
+      $('s5bTxt').style.opacity = clamp(prog(t, 82.0, 82.4)).toFixed(3);
+      $('s5bTxt').style.transform = `translateY(${((1 - tp) * 40).toFixed(1)}px)`;
+    }
+
+
+    /* =========================================================
+       FINAL S6 — GRAND CINEMATIC CLOSING
+    ========================================================= */
+
+    function u_s6(t) {
+
+      const lt = t - 88.0;
+
+      /* 1. Official DAQ emblem */
+      const em = $('emblem');
+
+      const ep = smootherStep(
+        prog(t, 89.3, 90.2)
+      );
+
+      const sc = lerp(1.0, 0.50, ep);
+
+      const x = lerp(780, 96, ep);
+      const y = lerp(360, 120, ep);
+
+      const pop = easeOutCubic(
+        prog(t, 88.0, 88.75)
+      );
+
+      const entranceRot =
+        120 * (1 - smootherStep(prog(t, 88.0, 89.1)));
+
+      em.style.transform = `
+    translate3d(
+      ${x.toFixed(2)}px,
+      ${y.toFixed(2)}px,
+      0
+    )
+    scale(${(sc * lerp(0.55, 1.0, pop)).toFixed(4)})
+    rotate(${entranceRot.toFixed(2)}deg)
+  `;
+
+      em.style.transformOrigin = '0 0';
+
+      em.style.opacity =
+        easeOutQuint(prog(t, 88.0, 88.5)).toFixed(4);
+
+      /* 2. Continuous elegant emerald aura */
+      const breathe =
+        0.5 + 0.5 * Math.sin((t - 88.0) * 1.65);
+
+      const glow =
+        22 + 12 * breathe;
+
+      em.style.filter = `
+    drop-shadow(
+      0 0 ${glow.toFixed(1)}px
+      rgba(16,185,129,${(0.48 + 0.22 * breathe).toFixed(3)})
+    )
+  `;
+
+      /* 3. Circular emblem stroke */
+      const arcP = easeOutQuint(
+        prog(t, 88.2, 89.35)
+      );
+
+      $('embArc').setAttribute(
+        'stroke-dashoffset',
+        (942 * (1 - arcP)).toFixed(2)
+      );
+
+      /* 4. Left identity typography */
+      const lp = easeOutQuint(
+        prog(t, 89.9, 90.65)
+      );
+
+      $('ctaLeft').style.opacity =
+        lp.toFixed(4);
+
+      $('ctaLeft').style.transform = `
+    translate3d(
+      ${((1 - lp) * -75).toFixed(2)}px,
+      ${(Math.sin(t * 0.65) * 2.0 * lp).toFixed(2)}px,
+      0
+    )
+  `;
+
+      /* 5. Right information card */
+      const cp = easeOutQuint(
+        prog(t, 90.0, 90.8)
+      );
+
+      const card = $('ctaCard');
+
+      card.style.opacity = cp.toFixed(4);
+
+      card.style.transform = `
+    perspective(2600px)
+    rotateY(${(-7 * (1 - cp) + Math.sin(t * 0.45) * 0.35).toFixed(3)}deg)
+    translate3d(
+      ${((1 - cp) * 105).toFixed(2)}px,
+      ${(Math.sin(t * 0.6) * 1.6 * cp).toFixed(2)}px,
+      0
+    )
+  `;
+
+      /* 6. Elegant card outline drawing */
+      const drawP = easeOutQuint(
+        prog(t, 90.1, 91.85)
+      );
+
+      $('ctaDraw').setAttribute(
+        'stroke-dashoffset',
+        (3400 * (1 - drawP)).toFixed(2)
+      );
+
+      /* 7. Sequential CTA information reveal */
+      [
+        ['cr1', 90.9],
+        ['cr2', 91.35],
+        ['cr3', 91.8],
+        ['addr', 92.4],
+        ['ct1', 93.0],
+        ['ct2', 93.35]
+      ].forEach(([id, st]) => {
+
+        const e = $(id);
+
+        const p = easeOutQuint(
+          prog(t, st, st + 0.48)
+        );
+
+        const op = easeOutQuint(
+          prog(t, st, st + 0.27)
+        );
+
+        e.style.opacity = op.toFixed(4);
+
+        e.style.transform = `
+      translate3d(
+        ${((1 - p) * 38).toFixed(2)}px,
+        0,
+        0
+      )
+    `;
+
+      });
+
+      /* 8. Contact highlight — smooth breathing */
+      const pulse = t > 94.0
+        ? 0.5 + 0.5 * Math.sin((t - 94.0) * 2.7)
+        : 0;
+
+      ['ct1', 'ct2'].forEach(id => {
+
+        $(id).style.boxShadow = `
+      0 0 ${(15 + 23 * pulse).toFixed(2)}px
+      rgba(16,185,129,${(0.20 + 0.23 * pulse).toFixed(3)})
+    `;
+
+      });
+
+      /* 9. Instagram identity */
+      const ig = easeOutQuint(
+        prog(t, 90.4, 91.05)
+      );
+
+      $('igChip').style.opacity =
+        ig.toFixed(4);
+
+      $('igChip').style.transform = `
+    translateY(${((1 - ig) * 14).toFixed(2)}px)
+  `;
+    }
+
+
+    window.renderFrame = function (fidx, t) {
+      if (!$('chTop').innerHTML) build();
+      const L = lightWeight(t);
+      $('bgLight').style.opacity = L.toFixed(3);
+      $('bgDark').style.opacity = (1 - L).toFixed(3);
+      $('diag').style.opacity = (1 - L).toFixed(3);
+      $('diag').style.transform = `translate(${(-t * 14).toFixed(1)}px, ${(t * 8).toFixed(1)}px)`;
+      applyScenes(t);
+      const ts = t - T_SHIFT;
+      if (t < 6.4) u_s1(t);
+      if (t >= 5.7 && t < 11.4) u_s2(ts);
+      if (t >= 10.7 && t < 14.9) u_s3a(ts);
+      if (t >= 14.2 && t < 36.4) u_s3b(ts);
+      if (t >= 35.7 && t < 46.4) u_s4a(ts);
+      if (t >= 45.7 && t < 54.4) u_s4b(ts);
+      if (t >= 53.7 && t < 75.4) u_s4c(ts);
+      if (t >= 74.7 && t < 84.4) u_s5a(ts);
+      if (t >= 83.7 && t < 90.4) u_s5b(ts);
+      if (t >= 89.7) u_s6(ts);
+      syncMbCanvas(t);
+      streaks(t);
+      let fl = flashAt(t);
+      if (t > 83.2 && t < 84.1) fl = Math.max(fl, easeInOutCubic(prog(t, 83.2, 83.9)) * (1 - prog(t, 83.95, 84.25)));
+      $('flash').style.opacity = fl.toFixed(3);
+      $('fadeBlack').style.opacity = prog(t, 103.2, 104.0).toFixed(3);
+    };
+
+    /* Standalone Browser Preview Player (auto-disabled during CDP render) */
+    (function initManualPreview() {
+      if (IS_CDP_SERVER || window.__CDP_MODE) return;
+      const TOTAL = 104.0;
+      let playing = true, curT = 0.0, lastMs = performance.now();
+      const vp = $('vp');
+
+      function fitViewport() {
+        if (window.__CDP_MODE) return;
+        document.documentElement.style.cssText = 'width:100vw;height:100vh;overflow:hidden;background:#000;';
+        document.body.style.cssText = 'width:100vw;height:100vh;overflow:hidden;background:#000;display:flex;align-items:center;justify-content:center;font-family:"Plus Jakarta Sans","Segoe UI",sans-serif;color:#fff;';
+        const sc = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+        vp.style.flexShrink = '0';
+        vp.style.transformOrigin = 'center center';
+        vp.style.transform = `scale(${sc.toFixed(4)})`;
+      }
+      fitViewport();
+      window.addEventListener('resize', fitViewport);
+
+      const hud = document.createElement('div');
+      hud.id = 'manualHud';
+      hud.style.cssText = 'position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9999;background:rgba(15,18,22,0.88);backdrop-filter:blur(10px);border:1px solid rgba(16,185,129,0.45);border-radius:16px;padding:10px 16px;display:flex;flex-direction:column;gap:8px;min-width:680px;max-width:94vw;box-shadow:0 12px 32px rgba(0,0,0,0.75);font-size:13px;';
+      hud.innerHTML = `
+    <div style="display:flex;align-items:center;gap:12px;">
+      <button id="mhPlay" style="background:#10B981;color:#052e16;border:none;border-radius:8px;padding:6px 14px;font-weight:800;cursor:pointer;font-size:13px;">Pause</button>
+      <button id="mhAudio" style="background:rgba(16,185,129,0.18);color:#A7F3D0;border:1px solid rgba(16,185,129,0.5);border-radius:8px;padding:6px 11px;font-weight:800;cursor:pointer;font-size:12px;white-space:nowrap;">🔊 Sound: Klik</button>
+      <input id="mhRange" type="range" min="0" max="${TOTAL}" step="0.033" value="0" style="flex:1;accent-color:#10B981;cursor:pointer;">
+      <span id="mhTime" style="font-variant-numeric:tabular-nums;font-weight:700;color:#e5e7eb;min-width:155px;text-align:right;">00:00.0 / 01:44.0</span>
+    </div>
+    <div id="mhJumps" style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;"></div>`;
+      document.body.appendChild(hud);
+
+      // Preview-only audio track sync (master_v5_audio.wav, auto-unlocked on first user interaction)
+      const aud = new Audio('master_v5_audio.wav');
+      aud.preload = 'auto';
+      let audWanted = true, audUnlocked = false, audMissing = false;
+      function setAudioBtn() {
+        const b = $('mhAudio');
+        if (!b) return;
+        if (audMissing) {
+          b.textContent = '🔇 Audio N/A';
+          b.style.background = 'rgba(255,255,255,0.08)'; b.style.color = '#9CA3AF';
+        } else if (!audWanted) {
+          b.textContent = '🔇 Muted';
+          b.style.background = 'rgba(255,255,255,0.08)'; b.style.color = '#D1D5DB';
+        } else if (!audUnlocked) {
+          b.textContent = '🔊 Sound (Klik)';
+          b.style.background = 'rgba(245,158,11,0.22)'; b.style.color = '#FDE68A';
+        } else {
+          b.textContent = '🔊 Sound ON';
+          b.style.background = 'rgba(16,185,129,0.25)'; b.style.color = '#6EE7B7';
+        }
+      }
+      aud.addEventListener('error', () => { audMissing = true; setAudioBtn(); });
+      function syncAudio(forceSeek) {
+        if (audMissing) return;
+        if (!audWanted || !playing) {
+          if (!aud.paused) aud.pause();
+          if (forceSeek && isFinite(aud.duration)) aud.currentTime = Math.min(curT, Math.max(0, aud.duration - 0.05));
+          return;
+        }
+        if (forceSeek || Math.abs((aud.currentTime || 0) - curT) > 0.22) {
+          if (!aud.readyState || isFinite(aud.duration)) {
+            try { aud.currentTime = curT; } catch (_) { }
+          }
+        }
+        if (aud.paused) {
+          aud.play().then(() => { audUnlocked = true; setAudioBtn(); }).catch(() => { setAudioBtn(); });
+        }
+      }
+      function unlockAndSync(forceSeek) {
+        if (audMissing || !audWanted) return;
+        audUnlocked = true;
+        syncAudio(forceSeek);
+        setAudioBtn();
+      }
+      setAudioBtn();
+      $('mhAudio').onclick = () => {
+        if (audMissing) return;
+        if (!audUnlocked && audWanted) { unlockAndSync(true); return; }
+        audWanted = !audWanted;
+        if (audWanted) audUnlocked = true;
+        syncAudio(true);
+        setAudioBtn();
+      };
+
+      const jumps = [
+        ['S1 Opening', 3.9], ['S2 Hero', 7.2], ['S3a Laptop', 12.5], ['S3b Web Orbit', 17.0],
+        ['S4a Track 3D', 40.0], ['S4b Toggle', 48.5], ['S4c Glassy HP', 70.4], ['S5a Kolase SDH', 79.5],
+        ['S5b Laptop End', 87.0], ['S6 CTA', 96.0]
+      ];
+      const jWrap = $('mhJumps');
+      jumps.forEach(([lbl, ts]) => {
+        const b = document.createElement('button');
+        b.textContent = lbl;
+        b.style.cssText = 'background:rgba(255,255,255,0.08);color:#d1d5db;border:1px solid rgba(255,255,255,0.14);border-radius:6px;padding:4px 9px;font-size:11px;font-weight:700;cursor:pointer;';
+        b.onclick = () => { curT = ts; renderFrame(Math.round(curT * 30), curT); updateHud(); unlockAndSync(true); };
+        jWrap.appendChild(b);
+      });
+
+      function fmt(s) {
+        const m = Math.floor(s / 60), r = (s % 60).toFixed(1).padStart(4, '0');
+        return `${String(m).padStart(2, '0')}:${r}`;
+      }
+      function updateHud() {
+        $('mhRange').value = curT.toFixed(2);
+        const sc = SC.find(([, a, b]) => curT >= a && curT <= b);
+        $('mhTime').textContent = `${fmt(curT)} / 01:44.0 · ${sc ? sc[0] : ''}`;
+      }
+      $('mhPlay').onclick = () => {
+        playing = !playing;
+        $('mhPlay').textContent = playing ? 'Pause' : 'Play';
+        lastMs = performance.now();
+        if (playing) unlockAndSync(true);
+        else syncAudio(true);
+      };
+      $('mhRange').oninput = e => {
+        curT = parseFloat(e.target.value);
+        renderFrame(Math.round(curT * 30), curT);
+        updateHud();
+        unlockAndSync(true);
+      };
+      window.addEventListener('pointerdown', e => {
+        if (!audUnlocked && audWanted && playing && e.target.id !== 'mhAudio') unlockAndSync(false);
+      }, { passive: true });
+      window.addEventListener('keydown', e => {
+        if (e.code === 'Space') { e.preventDefault(); $('mhPlay').click(); }
+        if (e.code === 'ArrowRight') { curT = Math.min(TOTAL, curT + 1.0); renderFrame(Math.round(curT * 30), curT); updateHud(); unlockAndSync(true); }
+        if (e.code === 'ArrowLeft') { curT = Math.max(0, curT - 1.0); renderFrame(Math.round(curT * 30), curT); updateHud(); unlockAndSync(true); }
+      });
+
+      function tick(now) {
+        if (window.__CDP_MODE) { try { aud.pause(); } catch (_) { } hud.remove(); return; }
+        const dt = (now - lastMs) / 1000;
+        lastMs = now;
+        let wrapped = false;
+        if (playing) {
+          curT += dt;
+          if (curT > TOTAL) { curT = 0; wrapped = true; }
+        }
+        if (audUnlocked) syncAudio(wrapped);
+        renderFrame(Math.round(curT * 30), curT);
+        updateHud();
+        requestAnimationFrame(tick);
+      }
+      if (!$('chTop').innerHTML) build();
+      renderFrame(0, 0);
+      requestAnimationFrame(tick);
+    })();
+  </script>
+</body>
+
+</html>

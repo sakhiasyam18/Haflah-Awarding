@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8" />
+<title>Atsar — 16:9 Showcase</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #FDFBF5; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #1C1917; }
+  .stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: linear-gradient(135deg, #FDFBF5 0%, #FFF7E6 48%, #EFFAF4 100%); }
+  .blob { position: absolute; border-radius: 50%; filter: blur(95px); pointer-events: none; }
+  .b1 { width: 760px; height: 760px; background: rgba(217, 119, 6, 0.16); top: -200px; left: -120px; }
+  .b2 { width: 680px; height: 680px; background: rgba(16, 185, 129, 0.16); bottom: -200px; right: -100px; }
+
+  .topbar { position: absolute; top: 38px; left: 88px; right: 88px; height: 42px; display: flex; align-items: center; justify-content: space-between; z-index: 40; }
+  .tb-pill { display: inline-flex; align-items: center; gap: 10px; padding: 8px 18px; border-radius: 999px; background: rgba(255,255,255,0.92); border: 1.5px solid rgba(180,83,9,0.22); font-size: 14px; font-weight: 800; color: #92400E; text-transform: uppercase; letter-spacing: 0.04em; }
+  .tb-dot { width: 9px; height: 9px; border-radius: 50%; background: #D97706; }
+  .tb-right { display: flex; align-items: center; gap: 16px; font-size: 15px; font-weight: 700; color: #57534E; }
+  .progress-track { width: 145px; height: 7px; border-radius: 999px; background: rgba(180,83,9,0.12); overflow: hidden; }
+  .progress-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #D97706, #059669); }
+
+  .split-stage { position: absolute; inset: 110px 88px 66px 88px; display: flex; align-items: center; gap: 56px; z-index: 25; perspective: 1800px; }
+  .cinema-card {
+    width: 960px; height: 617px; border-radius: 32px; overflow: hidden;
+    border: 6px solid #FFFFFF; box-shadow: 0 38px 80px rgba(120, 53, 15, 0.16);
+    flex-shrink: 0; position: relative; background: #1C1917;
+  }
+  .cinema-card canvas { width: 100%; height: 100%; display: block; object-fit: cover; }
+  .live-chip { position: absolute; top: 20px; left: 20px; padding: 8px 16px; border-radius: 999px; background: rgba(255,255,255,0.92); color: #065F46; font-size: 13px; font-weight: 800; box-shadow: 0 8px 20px rgba(0,0,0,0.12); }
+
+  .right-panel { flex: 1; display: flex; flex-direction: column; gap: 20px; }
+  .ats-title { font-size: 60px; font-weight: 800; letter-spacing: -0.04em; color: #064E3B; line-height: 1; }
+  .ats-sub { font-size: 21px; font-weight: 600; color: #57534E; line-height: 1.45; }
+
+  .pipe-box { display: flex; flex-direction: column; gap: 14px; margin: 6px 0; }
+  .pipe-step {
+    background: rgba(255,255,255,0.92); border: 2px solid #E7E5E4; border-radius: 20px;
+    padding: 18px 22px; display: flex; align-items: center; gap: 16px;
+    box-shadow: 0 10px 24px rgba(120,53,15,0.05);
+  }
+  .pipe-step.lit { border-color: #10B981; background: #ECFDF5; box-shadow: 0 14px 30px rgba(16,185,129,0.16); }
+  .ps-dot { width: 42px; height: 42px; border-radius: 12px; background: #F5F5F4; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+  .pipe-step.lit .ps-dot { background: #10B981; color: #fff; }
+  .ps-t { font-size: 19px; font-weight: 800; color: #1C1917; }
+  .ps-s { font-size: 14px; font-weight: 600; color: #57534E; }
+  .ps-badge { margin-left: auto; font-size: 12px; font-weight: 800; padding: 6px 12px; border-radius: 999px; background: #FEF3C7; color: #92400E; }
+  .pipe-step.lit .ps-badge { background: #059669; color: #fff; }
+
+  .auth-box { background: rgba(255,255,255,0.94); border: 1.5px solid #D1FAE5; border-radius: 20px; padding: 16px 22px; }
+
+  .lockup { position: absolute; inset: 0; z-index: 60; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; background: radial-gradient(circle, rgba(253,251,245,0.97), rgba(255,247,230,0.99)); pointer-events: none; }
+  .cl-b { padding: 10px 22px; border-radius: 999px; background: #FEF3C7; color: #92400E; font-size: 16px; font-weight: 800; margin-bottom: 20px; }
+  .cl-t { font-size: 76px; font-weight: 800; letter-spacing: -0.04em; color: #064E3B; margin-bottom: 14px; }
+  .cl-tg { font-size: 28px; font-weight: 700; color: #B45309; margin-bottom: 14px; max-width: 900px; }
+  .cl-cr { font-size: 20px; font-weight: 600; color: #475569; }
+  .curtain { position: absolute; inset: 0; background: #FDFBF5; z-index: 80; pointer-events: none; }
+</style></head>
+<body>
+<div class="stage">
+  <div class="blob b1"></div><div class="blob b2"></div>
+  <div class="topbar" id="topbar">
+    <div class="tb-pill"><span class="tb-dot"></span> UKM ASC DAQ 2026 · TRANSPARANSI WAKAF &amp; DONASI</div>
+    <div class="tb-right"><span>09 / 13 · Atsar</span><div class="progress-track"><div class="progress-fill" id="topProgress"></div></div></div>
+  </div>
+  <div class="split-stage" id="splitStage">
+    <div class="cinema-card" id="cinemaCard">
+      <canvas id="vidCv" width="960" height="617"></canvas>
+      <div class="live-chip">🌿 Prinsip Amanah Qur'ani · keen-galaxy-kzhr5.sites.repaint.com</div>
+    </div>
+    <div class="right-panel">
+      <div>
+        <div class="ats-title">Atsar</div>
+        <div class="ats-sub">Transparansi Akuntabilitas Wakaf &amp; Donasi dengan Verifikasi Berjenjang</div>
+      </div>
+      <div class="pipe-box">
+        <div class="pipe-step" id="ps1"><div class="ps-dot">📝</div><div><div class="ps-t">1. Reported</div><div class="ps-s">Pencatatan program, aset wakaf &amp; bukti penyaluran</div></div><div class="ps-badge">Step 1</div></div>
+        <div class="pipe-step" id="ps2"><div class="ps-dot">🔎</div><div><div class="ps-t">2. Verified</div><div class="ps-s">Pemeriksaan berlapis oleh lembaga &amp; donatur</div></div><div class="ps-badge">Step 2</div></div>
+        <div class="pipe-step" id="ps3"><div class="ps-dot">✅</div><div><div class="ps-t">3. Audited</div><div class="ps-s">Dashboard publik &amp; Pusat Laporan PDF transparan</div></div><div class="ps-badge">Tuntas ✓</div></div>
+      </div>
+      <div class="auth-box">
+        <div style="font-size:17px; font-weight:800; color:#064E3B;">Sahda Tsabita Khansa &amp; Fitri Salwa Hervanda</div>
+        <div style="font-size:13.5px; font-weight:600; color:#64748B;">Dashboard Lembaga · Donatur · Publik</div>
+      </div>
+    </div>
+  </div>
+  <div class="lockup" id="lockup">
+    <div class="cl-b">09 / 13 · UKM ASC DAQ 2026</div>
+    <div class="cl-t">Atsar</div>
+    <div class="cl-tg">Website Transparansi Akuntabilitas Wakaf &amp; Donasi Berbasis Prinsip Amanah Qur'ani</div>
+    <div class="cl-cr">Karya <b>Sahda Tsabita Khansa &amp; Fitri Salwa Hervanda</b></div>
+  </div>
+  <div class="curtain" id="curtain"></div>
+</div>
+<script>
+
+const TOTAL_FRAMES = 195;
+const VID_FRAMES = new Array(TOTAL_FRAMES);
+window.preloadAssets = async function() {
+  const chunk = 24;
+  for (let i = 0; i < TOTAL_FRAMES; i += chunk) {
+    const batch = [];
+    for (let j = i; j < Math.min(TOTAL_FRAMES, i + chunk); j++) {
+      batch.push(new Promise((res) => {
+        const im = new Image();
+        im.onload = () => { VID_FRAMES[j] = im; res(); };
+        im.onerror = () => res();
+        im.src = `/frames/f_${String(j).padStart(4, '0')}.jpg`;
+      }));
+    }
+    await Promise.all(batch);
+  }
+};
+function drawVidFrame(canvasId, fidx) {
+  const cv = document.getElementById(canvasId);
+  if (!cv) return;
+  const ctx = cv.getContext('2d');
+  const idx = Math.max(0, Math.min(TOTAL_FRAMES - 1, fidx));
+  const im = VID_FRAMES[idx] || VID_FRAMES.find(Boolean);
+  if (im) ctx.drawImage(im, 0, 0, cv.width, cv.height);
+}
+
+
+const DUR = 6.50;
+function clamp(x, a = 0, b = 1) { return Math.max(a, Math.min(b, x)); }
+function prog(t, t0, t1) { return clamp((t - t0) / Math.max(1e-6, t1 - t0)); }
+function easeOutCubic(x) { return 1 - Math.pow(1 - clamp(x), 3); }
+function easeInOutCubic(x) {
+  x = clamp(x);
+  return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+}
+function easeOutBack(x) {
+  x = clamp(x);
+  const c1 = 1.70158, c3 = c1 + 1;
+  return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+}
+const el = id => document.getElementById(id);
+
+window.renderFrame = function(fidx, t) {
+  drawVidFrame('vidCv', fidx);
+  let cOp = 0;
+  if (t < 0.24) cOp = 1 - easeOutCubic(t / 0.24);
+  else if (t > 6.26) cOp = easeInOutCubic((t - 6.26) / 0.24);
+  el('curtain').style.opacity = cOp.toFixed(4);
+  el('topProgress').style.width = `${(clamp(t/DUR)*100).toFixed(2)}%`;
+
+  const wLock = easeInOutCubic(prog(t, 5.56, 5.88));
+  el('topbar').style.opacity = (easeOutCubic(prog(t,0.02,0.3)) * (1 - wLock)).toFixed(4);
+  el('splitStage').style.opacity = (1 - wLock).toFixed(4);
+
+  const cIn = easeOutCubic(prog(t, 0.06, 0.56));
+  el('cinemaCard').style.transform = `translateY(${((1-cIn)*30).toFixed(1)}px) rotateY(${(6 - cIn*3 + Math.sin(t*1.1)*1.4).toFixed(2)}deg) scale(${(0.95+0.05*cIn).toFixed(4)})`;
+
+  [1.20, 2.25, 3.30].forEach((pt, i) => {
+    const ps = el('ps' + (i + 1));
+    ps.classList.toggle('lit', t >= pt);
+    const bump = (t >= pt && t <= pt + 0.30) ? Math.sin(prog(t, pt, pt+0.30)*Math.PI)*0.03 : 0;
+    ps.style.transform = `scale(${(1 + bump).toFixed(4)})`;
+  });
+
+  el('lockup').style.opacity = wLock.toFixed(4);
+  el('lockup').style.transform = `scale(${(0.94 + 0.06*easeOutCubic(prog(t,5.56,5.96))).toFixed(4)})`;
+};
+</script></body></html>

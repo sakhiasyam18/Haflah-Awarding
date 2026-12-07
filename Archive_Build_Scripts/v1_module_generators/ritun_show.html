@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<title>Ritun — 16:9 Kinetic Split-Bento & Mobile Lock-Screen Showcase</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px; height: 1080px; overflow: hidden;
+    background: #F2FDF8;
+    font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+    color: #0F172A;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .stage {
+    position: relative; width: 1920px; height: 1080px; overflow: hidden;
+    background: linear-gradient(130deg, #F0FDF7 0%, #ECFEFF 45%, #EEF2FF 100%);
+  }
+
+  /* Subtle diagonal architectural stripes & bright mint glow */
+  .geo-grid {
+    position: absolute; inset: -60px;
+    background-image:
+      linear-gradient(rgba(16, 185, 129, 0.055) 1.5px, transparent 1.5px),
+      linear-gradient(90deg, rgba(16, 185, 129, 0.055) 1.5px, transparent 1.5px);
+    background-size: 56px 56px;
+    pointer-events: none;
+  }
+  .glow-orb { position: absolute; border-radius: 50%; filter: blur(95px); pointer-events: none; }
+  .go-1 { width: 760px; height: 760px; background: rgba(16, 185, 129, 0.24); top: -220px; left: -120px; }
+  .go-2 { width: 700px; height: 700px; background: rgba(56, 189, 248, 0.22); bottom: -220px; right: -100px; }
+  .go-3 { width: 480px; height: 480px; background: rgba(244, 63, 94, 0.14); top: 260px; left: 720px; }
+
+  /* Floating Top Pill Navbar (inspired directly by live Ritun dashboard!) */
+  .topbar-wrap {
+    position: absolute; top: 32px; left: 0; right: 0;
+    display: flex; justify-content: center; z-index: 60;
+  }
+  .topbar-pill {
+    width: 1744px; height: 58px; border-radius: 999px;
+    background: rgba(255, 255, 255, 0.90);
+    border: 1.5px solid rgba(16, 185, 129, 0.18);
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
+    padding: 0 24px;
+    display: flex; align-items: center; justify-content: space-between;
+    backdrop-filter: blur(10px);
+  }
+  .tp-brand { display: flex; align-items: center; gap: 12px; }
+  .tp-r-badge {
+    width: 34px; height: 34px; border-radius: 10px;
+    background: linear-gradient(145deg, #10B981, #059669);
+    color: #fff; font-weight: 800; font-size: 18px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .tp-name { font-size: 20px; font-weight: 800; color: #059669; }
+  .tp-chips { display: flex; gap: 10px; }
+  .tp-chip {
+    padding: 6px 14px; border-radius: 999px;
+    background: #ECFDF5; color: #065F46; font-size: 13px; font-weight: 800;
+  }
+  .tp-right { display: flex; align-items: center; gap: 14px; font-size: 14px; font-weight: 700; color: #475569; }
+  .progress-track { width: 130px; height: 7px; border-radius: 999px; background: rgba(15, 23, 42, 0.08); overflow: hidden; }
+  .progress-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #10B981, #059669); }
+
+  /* HERO DYNAMIC PHONE (Translates Left -> Dead Center -> Right across acts!) */
+  .hero-phone-wrap {
+    position: absolute;
+    left: 50%; top: 53%;
+    width: 374px;
+    height: 760px;
+    margin-left: -187px;
+    margin-top: -380px;
+    z-index: 45;
+    perspective: 1800px;
+  }
+  .phone-chassis {
+    width: 100%; height: 100%;
+    border-radius: 52px;
+    background: linear-gradient(165deg, #1E293B, #0B1120);
+    padding: 13px;
+    box-shadow:
+      0 42px 92px rgba(15, 23, 42, 0.30),
+      0 0 0 2px rgba(255, 255, 255, 0.45),
+      inset 0 0 0 2px rgba(255, 255, 255, 0.08);
+    position: relative;
+  }
+  .phone-screen {
+    width: 100%; height: 100%;
+    border-radius: 40px;
+    background: #FFFFFF;
+    overflow: hidden;
+    position: relative;
+  }
+  .dynamic-island {
+    position: absolute; top: 12px; left: 50%; transform: translateX(-50%);
+    width: 104px; height: 24px; border-radius: 999px;
+    background: #0F172A; z-index: 50;
+  }
+
+  /* Phone Screens Layering */
+  .p-layer { position: absolute; inset: 0; display: flex; flex-direction: column; }
+
+  /* Screen 1A: Simulated Distraction Feed (Instagram Reel UI) */
+  .ig-feed {
+    background: linear-gradient(180deg, #FFF1F2 0%, #FDF4FF 55%, #FFFFFF 100%);
+    padding: 50px 18px 20px;
+    justify-content: space-between;
+  }
+  .ig-top { display: flex; justify-content: space-between; align-items: center; }
+  .ig-logo { font-size: 20px; font-weight: 800; color: #E1306C; }
+  .ig-timer-pill {
+    padding: 5px 12px; border-radius: 999px;
+    background: #FFE4E6; color: #BE123C; font-size: 12px; font-weight: 800;
+  }
+  .ig-post {
+    flex: 1; margin: 16px 0; border-radius: 22px;
+    background: linear-gradient(145deg, #FB7185, #A855F7);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    color: #fff; font-weight: 800; font-size: 22px; text-align: center; padding: 20px;
+    box-shadow: 0 14px 28px rgba(225, 48, 108, 0.22);
+  }
+
+  /* Screen 1B: LOCK SLAM OVERLAY (from PDF Gambar 6a!) */
+  .lock-overlay {
+    background: rgba(15, 23, 42, 0.86);
+    backdrop-filter: blur(12px);
+    padding: 46px 20px 24px;
+    justify-content: center; align-items: center;
+  }
+  .lock-statusbar {
+    position: absolute; top: 44px; left: 20px; right: 20px;
+    display: flex; justify-content: space-between; font-size: 10px; font-weight: 700; color: #94A3B8;
+  }
+  .lock-modal {
+    width: 100%; border-radius: 28px; background: #FFFFFF;
+    padding: 26px 22px; text-align: center;
+    box-shadow: 0 24px 50px rgba(0,0,0,0.42);
+  }
+  .lm-r-circle {
+    width: 52px; height: 52px; border-radius: 16px;
+    background: #ECFDF5; color: #059669; font-weight: 800; font-size: 26px;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 12px; border: 1.5px solid #A7F3D0;
+  }
+  .lm-title { font-size: 20px; font-weight: 800; color: #0F172A; margin-bottom: 6px; }
+  .lm-desc { font-size: 12.5px; line-height: 1.45; color: #64748B; font-weight: 600; margin-bottom: 16px; }
+  .lm-target {
+    padding: 9px 12px; border-radius: 12px;
+    background: #ECFDF5; border: 1px solid #A7F3D0;
+    color: #065F46; font-size: 12px; font-weight: 800; margin-bottom: 16px;
+  }
+  .lm-btn {
+    padding: 13px; border-radius: 14px;
+    background: linear-gradient(135deg, #10B981, #059669);
+    color: #fff; font-size: 14px; font-weight: 800;
+    box-shadow: 0 8px 18px rgba(16, 185, 129, 0.30);
+  }
+
+  /* Screen 2A: AI Voice Recording Mode (from PDF Gambar 6b!) */
+  .recite-mode {
+    background: linear-gradient(170deg, #064E3B 0%, #022C22 100%);
+    padding: 50px 22px 26px; color: #FFFFFF;
+    align-items: center; justify-content: space-between; text-align: center;
+  }
+  .rm-top { width: 100%; display: flex; justify-content: space-between; font-size: 11px; font-weight: 800; color: #6EE7B7; }
+  .rm-surah { font-size: 16px; font-weight: 800; color: #ECFDF5; margin-top: 8px; }
+  .rm-hint { font-size: 12px; color: #A7F3D0; font-weight: 500; margin-top: 4px; }
+  .mic-ring-wrap {
+    position: relative; width: 180px; height: 180px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .mic-pulse {
+    position: absolute; border-radius: 50%; border: 2px solid rgba(52, 211, 153, 0.35);
+    background: rgba(16, 185, 129, 0.14);
+  }
+  .mic-core {
+    width: 86px; height: 86px; border-radius: 50%;
+    background: #10B981; color: #FFFFFF;
+    display: flex; align-items: center; justify-content: center; font-size: 36px;
+    box-shadow: 0 0 36px rgba(16, 185, 129, 0.65);
+    z-index: 2;
+  }
+  .voice-wave {
+    display: flex; align-items: center; justify-content: center; gap: 5px; height: 48px;
+  }
+  .vw-bar { width: 6px; border-radius: 4px; background: #34D399; }
+
+  /* Screen 2B: Whisper Check -> Unlocked! (from PDF Gambar 6c & 6d!) */
+  .ai-unlock-mode {
+    background: #FFFFFF; padding: 52px 20px 24px;
+    align-items: center; text-align: center;
+    justify-content: space-between;
+  }
+  .score-ring-box {
+    width: 72px; height: 72px; border-radius: 50%;
+    background: #ECFDF5; border: 3px solid #10B981;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; font-weight: 800; color: #059669; margin-bottom: 10px;
+  }
+  .au-arabic {
+    font-family: 'Amiri', serif; font-size: 24px; line-height: 1.6;
+    color: #065F46; background: #F0FDF4; border: 1px solid #BBF7D0;
+    border-radius: 16px; padding: 12px 14px; width: 100%; direction: rtl; margin: 10px 0;
+  }
+  .unlock-banner {
+    width: 100%; border-radius: 18px;
+    background: linear-gradient(135deg, #10B981, #059669);
+    color: #FFFFFF; padding: 16px; margin-top: auto;
+    box-shadow: 0 12px 24px rgba(16, 185, 129, 0.28);
+  }
+
+  /* Screen 3: Progres Dashboard (from PDF Gambar 7b!) */
+  .prog-mode {
+    background: #F8FAFC; padding: 48px 20px 22px;
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .pm-streak-card {
+    border-radius: 20px; background: linear-gradient(135deg, #059669, #10B981);
+    color: #fff; padding: 18px;
+  }
+  .pm-bars-card {
+    border-radius: 18px; background: #fff; border: 1.5px solid #E2E8F0; padding: 14px;
+  }
+  .pm-bars { display: flex; align-items: flex-end; justify-content: space-between; height: 86px; padding-top: 10px; }
+  .pm-col { width: 22px; border-radius: 6px; background: #D1FAE5; }
+  .pm-col.hi { background: #10B981; }
+  .pm-juz {
+    border-radius: 18px; background: #fff; border: 1.5px solid #E2E8F0; padding: 14px;
+    display: flex; flex-direction: column; gap: 8px; font-size: 12px; font-weight: 700;
+  }
+
+  /* ACT 1 RIGHT KINETIC TYPOGRAPHY (0.00 - 1.72s) */
+  .act1-right {
+    position: absolute; left: 790px; right: 96px; top: 150px; bottom: 80px;
+    display: flex; flex-direction: column; justify-content: center;
+    z-index: 30;
+  }
+  .a1-kicker {
+    display: inline-flex; align-self: flex-start; align-items: center; gap: 8px;
+    padding: 9px 18px; border-radius: 999px;
+    background: #FFE4E6; color: #BE123C; font-size: 15px; font-weight: 800;
+    margin-bottom: 22px;
+  }
+  .a1-h1 {
+    font-size: 82px; font-weight: 800; line-height: 1.03; letter-spacing: -0.04em;
+    color: #0F172A; margin-bottom: 22px;
+  }
+  .a1-slam-word {
+    display: inline-block;
+    padding: 6px 22px; border-radius: 22px;
+    background: #0F172A; color: #34D399;
+    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.20);
+  }
+  .a1-sub {
+    font-size: 25px; line-height: 1.48; font-weight: 600; color: #475569; margin-bottom: 32px;
+    max-width: 820px;
+  }
+  .a1-bento-row {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+  }
+  .a1-bento {
+    background: rgba(255, 255, 255, 0.90);
+    border: 1.5px solid rgba(16, 185, 129, 0.18);
+    border-radius: 20px; padding: 18px 20px;
+    box-shadow: 0 12px 26px rgba(15, 23, 42, 0.05);
+  }
+  .a1-b-title { font-size: 17px; font-weight: 800; color: #0F172A; margin-bottom: 4px; }
+  .a1-b-sub { font-size: 13.5px; font-weight: 600; color: #64748B; }
+
+  /* ACT 2 SYMMETRIC FLANKING BENTO AROUND CENTER PHONE (1.65 - 4.05s) */
+  .flank-card {
+    position: absolute;
+    width: 470px;
+    background: rgba(255, 255, 255, 0.94);
+    border: 1.5px solid rgba(16, 185, 129, 0.22);
+    border-radius: 26px;
+    padding: 26px 28px;
+    box-shadow: 0 24px 52px rgba(15, 23, 42, 0.08);
+    z-index: 35;
+  }
+  .fc-tl { left: 108px; top: 185px; }
+  .fc-bl { left: 108px; top: 530px; }
+  .fc-tr { right: 108px; top: 185px; }
+  .fc-br { right: 108px; top: 530px; }
+
+  .fc-head { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
+  .fc-ico {
+    width: 48px; height: 48px; border-radius: 14px;
+    background: linear-gradient(135deg, #10B981, #059669);
+    color: #fff; font-size: 22px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .fc-title { font-size: 22px; font-weight: 800; color: #0F172A; }
+  .fc-desc { font-size: 15px; line-height: 1.48; font-weight: 500; color: #475569; margin-bottom: 14px; }
+  .fc-pill {
+    display: inline-block; padding: 6px 14px; border-radius: 999px;
+    background: #ECFDF5; color: #047857; font-size: 13px; font-weight: 800;
+  }
+
+  /* ACT 3 KINETIC SPLIT-BENTO ECOSYSTEM LEFT (4.05 - 5.60s) */
+  .act3-left {
+    position: absolute; left: 88px; right: 620px; top: 136px; bottom: 70px;
+    display: flex; flex-direction: column; justify-content: center; gap: 20px;
+    z-index: 35;
+  }
+  .a3-hero-bento {
+    background: linear-gradient(135deg, #064E3B 0%, #059669 100%);
+    border-radius: 30px; padding: 34px 38px; color: #FFFFFF;
+    box-shadow: 0 26px 56px rgba(6, 78, 59, 0.24);
+  }
+  .a3-title { font-size: 44px; font-weight: 800; line-height: 1.1; margin-bottom: 10px; letter-spacing: -0.03em; }
+  .a3-sub { font-size: 18px; color: #D1FAE5; font-weight: 500; margin-bottom: 24px; }
+  .flow-chain {
+    display: flex; align-items: center; gap: 10px; flex-wrap: nowrap;
+  }
+  .flow-node {
+    flex: 1; padding: 14px 10px; border-radius: 16px;
+    background: rgba(255, 255, 255, 0.14); border: 1.5px solid rgba(255, 255, 255, 0.22);
+    text-align: center; font-size: 14px; font-weight: 800; color: #ECFDF5;
+  }
+  .flow-node.lit {
+    background: #FFFFFF; color: #065F46;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
+  }
+  .a3-bottom-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
+  }
+  .a3-tile {
+    background: rgba(255, 255, 255, 0.94); border: 1.5px solid #D1FAE5;
+    border-radius: 24px; padding: 24px;
+    box-shadow: 0 16px 34px rgba(15, 23, 42, 0.05);
+  }
+  .a3-t-big { font-size: 28px; font-weight: 800; color: #059669; margin-bottom: 6px; }
+  .a3-t-lbl { font-size: 16px; font-weight: 800; color: #0F172A; margin-bottom: 4px; }
+  .a3-t-sub { font-size: 13.5px; color: #64748B; font-weight: 500; line-height: 1.4; }
+
+  /* ACT 4 CLOSING LOCKUP (5.55 - 6.50s) */
+  .closing-lockup {
+    position: absolute; inset: 0; z-index: 70;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: radial-gradient(circle at center, rgba(240, 253, 247, 0.97) 0%, rgba(236, 253, 245, 0.99) 100%);
+    pointer-events: none; text-align: center;
+  }
+  .cl-badge {
+    padding: 10px 22px; border-radius: 999px;
+    background: #D1FAE5; color: #065F46;
+    font-size: 16px; font-weight: 800; letter-spacing: 0.05em; margin-bottom: 22px;
+  }
+  .cl-brand-row { display: flex; align-items: center; gap: 22px; margin-bottom: 18px; }
+  .cl-logo {
+    width: 90px; height: 90px; border-radius: 26px;
+    background: linear-gradient(145deg, #10B981, #059669);
+    box-shadow: 0 20px 44px rgba(16, 185, 129, 0.34);
+    display: flex; align-items: center; justify-content: center;
+    color: #FFFFFF; font-size: 48px; font-weight: 800;
+  }
+  .cl-title { font-size: 80px; font-weight: 800; letter-spacing: -0.04em; color: #0F172A; }
+  .cl-tagline { font-size: 30px; font-weight: 700; color: #059669; margin-bottom: 18px; }
+  .cl-credit { font-size: 20px; font-weight: 600; color: #475569; }
+
+  .curtain { position: absolute; inset: 0; background: #F0FDF7; z-index: 90; pointer-events: none; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="geo-grid" id="geoGrid"></div>
+  <div class="glow-orb go-1" id="go1"></div>
+  <div class="glow-orb go-2" id="go2"></div>
+  <div class="glow-orb go-3"></div>
+
+  <!-- Top Floating Dashboard Pill -->
+  <div class="topbar-wrap" id="topbarWrap">
+    <div class="topbar-pill">
+      <div class="tp-brand">
+        <div class="tp-r-badge">R</div>
+        <div class="tp-name">ritun</div>
+        <span style="font-size:13px; font-weight:700; color:#64748B;">· MTQ UM 2026</span>
+      </div>
+      <div class="tp-chips">
+        <div class="tp-chip">Android App Lock</div>
+        <div class="tp-chip">Whisper AI</div>
+        <div class="tp-chip">Recite-to-Unlock</div>
+      </div>
+      <div class="tp-right">
+        <span>04 / 14 · Ritun</span>
+        <div class="progress-track"><div class="progress-fill" id="topProgress"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO MOVING SMARTPHONE (Moves Left -> Dead Center -> Right!) -->
+  <div class="hero-phone-wrap" id="phoneWrap">
+    <div class="phone-chassis">
+      <div class="phone-screen">
+        <div class="dynamic-island"></div>
+
+        <!-- Screen 1A: Scrolling Instagram before limit -->
+        <div class="p-layer ig-feed" id="pFeed">
+          <div class="ig-top">
+            <div class="ig-logo">Instagram</div>
+            <div class="ig-timer-pill" id="igTimer">00:44:58</div>
+          </div>
+          <div class="ig-post">
+            <div style="font-size:44px; margin-bottom:10px;">📱</div>
+            Reels &amp; Explore<br><span style="font-size:14px; opacity:0.85; font-weight:600; margin-top:6px;">Batas scrolling hampir habis...</span>
+          </div>
+          <div style="height:36px; border-radius:12px; background:#F1F5F9;"></div>
+        </div>
+
+        <!-- Screen 1B: LOCK SLAM OVERLAY -->
+        <div class="p-layer lock-overlay" id="pLock">
+          <div class="lock-statusbar"><span>🟢 Ritun Active Guard</span><span>00:15:00 LIMIT</span></div>
+          <div class="lock-modal" id="lockModal">
+            <div class="lm-r-circle">🔒</div>
+            <div class="lm-title">Instagram Terkunci</div>
+            <div class="lm-desc">Batas scrolling tercapai. Selesaikan setoran hafalan untuk membuka kembali.</div>
+            <div class="lm-target">📖 QS. Al-Humazah: 1–3 (Juz 30)</div>
+            <div class="lm-btn">🎙 Setor Hafalan</div>
+          </div>
+        </div>
+
+        <!-- Screen 2A: Voice AI Setoran -->
+        <div class="p-layer recite-mode" id="pRecite">
+          <div class="rm-top"><span>● SETORAN HAFALAN</span><span>00:08</span></div>
+          <div>
+            <div class="rm-surah">QS. Al-Humazah (1–3)</div>
+            <div class="rm-hint">Bacakan ayat melalui mikrofon</div>
+          </div>
+          <div class="mic-ring-wrap">
+            <div class="mic-pulse" id="mp1" style="width:128px; height:128px;"></div>
+            <div class="mic-pulse" id="mp2" style="width:170px; height:170px;"></div>
+            <div class="mic-core">🎙️</div>
+          </div>
+          <div class="voice-wave" id="voiceWave">
+            <div class="vw-bar" style="height:18px"></div>
+            <div class="vw-bar" style="height:34px"></div>
+            <div class="vw-bar" style="height:26px"></div>
+            <div class="vw-bar" style="height:44px"></div>
+            <div class="vw-bar" style="height:22px"></div>
+            <div class="vw-bar" style="height:38px"></div>
+            <div class="vw-bar" style="height:16px"></div>
+          </div>
+          <div style="width:100%; padding:13px; border-radius:14px; background:#10B981; font-size:13px; font-weight:800;">Sedang Mendengarkan...</div>
+        </div>
+
+        <!-- Screen 2B: AI Score & Unlocked! -->
+        <div class="p-layer ai-unlock-mode" id="pUnlock">
+          <div style="display:flex; flex-direction:column; align-items:center;">
+            <div class="score-ring-box">96%</div>
+            <div style="font-size:16px; font-weight:800; color:#0F172A;">Alhamdulillah, Akses Dibuka! 🔓</div>
+            <div style="font-size:12px; font-weight:700; color:#059669; margin-top:2px;">✓ Makharijul Huruf &amp; Tajwid Baik</div>
+          </div>
+          <div class="au-arabic">وَيْلٌ لِّكُلِّ هُمَزَةٍ لُّمَزَةٍ ﴿١﴾</div>
+          <div style="display:flex; gap:10px; width:100%;">
+            <div style="flex:1; background:#F8FAFC; border:1px solid #E2E8F0; border-radius:12px; padding:10px; font-size:12px; font-weight:800;">🔥 6 Hari<br><span style="color:#64748B;font-weight:600;">Streak</span></div>
+            <div style="flex:1; background:#F8FAFC; border:1px solid #E2E8F0; border-radius:12px; padding:10px; font-size:12px; font-weight:800;">📖 +3 Ayat<br><span style="color:#64748B;font-weight:600;">Tercatat</span></div>
+          </div>
+          <div style="background:#FFFBEB; border:1px solid #FDE68A; border-radius:12px; padding:10px 12px; font-size:11px; color:#78350F; font-weight:600; line-height:1.4;">
+            "Sebaik-baik kalian adalah orang yang belajar Al-Qur'an dan mengajarkannya." <br><b>— HR. Bukhari</b>
+          </div>
+          <div class="unlock-banner">
+            <div style="font-size:12px; opacity:0.9; font-weight:700;">⏳ Jendela Akses Terbuka</div>
+            <div style="font-size:18px; font-weight:800; margin-top:2px;">15 Menit Instagram Aktif →</div>
+          </div>
+        </div>
+
+        <!-- Screen 3: Progres Juz 30 Dashboard -->
+        <div class="p-layer prog-mode" id="pProg">
+          <div class="pm-streak-card">
+            <div style="font-size:12px; font-weight:700; opacity:0.9;">STREAK HAFALAN</div>
+            <div style="font-size:32px; font-weight:800; margin:4px 0;">6 Hari 🔥</div>
+            <div style="font-size:12px; opacity:0.9;">Terus jaga konsistensi murajaah!</div>
+          </div>
+          <div class="pm-bars-card">
+            <div style="font-size:13px; font-weight:800; color:#0F172A;">Aktivitas 7 Hari</div>
+            <div class="pm-bars">
+              <div class="pm-col" style="height:36px"></div>
+              <div class="pm-col" style="height:52px"></div>
+              <div class="pm-col hi" style="height:68px"></div>
+              <div class="pm-col" style="height:46px"></div>
+              <div class="pm-col hi" style="height:74px"></div>
+              <div class="pm-col hi" style="height:64px"></div>
+              <div class="pm-col hi" style="height:78px"></div>
+            </div>
+          </div>
+          <div class="pm-juz">
+            <div style="color:#64748B; font-size:11px; text-transform:uppercase;">Progres Juz 30</div>
+            <div style="display:flex; justify-content:space-between;"><span>78 · An-Naba'</span><span style="color:#059669;">Selesai ✓</span></div>
+            <div style="display:flex; justify-content:space-between;"><span>79 · An-Nazi'at</span><span style="color:#059669;">75%</span></div>
+            <div style="display:flex; justify-content:space-between;"><span>104 · Al-Humazah</span><span style="color:#059669;">Mumtaz ✓</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACT 1 RIGHT: KINETIC HOOK & LOCK SLAM -->
+  <div class="act1-right" id="act1Right">
+    <div class="a1-kicker" id="a1Kicker">📱 BUKA IG / TIKTOK / GAME?</div>
+    <div class="a1-h1" id="a1H1">
+      Scroll Kebiasaan Lama?<br>
+      <span class="a1-slam-word" id="a1SlamWord">DIKUNCI! 🔒</span>
+    </div>
+    <div class="a1-sub"><b>Ritun</b> — <i>Self-Discipline App</i> berbasis Murajaah Al-Qur'an. Setor 2–3 ayat Juz 30 dulu sebelum hiburan terbuka.</div>
+    <div class="a1-bento-row">
+      <div class="a1-bento">
+        <div class="a1-b-title">🛑 Batasi Distraksi</div>
+        <div class="a1-b-sub">Kunci IG, TikTok &amp; Game; app penting tetap bebas</div>
+      </div>
+      <div class="a1-bento">
+        <div class="a1-b-title">🎙 Recite-to-Unlock</div>
+        <div class="a1-b-sub">Setor 2–3 ayat Juz 30 lewat suara</div>
+      </div>
+      <div class="a1-bento">
+        <div class="a1-b-title">👨‍💻 Tim TI UM 2026</div>
+        <div class="a1-b-sub">Rifky W., Asyam Sakhi M., Mukaromah</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACT 2 FLANKING SYMMETRIC BENTO CARDS (Center Phone flanked by 4 cards!) -->
+  <div class="flank-card fc-tl" id="fcTL">
+    <div class="fc-head"><div class="fc-ico">🎙️</div><div class="fc-title">Whisper Speech AI</div></div>
+    <div class="fc-desc">Mengubah rekaman suara murajaah menjadi teks Arab secara instan &amp; akurat.</div>
+    <div class="fc-pill">OpenAI Whisper + FastAPI</div>
+  </div>
+  <div class="flank-card fc-bl" id="fcBL">
+    <div class="fc-head"><div class="fc-ico">🧠</div><div class="fc-title">Recitation Checker</div></div>
+    <div class="fc-desc">Evaluasi makhraj, kelancaran &amp; kesesuaian ayat otomatis dengan skor real-time.</div>
+    <div class="fc-pill" id="fcScorePill">Skor Evaluasi: 96% Mumtaz ✓</div>
+  </div>
+  <div class="flank-card fc-tr" id="fcTR">
+    <div class="fc-head"><div class="fc-ico">🔒</div><div class="fc-title">Kotlin App Lock</div></div>
+    <div class="fc-desc">Android Native langsung mendeteksi &amp; menahan aplikasi hiburan saat batas habis.</div>
+    <div class="fc-pill">Jeda Produktif · Bebas Scroll</div>
+  </div>
+  <div class="flank-card fc-br" id="fcBR">
+    <div class="fc-head"><div class="fc-ico">🔓</div><div class="fc-title">Akses Terbuka 15 Menit</div></div>
+    <div class="fc-desc">Bacaan benar langsung membuka kunci aplikasi + mencatat streak harian santri.</div>
+    <div class="fc-pill" id="fcStreakPill">🔥 6 Hari Streak · +3 Ayat</div>
+  </div>
+
+  <!-- ACT 3 LEFT: KINETIC SPLIT-BENTO ECOSYSTEM -->
+  <div class="act3-left" id="act3Left">
+    <div class="a3-hero-bento">
+      <div class="a3-title">Alur Habit Loop: Setor Dulu, Baru Scroll</div>
+      <div class="a3-sub">Mengubah dorongan membuka hiburan menjadi pemicu istiqamah menjaga hafalan Qur'an</div>
+      <div class="flow-chain">
+        <div class="flow-node" id="fn1">1. Buka IG / TikTok</div>
+        <div class="flow-node" id="fn2">2. Dikunci Ritun 🔒</div>
+        <div class="flow-node" id="fn3">3. Setor 2–3 Ayat 🎙</div>
+        <div class="flow-node" id="fn4">4. Cek AI Whisper ✓</div>
+        <div class="flow-node" id="fn5">5. Akses Dibuka 🔓</div>
+      </div>
+    </div>
+
+    <div class="a3-bottom-grid">
+      <div class="a3-tile" id="a3t1">
+        <div class="a3-t-big">30–45 mnt</div>
+        <div class="a3-t-lbl">Penguncian Berkala</div>
+        <div class="a3-t-sub">Timer akses otomatis mengingatkan untuk kembali murajaah secara sehat.</div>
+      </div>
+      <div class="a3-tile" id="a3t2">
+        <div class="a3-t-big">Juz 30</div>
+        <div class="a3-t-lbl">Koreksi Real-Time</div>
+        <div class="a3-t-sub">Ayat yang perlu diperbaiki tampil otomatis bila bacaan masih keliru.</div>
+      </div>
+      <div class="a3-tile" id="a3t3">
+        <div class="a3-t-big">Tim Ritun</div>
+        <div class="a3-t-lbl">Teknik Informatika UM</div>
+        <div class="a3-t-sub">Mohammad Rifky Wicaksana · Asyam Sakhi Maulana · Mukaromah</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACT 4 CENTERED SIGNATURE LOCKUP -->
+  <div class="closing-lockup" id="closingLockup">
+    <div class="cl-badge">04 / 14 · UKM ASC DAQ 2026</div>
+    <div class="cl-brand-row">
+      <div class="cl-logo">R</div>
+      <div class="cl-title">ritun</div>
+    </div>
+    <div class="cl-tagline">Self-Discipline App · Recite-to-Unlock Murajaah Al-Qur'an</div>
+    <div class="cl-credit">Karya <b>Mohammad Rifky Wicaksana · Asyam Sakhi Maulana · Mukaromah</b></div>
+  </div>
+
+  <div class="curtain" id="curtain"></div>
+</div>
+
+<script>
+const DUR = 6.50;
+function clamp(x, a = 0, b = 1) { return Math.max(a, Math.min(b, x)); }
+function prog(t, t0, t1) { return clamp((t - t0) / Math.max(1e-6, t1 - t0)); }
+function easeOutCubic(x) { return 1 - Math.pow(1 - clamp(x), 3); }
+function easeInOutCubic(x) {
+  x = clamp(x);
+  return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+}
+function easeOutBack(x) {
+  x = clamp(x);
+  const c1 = 1.70158, c3 = c1 + 1;
+  return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+}
+
+const el = id => document.getElementById(id);
+
+window.renderFrame = function(frameIdx, t) {
+  let cOp = 0;
+  if (t < 0.22) cOp = 1 - easeOutCubic(t / 0.22);
+  else if (t > 6.26) cOp = easeInOutCubic((t - 6.26) / 0.24);
+  el('curtain').style.opacity = cOp.toFixed(4);
+
+  el('geoGrid').style.transform = `translate(${(-t * 10).toFixed(1)}px, ${(-t * 7).toFixed(1)}px)`;
+  el('go1').style.transform = `translate(${Math.sin(t * 1.1) * 26}px, ${Math.cos(t * 0.8) * 18}px)`;
+  el('go2').style.transform = `translate(${Math.cos(t * 0.9) * 26}px, ${Math.sin(t * 1.0) * 18}px)`;
+  el('topProgress').style.width = `${(clamp(t / DUR) * 100).toFixed(2)}%`;
+
+  // Act transition weights:
+  // A1 (Phone Left, Hook Right): 0.00 - 1.65
+  // A2 (Phone Center, 4 Flank Bento): 1.65 - 4.02
+  // A3 (Bento Grid Left, Phone Right): 4.02 - 5.58
+  // A4 (Closing Lockup): 5.58 - 6.50
+  const w12 = easeInOutCubic(prog(t, 1.54, 1.92));
+  const w23 = easeInOutCubic(prog(t, 3.92, 4.30));
+  const w34 = easeInOutCubic(prog(t, 5.48, 5.80));
+
+  // HERO PHONE MOTION TRACKING:
+  // Center of stage is x=960 (tx=0). Act1 Left target: tx=-455. Act2 Center target: tx=0. Act3 Right target: tx=+568 (clean clearance!).
+  const phoneIn = easeOutCubic(prog(t, 0.04, 0.44));
+  const tx = -455 * (1 - w12) + 568 * w23;
+  const ty = (1 - phoneIn) * 60 + Math.sin(t * 2.2) * 4;
+  const rotY = 10 * (1 - w12) - 10 * w23 + Math.sin(t * 1.2) * 1.5;
+  const phScale = (0.93 + 0.07 * phoneIn) * (1 - 0.06 * w34);
+
+  // Subtle camera slam recoil right at t = 0.68s!
+  const slamShake = (t >= 0.66 && t <= 0.86) ? Math.sin(prog(t, 0.66, 0.86) * Math.PI) * 0.045 : 0;
+
+  el('phoneWrap').style.opacity = (clamp(prog(t, 0.03, 0.25)) * (1 - w34)).toFixed(4);
+  el('phoneWrap').style.transform = `translate(${tx.toFixed(1)}px, ${ty.toFixed(1)}px) rotateY(${rotY.toFixed(2)}deg) scale(${(phScale * (1 + slamShake)).toFixed(4)})`;
+
+  // PHONE INTERNAL SCREENS
+  // 1A IG Feed (0..0.68)
+  el('igTimer').textContent = t < 0.68 ? '00:44:59' : '00:45:00 LIMIT';
+  el('pFeed').style.opacity = (1 - w12).toFixed(3);
+
+  // 1B LOCK SLAM OVERLAY at t = 0.68s!
+  const lockDrop = easeOutBack(prog(t, 0.66, 0.90));
+  el('pLock').style.opacity = (clamp(prog(t, 0.66, 0.76)) * (1 - w12)).toFixed(4);
+  el('lockModal').style.transform = `scale(${(0.84 + 0.16 * lockDrop).toFixed(3)})`;
+
+  // 2A Whisper Voice Recording (1.72 - 2.82s)
+  const recVis = w12 * (1 - easeInOutCubic(prog(t, 2.74, 2.98))) * (1 - w23);
+  el('pRecite').style.opacity = recVis.toFixed(4);
+  const pS1 = 1 + 0.14 * Math.sin(t * 7.5);
+  const pS2 = 1 + 0.22 * Math.cos(t * 7.5);
+  el('mp1').style.transform = `scale(${pS1.toFixed(3)})`;
+  el('mp2').style.transform = `scale(${pS2.toFixed(3)})`;
+  document.querySelectorAll('#voiceWave .vw-bar').forEach((b, idx) => {
+    b.style.height = `${(12 + 34 * Math.abs(Math.sin(t * 9.5 + idx * 0.9))).toFixed(1)}px`;
+  });
+
+  // 2B Unlocked Score 96% -> Jendela Akses 15 Menit! (2.82 - 4.05s)
+  const unVis = easeInOutCubic(prog(t, 2.78, 3.04)) * (1 - w23);
+  el('pUnlock').style.opacity = unVis.toFixed(4);
+
+  // 3 Progress Juz 30 Dashboard (4.05 - 5.58s)
+  el('pProg').style.opacity = (w23 * (1 - w34)).toFixed(4);
+
+  // ACT 1 RIGHT CONTENT (0.00 - 1.65s)
+  el('act1Right').style.opacity = (1 - w12).toFixed(4);
+  el('act1Right').style.transform = `translateX(${(w12 * 50).toFixed(1)}px)`;
+  const sPop = easeOutBack(prog(t, 0.66, 0.94));
+  el('a1SlamWord').style.opacity = clamp(prog(t, 0.64, 0.76)).toFixed(3);
+  el('a1SlamWord').style.transform = `scale(${(0.75 + 0.25 * sPop).toFixed(3)})`;
+
+  // ACT 2 SYMMETRIC 4 FLANKING BENTO CARDS AROUND CENTER PHONE (clean fast exit before Act 3!)
+  const flankExit = easeInOutCubic(prog(t, 3.88, 4.08));
+  const flankMeta = [
+    { id: 'fcTL', st: 1.88, dirX: 40 },
+    { id: 'fcTR', st: 2.02, dirX: -40 },
+    { id: 'fcBL', st: 2.80, dirX: 40 },
+    { id: 'fcBR', st: 3.42, dirX: -40 },
+  ];
+  flankMeta.forEach(m => {
+    const pIn = easeOutBack(prog(t, m.st, m.st + 0.34));
+    const vis = clamp(prog(t, m.st, m.st + 0.16)) * (1 - flankExit);
+    const cel = el(m.id);
+    cel.style.opacity = vis.toFixed(4);
+    cel.style.transform = `translateX(${((1 - pIn) * m.dirX - flankExit * m.dirX * 1.2).toFixed(1)}px) scale(${(0.90 + 0.10 * pIn - 0.05 * flankExit).toFixed(4)})`;
+  });
+
+  // Highlight score & unlock pills when triggered!
+  el('fcScorePill').style.background = t >= 2.86 ? '#10B981' : '#ECFDF5';
+  el('fcScorePill').style.color = t >= 2.86 ? '#FFFFFF' : '#047857';
+  el('fcStreakPill').style.background = t >= 3.46 ? '#10B981' : '#ECFDF5';
+  el('fcStreakPill').style.color = t >= 3.46 ? '#FFFFFF' : '#047857';
+
+  // ACT 3 LEFT BENTO ECOSYSTEM (4.04 - 5.58s, enters cleanly after flankExit!)
+  const a3In = easeInOutCubic(prog(t, 4.02, 4.34));
+  const a3Vis = a3In * (1 - w34);
+  el('act3Left').style.opacity = a3Vis.toFixed(4);
+  el('act3Left').style.transform = `translateX(${((1 - a3In) * -55).toFixed(1)}px)`;
+
+  // 5-Node lit sweep along Habit Loop (4.24 .. 4.92s)
+  [4.24, 4.39, 4.54, 4.69, 4.84].forEach((nt, idx) => {
+    el('fn' + (idx + 1)).classList.toggle('lit', t >= nt);
+  });
+
+  // Topbar fades softly on closing lockup
+  el('topbarWrap').style.opacity = (easeOutCubic(prog(t, 0.02, 0.35)) * (1 - w34)).toFixed(4);
+
+  // ACT 4 CLOSING LOCKUP
+  const clScale = 0.94 + 0.06 * easeOutCubic(prog(t, 5.50, 5.92));
+  el('closingLockup').style.opacity = w34.toFixed(4);
+  el('closingLockup').style.transform = `scale(${clScale.toFixed(4)})`;
+};
+</script>
+</body>
+</html>

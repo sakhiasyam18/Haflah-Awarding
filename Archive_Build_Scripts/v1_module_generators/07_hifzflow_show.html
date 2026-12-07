@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8" />
+<title>HIFZFLOW — 16:9 Showcase</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #F3F6FE; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #0F172A; }
+  .stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: linear-gradient(135deg, #F3F6FE 0%, #EEF2FF 48%, #ECFEFF 100%); }
+  .blob { position: absolute; border-radius: 50%; filter: blur(95px); pointer-events: none; }
+  .b1 { width: 780px; height: 780px; background: rgba(99, 102, 241, 0.20); top: -220px; left: -100px; }
+  .b2 { width: 680px; height: 680px; background: rgba(20, 184, 166, 0.18); bottom: -200px; right: -100px; }
+
+  .topbar { position: absolute; top: 34px; left: 88px; right: 88px; height: 42px; display: flex; align-items: center; justify-content: space-between; z-index: 40; }
+  .tb-pill { display: inline-flex; align-items: center; gap: 10px; padding: 8px 18px; border-radius: 999px; background: rgba(255,255,255,0.9); border: 1.5px solid rgba(79,70,229,0.20); font-size: 14px; font-weight: 800; color: #3730A3; text-transform: uppercase; letter-spacing: 0.04em; }
+  .tb-dot { width: 9px; height: 9px; border-radius: 50%; background: #4F46E5; }
+  .tb-right { display: flex; align-items: center; gap: 16px; font-size: 15px; font-weight: 700; color: #475569; }
+  .progress-track { width: 145px; height: 7px; border-radius: 999px; background: rgba(79,70,229,0.12); overflow: hidden; }
+  .progress-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #4F46E5, #0D9488); }
+
+  /* Centered 5-Step Flow Bar above Browser */
+  .top-center { position: absolute; top: 90px; left: 88px; right: 88px; display: flex; align-items: center; justify-content: space-between; z-index: 30; }
+  .hf-title { font-size: 46px; font-weight: 800; letter-spacing: -0.03em; color: #1E1B4B; }
+  .hf-sub { font-size: 18px; font-weight: 600; color: #4338CA; }
+  .steps-pills { display: flex; gap: 10px; }
+  .sp { padding: 9px 16px; border-radius: 999px; background: rgba(255,255,255,0.9); border: 1.5px solid #C7D2FE; font-size: 14px; font-weight: 800; color: #4338CA; }
+  .sp.lit { background: #4F46E5; color: #FFFFFF; border-color: #4F46E5; box-shadow: 0 8px 18px rgba(79,70,229,0.28); }
+
+  /* Centered Cinema Canvas */
+  .center-browser {
+    position: absolute; top: 186px; left: 50%; width: 1320px; height: 676px; margin-left: -660px;
+    background: #FFFFFF; border-radius: 26px; border: 1.5px solid rgba(79,70,229,0.16);
+    box-shadow: 0 36px 84px rgba(30, 27, 75, 0.14);
+    overflow: hidden; display: flex; flex-direction: column; z-index: 25;
+  }
+  .b-head { height: 42px; background: #F8FAFC; border-bottom: 1px solid #E2E8F0; display: flex; align-items: center; padding: 0 18px; gap: 8px; }
+  .b-dot { width: 11px; height: 11px; border-radius: 50%; }
+  .b-addr { margin-left: 12px; font-size: 13px; font-weight: 700; color: #475569; }
+  .b-screen { flex: 1; overflow: hidden; }
+  .b-screen canvas { width: 100%; height: 100%; display: block; object-fit: cover; }
+
+  /* Bottom Bento Telemetry Strip */
+  .bottom-strip { position: absolute; bottom: 44px; left: 88px; right: 88px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; z-index: 30; }
+  .bt-tile { background: rgba(255,255,255,0.94); border: 1.5px solid #E0E7FF; border-radius: 20px; padding: 16px 20px; box-shadow: 0 12px 26px rgba(30,27,75,0.06); }
+  .bt-k { font-size: 17px; font-weight: 800; color: #1E1B4B; margin-bottom: 3px; }
+  .bt-v { font-size: 13.5px; font-weight: 600; color: #64748B; }
+
+  .lockup { position: absolute; inset: 0; z-index: 60; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; background: radial-gradient(circle, rgba(243,246,254,0.97), rgba(236,254,255,0.99)); pointer-events: none; }
+  .cl-b { padding: 10px 22px; border-radius: 999px; background: #E0E7FF; color: #3730A3; font-size: 16px; font-weight: 800; margin-bottom: 20px; }
+  .cl-t { font-size: 76px; font-weight: 800; letter-spacing: -0.04em; color: #1E1B4B; margin-bottom: 14px; }
+  .cl-tg { font-size: 28px; font-weight: 700; color: #0D9488; margin-bottom: 14px; max-width: 900px; }
+  .cl-cr { font-size: 20px; font-weight: 600; color: #475569; }
+  .curtain { position: absolute; inset: 0; background: #F3F6FE; z-index: 80; pointer-events: none; }
+</style></head>
+<body>
+<div class="stage">
+  <div class="blob b1"></div><div class="blob b2"></div>
+  <div class="topbar" id="topbar">
+    <div class="tb-pill"><span class="tb-dot"></span> UKM ASC DAQ 2026 · PENDAMPING HAFALAN ADAPTIF</div>
+    <div class="tb-right"><span>07 / 13 · HIFZFLOW</span><div class="progress-track"><div class="progress-fill" id="topProgress"></div></div></div>
+  </div>
+  <div class="top-center" id="topCenter">
+    <div>
+      <div class="hf-title">HIFZFLOW</div>
+      <div class="hf-sub">Pendamping Qur'ani Harian Berbasis Murajaah Adaptif</div>
+    </div>
+    <div class="steps-pills">
+      <div class="sp" id="sp1">Read</div>
+      <div class="sp" id="sp2">Remember</div>
+      <div class="sp" id="sp3">Learn</div>
+      <div class="sp" id="sp4">Practice</div>
+      <div class="sp" id="sp5">Reflect</div>
+    </div>
+  </div>
+  <div class="center-browser" id="centerBrowser">
+    <div class="b-head">
+      <div class="b-dot" style="background:#FF5F56"></div><div class="b-dot" style="background:#FFBD2E"></div><div class="b-dot" style="background:#27C93F"></div>
+      <div class="b-addr">🔒 hifzflow.app · Memory Map &amp; Portal Musyrif</div>
+    </div>
+    <div class="b-screen"><canvas id="vidCv" width="1200" height="580"></canvas></div>
+  </div>
+  <div class="bottom-strip" id="bottomStrip">
+    <div class="bt-tile" id="bt1"><div class="bt-k">🧠 Smart Murajaah</div><div class="bt-v">Spaced repetition menjaga kuatnya hafalan</div></div>
+    <div class="bt-tile" id="bt2"><div class="bt-k">🗺️ Qur'an Memory Map</div><div class="bt-v">Visualisasi progres hafalan secara utuh</div></div>
+    <div class="bt-tile" id="bt3"><div class="bt-k">👩‍🏫 Portal Santri &amp; Musyrif</div><div class="bt-v">Pantau setoran, Asmaul Husna &amp; Reflection Journal</div></div>
+    <div class="bt-tile" id="bt4"><div class="bt-k">👥 Tim Pembuat</div><div class="bt-v">Dewi Nor Laila · Aisya Jaziera · Rosyada Nur M.</div></div>
+  </div>
+  <div class="lockup" id="lockup">
+    <div class="cl-b">07 / 13 · UKM ASC DAQ 2026</div>
+    <div class="cl-t">HIFZFLOW</div>
+    <div class="cl-tg">Pendamping Qur'ani Harian Berbasis Murajaah Adaptif untuk Menjaga Hafalan</div>
+    <div class="cl-cr">Karya <b>Dewi Nor Laila · Aisya Jaziera · Rosyada Nur Maulidiyah</b></div>
+  </div>
+  <div class="curtain" id="curtain"></div>
+</div>
+<script>
+
+const TOTAL_FRAMES = 195;
+const VID_FRAMES = new Array(TOTAL_FRAMES);
+window.preloadAssets = async function() {
+  const chunk = 24;
+  for (let i = 0; i < TOTAL_FRAMES; i += chunk) {
+    const batch = [];
+    for (let j = i; j < Math.min(TOTAL_FRAMES, i + chunk); j++) {
+      batch.push(new Promise((res) => {
+        const im = new Image();
+        im.onload = () => { VID_FRAMES[j] = im; res(); };
+        im.onerror = () => res();
+        im.src = `/frames/f_${String(j).padStart(4, '0')}.jpg`;
+      }));
+    }
+    await Promise.all(batch);
+  }
+};
+function drawVidFrame(canvasId, fidx) {
+  const cv = document.getElementById(canvasId);
+  if (!cv) return;
+  const ctx = cv.getContext('2d');
+  const idx = Math.max(0, Math.min(TOTAL_FRAMES - 1, fidx));
+  const im = VID_FRAMES[idx] || VID_FRAMES.find(Boolean);
+  if (im) ctx.drawImage(im, 0, 0, cv.width, cv.height);
+}
+
+
+const DUR = 6.50;
+function clamp(x, a = 0, b = 1) { return Math.max(a, Math.min(b, x)); }
+function prog(t, t0, t1) { return clamp((t - t0) / Math.max(1e-6, t1 - t0)); }
+function easeOutCubic(x) { return 1 - Math.pow(1 - clamp(x), 3); }
+function easeInOutCubic(x) {
+  x = clamp(x);
+  return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+}
+function easeOutBack(x) {
+  x = clamp(x);
+  const c1 = 1.70158, c3 = c1 + 1;
+  return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+}
+const el = id => document.getElementById(id);
+
+window.renderFrame = function(fidx, t) {
+  drawVidFrame('vidCv', fidx);
+  let cOp = 0;
+  if (t < 0.24) cOp = 1 - easeOutCubic(t / 0.24);
+  else if (t > 6.26) cOp = easeInOutCubic((t - 6.26) / 0.24);
+  el('curtain').style.opacity = cOp.toFixed(4);
+  el('topProgress').style.width = `${(clamp(t/DUR)*100).toFixed(2)}%`;
+
+  const wLock = easeInOutCubic(prog(t, 5.56, 5.88));
+  el('topbar').style.opacity = (easeOutCubic(prog(t,0.02,0.3)) * (1 - wLock)).toFixed(4);
+  el('topCenter').style.opacity = (easeOutCubic(prog(t,0.10,0.42)) * (1 - wLock)).toFixed(4);
+
+  const cbIn = easeOutCubic(prog(t, 0.06, 0.56));
+  el('centerBrowser').style.opacity = (1 - wLock).toFixed(4);
+  el('centerBrowser').style.transform = `translateY(${((1-cbIn)*32).toFixed(1)}px) perspective(1600px) rotateX(${((1-cbIn)*6).toFixed(2)}deg) scale(${(0.95+0.05*cbIn).toFixed(4)})`;
+
+  [1,2,3,4,5].forEach((k, idx) => el('sp'+k).classList.toggle('lit', t >= 0.7 + idx*0.72));
+
+  el('bottomStrip').style.opacity = (1 - wLock).toFixed(4);
+  [0.85, 1.35, 1.85, 2.35].forEach((bt, i) => {
+    const p = easeOutBack(prog(t, bt, bt + 0.34));
+    const card = el('bt' + (i + 1));
+    card.style.opacity = clamp(prog(t, bt, bt + 0.16)).toFixed(3);
+    card.style.transform = `translateY(${((1-p)*22).toFixed(1)}px)`;
+  });
+
+  el('lockup').style.opacity = wLock.toFixed(4);
+  el('lockup').style.transform = `scale(${(0.94 + 0.06*easeOutCubic(prog(t,5.56,5.96))).toFixed(4)})`;
+};
+</script></body></html>

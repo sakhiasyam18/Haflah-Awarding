@@ -1,0 +1,24 @@
+PANDUAN POLES KODE VIDEO RECAP DAQ 2026 V3 (UNTUK CHATGPT / CLAUDE / AI LAIN)
+================================================================================
+
+Cara Pakai:
+1. Upload/paste file "master_v3.html" ke ChatGPT / Claude / AI pilihanmu.
+2. Copy-paste prompt pengaman di bawah ini bersamaan dengan request revisi/polesan yang kamu mau.
+3. Simpan hasil HTML dari AI, lalu kirim balik ke Antigravity untuk dirender ke MP4 Full HD 1920x1080 + audio.
+
+--------------------------------------------------------------------------------
+[CONTOH PROMPT PENGAMAN — COPY & PASTE KE CHATGPT / CLAUDE]
+--------------------------------------------------------------------------------
+Tolong poles/modifikasi kode `master_v3.html` ini untuk kebutuhan video motion graphics `1920x1080` (`30 fps`).
+Perubahan yang aku inginkan:
+- [TULIS REQUEST KAMU DI SINI, misal: buat efek neon lebih sinematik / ubah gaya font / perhalus animasi kartu ...]
+
+WAJIB PATUHI 4 ATURAN TEKNIS RENDERER INI (JANGAN DILANGGAR):
+1. DILARANG memakai CSS `@keyframes`, `CSS transition`, `setTimeout`, `setInterval`, atau `requestAnimationFrame()`.
+   Seluruh pergerakan, opasitas, skala, rotasi, dan efek HARUS dihitung secara deterministik murni dari argumen `t` (waktu dalam detik) di dalam `window.renderFrame(fidx, t)` — karena video dirender per-frame oleh Chromium CDP headless.
+2. Pertahankan ukuran kanvas `#vp` tepat `1920px x 1080px` (`overflow: hidden`) dan JANGAN ubah atau hapus nama fungsi global `window.preloadAssets()` dan `window.renderFrame(fidx, t)`.
+3. Pertahankan format pemanggilan path gambar lokal (`ASSET_BASE` -> `/assets` untuk renderer & `master_assets` untuk buka manual di browser) dan biarkan blok `initManualPreview()` di bagian paling bawah tetap utuh agar file tetap bisa ditonton langsung di browser.
+4. Jika total durasi (`102.0s`) atau titik perpindahan scene (`SC` & `BND`) berubah, cantumkan dengan jelas rincian `SC` dan `BND` barunya agar rendering frame & sinkronisasi audio (`build_master_v3_audio.py`) bisa disesuaikan.
+
+Berikan kode HTML lengkap siap pakai dalam satu file utuh tanpa memotong bagian yang sudah bekerja.
+--------------------------------------------------------------------------------

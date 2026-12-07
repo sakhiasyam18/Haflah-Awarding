@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<title>DAQDaily — 16:9 Motion Showcase</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background: #FAF7EE;
+    font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+    color: #16221C;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .stage {
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #FBF8F0 0%, #F1F8F5 55%, #F8F4FF 100%);
+  }
+
+  /* Subtle top multicolor accent ribbon inspired by DAQDaily PDF */
+  .top-ribbon {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 7px;
+    background: linear-gradient(90deg, #F97316 0%, #F43F5E 24%, #84CC16 48%, #0D9488 70%, #3B82F6 86%, #7C3AED 100%);
+    z-index: 90;
+  }
+
+  .dot-grid {
+    position: absolute;
+    inset: -40px;
+    background-image: radial-gradient(rgba(31, 78, 61, 0.09) 1.5px, transparent 1.5px);
+    background-size: 36px 36px;
+    opacity: 0.7;
+    pointer-events: none;
+  }
+
+  .blob { position: absolute; border-radius: 50%; filter: blur(88px); pointer-events: none; }
+  .blob-1 { width: 720px; height: 720px; background: rgba(16, 185, 129, 0.20); top: -180px; right: -100px; }
+  .blob-2 { width: 640px; height: 640px; background: rgba(251, 191, 36, 0.22); bottom: -180px; left: -120px; }
+  .blob-3 { width: 520px; height: 520px; background: rgba(124, 58, 237, 0.14); top: 340px; left: 680px; }
+
+  /* Topbar */
+  .topbar {
+    position: absolute;
+    top: 40px; left: 88px; right: 88px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 30;
+  }
+  .tb-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 18px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.90);
+    border: 1.5px solid rgba(31, 78, 61, 0.18);
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: #1F4E3D;
+    text-transform: uppercase;
+  }
+  .tb-dot {
+    width: 9px; height: 9px; border-radius: 50%;
+    background: #0D9488;
+    box-shadow: 0 0 0 4px rgba(13, 148, 136, 0.20);
+  }
+  .tb-right {
+    display: flex; align-items: center; gap: 18px;
+    font-size: 15px; font-weight: 700; color: #475569;
+  }
+  .progress-track {
+    width: 145px; height: 7px; border-radius: 999px;
+    background: rgba(15, 23, 42, 0.08); overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%; width: 0%; border-radius: 999px;
+    background: linear-gradient(90deg, #1F4E3D, #0D9488, #7C3AED);
+  }
+
+  /* Main Split Stage */
+  .main-grid {
+    position: absolute;
+    inset: 104px 88px 66px 88px;
+    display: flex;
+    align-items: center;
+    gap: 54px;
+    z-index: 20;
+  }
+
+  /* Left Column */
+  .left-col {
+    width: 585px;
+    flex-shrink: 0;
+    height: 820px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+  }
+
+  .brand-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .daq-logo {
+    width: 64px; height: 64px; border-radius: 18px;
+    background: linear-gradient(145deg, #275343, #17382B);
+    box-shadow: 0 12px 26px rgba(23, 56, 43, 0.24);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .brand-name {
+    font-size: 46px; font-weight: 800; letter-spacing: -0.03em; color: #16221C;
+  }
+  .brand-tag {
+    margin-left: auto;
+    padding: 8px 16px; border-radius: 999px;
+    background: #DCFCE7; color: #166534;
+    font-size: 13px; font-weight: 800;
+  }
+
+  .left-state-wrap {
+    position: relative;
+    min-height: 410px;
+  }
+  .left-panel {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+
+  .hero-h1 {
+    font-size: 56px;
+    font-weight: 800;
+    line-height: 1.09;
+    letter-spacing: -0.035em;
+    color: #111827;
+    margin-bottom: 18px;
+  }
+  .hl-pine { color: #0D9488; }
+  .hl-coral { color: #E11D48; }
+  .hl-violet { color: #7C3AED; }
+  .hero-desc {
+    font-size: 21px;
+    line-height: 1.48;
+    font-weight: 500;
+    color: #475569;
+    margin-bottom: 24px;
+  }
+
+  /* Quick Problem -> Solution tracker pills in Act 1 Left */
+  .mini-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .mini-chip {
+    padding: 9px 16px;
+    border-radius: 12px;
+    background: #FFFFFF;
+    border: 1.5px solid #E2E8F0;
+    font-size: 14px;
+    font-weight: 700;
+    color: #1E293B;
+    box-shadow: 0 6px 14px rgba(15, 23, 42, 0.04);
+  }
+
+  /* Left Act 2: Live 4-step attendance checklist */
+  .step-checklist {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+  .sc-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: rgba(255, 255, 255, 0.88);
+    border: 1.5px solid #E2E8F0;
+    border-radius: 16px;
+    padding: 13px 18px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #334155;
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.04);
+  }
+  .sc-row.done {
+    border-color: #10B981;
+    background: #ECFDF5;
+    color: #065F46;
+  }
+  .sc-row.active {
+    border-color: #0D9488;
+    background: #FFFFFF;
+    box-shadow: 0 10px 24px rgba(13, 148, 136, 0.14);
+    color: #0F172A;
+  }
+  .sc-num {
+    width: 30px; height: 30px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 800; color: #fff;
+    background: #94A3B8;
+    flex-shrink: 0;
+  }
+  .sc-row.active .sc-num { background: #0D9488; }
+  .sc-row.done .sc-num { background: #10B981; }
+  .sc-status { margin-left: auto; font-size: 13px; font-weight: 800; }
+
+  .author-card {
+    margin-top: auto;
+    display: flex; align-items: center; gap: 16px;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1.5px solid rgba(31, 78, 61, 0.14);
+    border-radius: 20px;
+    padding: 15px 20px;
+    box-shadow: 0 12px 26px rgba(15, 23, 42, 0.05);
+  }
+  .author-av {
+    width: 48px; height: 48px; border-radius: 14px;
+    background: linear-gradient(135deg, #1F4E3D, #0D9488);
+    color: #FFFFFF; font-weight: 800; font-size: 18px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .author-name { font-size: 18px; font-weight: 800; color: #0F172A; }
+  .author-role { font-size: 14px; font-weight: 600; color: #64748B; }
+
+  /* Right Showcase Stage */
+  .right-stage {
+    flex: 1;
+    height: 820px;
+    position: relative;
+    perspective: 1900px;
+  }
+
+  .browser-win {
+    position: absolute;
+    top: 24px; bottom: 24px; left: 0; right: 0;
+    background: #FFFFFF;
+    border-radius: 26px;
+    border: 1.5px solid rgba(15, 23, 42, 0.09);
+    box-shadow:
+      0 36px 80px rgba(15, 23, 42, 0.11),
+      0 10px 24px rgba(13, 148, 136, 0.08);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transform-origin: center center;
+  }
+  .browser-chrome {
+    height: 50px;
+    background: #F8FAFC;
+    border-bottom: 1.5px solid #E2E8F0;
+    display: flex; align-items: center;
+    padding: 0 22px; gap: 18px;
+  }
+  .win-dots { display: flex; gap: 8px; }
+  .win-dot { width: 12px; height: 12px; border-radius: 50%; }
+  .addr-bar {
+    flex: 1; max-width: 520px; height: 32px; border-radius: 10px;
+    background: #FFFFFF; border: 1px solid #E2E8F0;
+    display: flex; align-items: center; padding: 0 14px; gap: 8px;
+    font-size: 13px; font-weight: 600; color: #475569;
+  }
+
+  .browser-body {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    background: #FCFBF7;
+  }
+  .scene-layer {
+    position: absolute;
+    inset: 0;
+    padding: 32px 38px;
+  }
+
+  /* ACT 1: Portal Hero + 3 Masalah->Solusi Cards */
+  .portal-banner {
+    background: linear-gradient(125deg, #1E4435 0%, #2B5946 65%, #0D9488 100%);
+    border-radius: 22px;
+    padding: 28px 32px;
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+    box-shadow: 0 16px 34px rgba(30, 68, 53, 0.22);
+    position: relative;
+    overflow: hidden;
+  }
+  .pb-sub { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #A7F3D0; margin-bottom: 6px; }
+  .pb-title { font-size: 32px; font-weight: 800; line-height: 1.15; max-width: 590px; margin-bottom: 10px; }
+  .pb-meta { display: flex; gap: 18px; font-size: 14px; font-weight: 600; color: #E2E8F0; }
+  .pb-right-stat {
+    background: rgba(255, 255, 255, 0.14);
+    border: 1.5px solid rgba(255, 255, 255, 0.22);
+    border-radius: 18px;
+    padding: 16px 22px;
+    text-align: center;
+    backdrop-filter: blur(8px);
+  }
+  .pb-num { font-size: 36px; font-weight: 800; color: #FDE68A; line-height: 1; margin-bottom: 4px; }
+  .pb-lbl { font-size: 12px; font-weight: 700; color: #ECFDF5; text-transform: uppercase; letter-spacing: 0.04em; }
+
+  .sec-label {
+    font-size: 14px; font-weight: 800; color: #64748B; text-transform: uppercase;
+    letter-spacing: 0.06em; margin-bottom: 14px;
+  }
+  .ms-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    height: 360px;
+  }
+  .ms-card {
+    border-radius: 22px;
+    padding: 24px;
+    color: #FFFFFF;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 16px 32px rgba(15, 23, 42, 0.10);
+  }
+  .ms-coral { background: linear-gradient(145deg, #FB7185, #E11D48); }
+  .ms-teal { background: linear-gradient(145deg, #14B8A6, #0F766E); }
+  .ms-violet { background: linear-gradient(145deg, #8B5CF6, #6D28D9); }
+  .ms-top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .ms-ico {
+    width: 48px; height: 48px; border-radius: 14px;
+    background: rgba(255, 255, 255, 0.22);
+    border: 1.5px solid rgba(255, 255, 255, 0.30);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 23px;
+  }
+  .ms-badge {
+    align-self: flex-start;
+    padding: 6px 12px; border-radius: 999px;
+    background: rgba(255, 255, 255, 0.24);
+    font-size: 12px; font-weight: 800; letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .ms-problem {
+    font-size: 15px; font-weight: 700; color: rgba(255, 255, 255, 0.78);
+    text-decoration: line-through; margin-bottom: 6px;
+  }
+  .ms-solution {
+    font-size: 25px; font-weight: 800; line-height: 1.15; margin-bottom: 10px;
+  }
+  .ms-desc {
+    font-size: 14px; line-height: 1.45; font-weight: 500; color: rgba(255, 255, 255, 0.92);
+  }
+
+  /* ACT 2: Interactive Refleksi Form -> QR Pribadi + Companion Phone Scanner */
+  .flow-wrap {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    position: relative;
+  }
+  .flow-userbar {
+    display: flex; align-items: center; justify-content: space-between;
+    background: #FFFFFF; border: 1.5px solid #E2E8F0;
+    border-radius: 16px; padding: 12px 18px; margin-bottom: 20px;
+  }
+  .fu-left { display: flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 700; }
+  .g-badge {
+    padding: 6px 12px; border-radius: 999px;
+    background: #FFF7ED; border: 1px solid #FED7AA;
+    color: #C2410C; font-size: 13px; font-weight: 800;
+  }
+
+  .flow-split {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 22px;
+    flex: 1;
+  }
+  .refleksi-box {
+    background: #FFFFFF;
+    border: 1.5px solid #E2E8F0;
+    border-radius: 22px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 14px 28px rgba(15, 23, 42, 0.05);
+  }
+  .rb-lbl { font-size: 14px; font-weight: 800; color: #0F172A; margin-bottom: 12px; display: flex; justify-content: space-between; }
+  .rb-req { color: #E11D48; font-size: 12px; background: #FFE4E6; padding: 3px 10px; border-radius: 999px; }
+  .rb-input {
+    flex: 1;
+    background: #F8FAFC;
+    border: 1.5px solid #CBD5E1;
+    border-radius: 16px;
+    padding: 18px;
+    font-size: 17px;
+    line-height: 1.55;
+    font-weight: 600;
+    color: #1E293B;
+    margin-bottom: 18px;
+  }
+  .rb-cursor {
+    display: inline-block; width: 2.5px; height: 20px; background: #0D9488;
+    vertical-align: middle; margin-left: 2px;
+  }
+  .rb-btn {
+    padding: 15px 22px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #1F4E3D, #0D9488);
+    color: #FFFFFF;
+    font-size: 15px; font-weight: 800;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(13, 148, 136, 0.25);
+  }
+
+  .qr-card-panel {
+    background: #1E382D;
+    border-radius: 22px;
+    padding: 22px;
+    color: #FFFFFF;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    box-shadow: 0 18px 36px rgba(30, 56, 45, 0.22);
+    position: relative;
+  }
+  .qr-white {
+    background: #FFFFFF;
+    border-radius: 18px;
+    padding: 14px;
+    margin-bottom: 14px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+  }
+  .qr-verified-stamp {
+    position: absolute;
+    inset: 16px;
+    border-radius: 18px;
+    background: rgba(6, 95, 70, 0.94);
+    border: 2px solid #34D399;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 18px;
+  }
+
+  /* Companion Floating Smartphone Scanner (Right Foreground 2.5D) */
+  .phone-scanner {
+    position: absolute;
+    right: -24px;
+    top: 102px;
+    width: 280px;
+    height: 575px;
+    border-radius: 42px;
+    background: #111827;
+    padding: 12px;
+    box-shadow:
+      0 34px 72px rgba(15, 23, 42, 0.34),
+      0 0 0 2px rgba(255, 255, 255, 0.38);
+    z-index: 45;
+  }
+  .phone-screen {
+    width: 100%; height: 100%; border-radius: 33px;
+    background: #0F172A; overflow: hidden;
+    display: flex; flex-direction: column;
+    position: relative;
+  }
+  .phone-notch {
+    width: 96px; height: 22px; border-radius: 0 0 14px 14px;
+    background: #111827; margin: 0 auto 14px;
+  }
+  .scan-title {
+    text-align: center; color: #F8FAFC; font-size: 16px; font-weight: 800; margin-bottom: 6px;
+  }
+  .scan-sub {
+    text-align: center; color: #94A3B8; font-size: 12px; font-weight: 600; margin-bottom: 24px;
+  }
+  .viewfinder {
+    width: 220px; height: 220px; margin: 0 auto;
+    border-radius: 22px; background: rgba(255,255,255,0.06);
+    border: 2px solid rgba(52, 211, 153, 0.45);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .laser-line {
+    position: absolute;
+    left: 6px; right: 6px; height: 4px;
+    border-radius: 4px;
+    background: #34D399;
+    box-shadow: 0 0 16px 4px rgba(52, 211, 153, 0.75);
+  }
+  .scan-pill {
+    margin: 26px 20px 0;
+    padding: 14px;
+    border-radius: 16px;
+    text-align: center;
+    font-size: 14px; font-weight: 800;
+  }
+
+  /* ACT 3: Analytics Line Chart + 4 Fitur Lainnya */
+  .chart-card {
+    background: #FFFFFF;
+    border: 1.5px solid #E2E8F0;
+    border-radius: 22px;
+    padding: 24px 28px;
+    margin-bottom: 22px;
+    box-shadow: 0 14px 30px rgba(15, 23, 42, 0.05);
+  }
+  .chart-top {
+    display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;
+  }
+  .dl-pill {
+    padding: 8px 16px; border-radius: 12px;
+    background: #EFF6FF; color: #1D4ED8;
+    border: 1.5px solid #BFDBFE;
+    font-size: 13px; font-weight: 800;
+  }
+  .feat-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  .feat-pill-card {
+    border-radius: 18px;
+    padding: 18px 22px;
+    color: #FFFFFF;
+    display: flex; align-items: center; gap: 16px;
+    box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08);
+  }
+  .fp-icon {
+    width: 46px; height: 46px; border-radius: 14px;
+    background: rgba(255, 255, 255, 0.22);
+    display: flex; align-items: center; justify-content: center; font-size: 22px;
+    flex-shrink: 0;
+  }
+  .fp-title { font-size: 18px; font-weight: 800; }
+  .fp-sub { font-size: 13px; font-weight: 600; opacity: 0.9; }
+
+  /* ACT 4 Closing Lockup */
+  .closing-lockup {
+    position: absolute;
+    inset: 0;
+    z-index: 50;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: radial-gradient(circle at center, rgba(250, 247, 238, 0.97) 0%, rgba(236, 253, 245, 0.98) 100%);
+    pointer-events: none;
+  }
+  .cl-badge {
+    padding: 10px 22px; border-radius: 999px;
+    background: #CCFBF1; color: #115E59;
+    font-size: 16px; font-weight: 800; letter-spacing: 0.05em; margin-bottom: 22px;
+  }
+  .cl-brand-row { display: flex; align-items: center; gap: 22px; margin-bottom: 18px; }
+  .cl-logo {
+    width: 88px; height: 88px; border-radius: 26px;
+    background: linear-gradient(145deg, #275343, #17382B);
+    box-shadow: 0 18px 40px rgba(23, 56, 43, 0.28);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .cl-title { font-size: 74px; font-weight: 800; letter-spacing: -0.04em; color: #16221C; }
+  .cl-tagline { font-size: 30px; font-weight: 700; color: #0D9488; margin-bottom: 18px; }
+  .cl-credit { font-size: 20px; font-weight: 600; color: #475569; }
+
+  .curtain {
+    position: absolute; inset: 0; background: #FAF7EE; z-index: 80; pointer-events: none;
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="top-ribbon"></div>
+  <div class="dot-grid" id="dotGrid"></div>
+  <div class="blob blob-1" id="blob1"></div>
+  <div class="blob blob-2" id="blob2"></div>
+  <div class="blob blob-3"></div>
+
+  <!-- Top Bar -->
+  <div class="topbar" id="topbar">
+    <div class="tb-pill"><span class="tb-dot"></span> UKM ASC DAQ 2026 · WEB OPERASIONAL</div>
+    <div class="tb-right">
+      <span>02 / 14 · DAQDaily</span>
+      <div class="progress-track"><div class="progress-fill" id="topProgress"></div></div>
+    </div>
+  </div>
+
+  <!-- Main Grid -->
+  <div class="main-grid" id="mainGrid">
+    <div class="left-col">
+      <div class="brand-row" id="brandRow">
+        <div class="daq-logo">
+          <svg width="40" height="40" viewBox="0 0 40 40">
+            <rect x="6" y="6" width="28" height="28" rx="6" fill="none" stroke="#A7F3D0" stroke-width="2.5"/>
+            <rect x="6" y="6" width="28" height="28" rx="6" fill="none" stroke="#FDE68A" stroke-width="2" transform="rotate(45 20 20)"/>
+            <text x="20" y="24" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans" font-weight="800" font-size="11">DAQ</text>
+          </svg>
+        </div>
+        <div class="brand-name">DAQDaily</div>
+        <div class="brand-tag">Operasional DAQ</div>
+      </div>
+
+      <div class="left-state-wrap">
+        <!-- Left State 1 -->
+        <div class="left-panel" id="leftPanel1">
+          <div class="hero-h1">Pembinaan yang Tertata, dari <span class="hl-pine">Presensi hingga Sertifikat.</span></div>
+          <div class="hero-desc">Website operasional Pembinaan Desain Aplikasi Al-Qur'an (DAQ) untuk presensi QR, arsip terpusat, dan rekap otomatis.</div>
+          <div class="mini-chips">
+            <div class="mini-chip">✓ Presensi Wajib Refleksi</div>
+            <div class="mini-chip">✓ Arsip Terpusat</div>
+            <div class="mini-chip">✓ Berita Acara Otomatis</div>
+          </div>
+        </div>
+
+        <!-- Left State 2: Live 4-step checklist -->
+        <div class="left-panel" id="leftPanel2">
+          <div class="hero-h1" style="font-size:48px; margin-bottom:16px;">Alur Presensi <span class="hl-pine">Anti-Terlewat</span></div>
+          <div class="step-checklist">
+            <div class="sc-row done" id="sc1"><div class="sc-num">1</div><span>Login Google / Email</span><span class="sc-status">✓ Siap</span></div>
+            <div class="sc-row active" id="sc2"><div class="sc-num">2</div><span>Isi Refleksi Wajib</span><span class="sc-status" id="sc2s">Mengisi...</span></div>
+            <div class="sc-row" id="sc3"><div class="sc-num">3</div><span>QR Pribadi Muncul</span><span class="sc-status" id="sc3s">Menunggu</span></div>
+            <div class="sc-row" id="sc4"><div class="sc-num">4</div><span>Dipindai Pengurus</span><span class="sc-status" id="sc4s">Scanner</span></div>
+          </div>
+        </div>
+
+        <!-- Left State 3 -->
+        <div class="left-panel" id="leftPanel3">
+          <div class="hero-h1" style="font-size:50px;">Arsip Terpusat &amp; <span class="hl-violet">Berkelanjutan!</span></div>
+          <div class="hero-desc">Grafik kehadiran, pengajuan prestasi, unduhan rekap, hingga sertifikat peserta terisi otomatis tiap periode.</div>
+        </div>
+      </div>
+
+      <div class="author-card" id="authorCard">
+        <div class="author-av">CN</div>
+        <div>
+          <div class="author-name">Citra Nurmagumita Sani</div>
+          <div class="author-role">Website Operasional DAQ · UKM ASC UM 2026</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Hero Stage -->
+    <div class="right-stage">
+      <div class="browser-win" id="browserWin">
+        <div class="browser-chrome">
+          <div class="win-dots">
+            <div class="win-dot" style="background:#FF5F56"></div>
+            <div class="win-dot" style="background:#FFBD2E"></div>
+            <div class="win-dot" style="background:#27C93F"></div>
+          </div>
+          <div class="addr-bar">
+            <span style="color:#0D9488; font-weight:800;">🔒</span>
+            <span>portal.daqdaily.id · Pembinaan DAQ UKM ASC UM</span>
+          </div>
+        </div>
+
+        <div class="browser-body">
+          <!-- SCENE 1: Banner + 3 Masalah->Solusi Cards -->
+          <div class="scene-layer" id="bScene1">
+            <div class="portal-banner">
+              <div>
+                <div class="pb-sub">WEBSITE OPERASIONAL PEMBINAAN DAQ</div>
+                <div class="pb-title">Satu portal resmi untuk peserta &amp; pengurus DAQ 2026</div>
+                <div class="pb-meta">
+                  <span>📅 Rabu &amp; Jumat</span>
+                  <span>📍 Masjid Al-Hikmah UM</span>
+                  <span>⚡ Rekap Otomatis</span>
+                </div>
+              </div>
+              <div class="pb-right-stat">
+                <div class="pb-num">15</div>
+                <div class="pb-lbl">Pertemuan / Smt</div>
+              </div>
+            </div>
+
+            <div class="sec-label">Masalah Lama → Solusi DAQDaily</div>
+            <div class="ms-grid">
+              <div class="ms-card ms-coral" id="msCard1">
+                <div class="ms-top-row">
+                  <div class="ms-badge" id="msBadge1">MASALAH 01</div>
+                  <div class="ms-ico" id="msIco1">📲</div>
+                </div>
+                <div>
+                  <div class="ms-problem" id="msProb1">Presensi Terlewat</div>
+                  <div class="ms-solution" id="msSol1">Presensi Terisi</div>
+                  <div class="ms-desc">Peserta wajib isi refleksi sebelum QR pribadi muncul untuk dipindai pengurus.</div>
+                </div>
+              </div>
+              <div class="ms-card ms-teal" id="msCard2">
+                <div class="ms-top-row">
+                  <div class="ms-badge" id="msBadge2">MASALAH 02</div>
+                  <div class="ms-ico" id="msIco2">🗂️</div>
+                </div>
+                <div>
+                  <div class="ms-problem" id="msProb2">Beban Pengurus</div>
+                  <div class="ms-solution" id="msSol2">Arsip Terpusat</div>
+                  <div class="ms-desc">Materi, rekap, berita acara, dan dokumen tahunan tersimpan rapi di satu tempat.</div>
+                </div>
+              </div>
+              <div class="ms-card ms-violet" id="msCard3">
+                <div class="ms-top-row">
+                  <div class="ms-badge" id="msBadge3">MASALAH 03</div>
+                  <div class="ms-ico" id="msIco3">📈</div>
+                </div>
+                <div>
+                  <div class="ms-problem" id="msProb3">Arsip Tersebar</div>
+                  <div class="ms-solution" id="msSol3">Berkelanjutan</div>
+                  <div class="ms-desc">Rekap, grafik, dan dokumen penyerahan antar periode terisi otomatis.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SCENE 2: Live Refleksi -> QR Pribadi -->
+          <div class="scene-layer" id="bScene2">
+            <div class="flow-wrap">
+              <div class="flow-userbar">
+                <div class="fu-left">
+                  <span style="width:12px; height:12px; border-radius:50%; background:#10B981; display:inline-block;"></span>
+                  <span>Login terverifikasi: <b>peserta@students.um.ac.id</b></span>
+                </div>
+                <div class="g-badge">Login dengan Google ✓</div>
+              </div>
+
+              <div class="flow-split">
+                <div class="refleksi-box">
+                  <div class="rb-lbl">
+                    <span>Refleksi Pertemuan #08</span>
+                    <span class="rb-req">Wajib diisi</span>
+                  </div>
+                  <div class="rb-input">
+                    <span id="typedText"></span><span class="rb-cursor" id="typeCursor"></span>
+                  </div>
+                  <div class="rb-btn" id="qrGenBtn">Kirim Refleksi &amp; Munculkan QR →</div>
+                </div>
+
+                <div class="qr-card-panel" id="qrCardPanel">
+                  <div class="qr-white" id="qrCodeBox">
+                    <!-- Clean high-precision deterministic SVG QR -->
+                    <svg width="166" height="166" viewBox="0 0 21 21" shape-rendering="crispEdges">
+                      <rect width="21" height="21" fill="#FFFFFF"/>
+                      <!-- 3 finder patterns -->
+                      <path d="M1,1 h7 v7 h-7 z M2,2 v5 h5 v-5 z M3,3 h3 v3 h-3 z" fill="#16221C"/>
+                      <path d="M13,1 h7 v7 h-7 z M14,2 v5 h5 v-5 z M15,3 h3 v3 h-3 z" fill="#16221C"/>
+                      <path d="M1,13 h7 v7 h-7 z M2,14 v5 h5 v-5 z M3,15 h3 v3 h-3 z" fill="#16221C"/>
+                      <!-- Deterministic data modules -->
+                      <rect x="9" y="1" width="1" height="2" fill="#16221C"/>
+                      <rect x="11" y="2" width="1" height="3" fill="#16221C"/>
+                      <rect x="9" y="5" width="2" height="2" fill="#16221C"/>
+                      <rect x="1" y="9" width="3" height="1" fill="#16221C"/>
+                      <rect x="5" y="9" width="2" height="2" fill="#16221C"/>
+                      <rect x="9" y="9" width="3" height="3" fill="#0D9488"/>
+                      <rect x="14" y="9" width="2" height="1" fill="#16221C"/>
+                      <rect x="17" y="9" width="3" height="2" fill="#16221C"/>
+                      <rect x="2" y="11" width="2" height="1" fill="#16221C"/>
+                      <rect x="8" y="13" width="2" height="2" fill="#16221C"/>
+                      <rect x="11" y="13" width="2" height="1" fill="#16221C"/>
+                      <rect x="14" y="12" width="2" height="2" fill="#16221C"/>
+                      <rect x="17" y="13" width="3" height="2" fill="#16221C"/>
+                      <rect x="10" y="16" width="3" height="2" fill="#16221C"/>
+                      <rect x="14" y="16" width="2" height="3" fill="#16221C"/>
+                      <rect x="17" y="17" width="3" height="2" fill="#16221C"/>
+                      <rect x="9" y="19" width="2" height="1" fill="#16221C"/>
+                    </svg>
+                  </div>
+                  <div style="font-size:15px; font-weight:800; color:#FDE68A;">QR Pribadi Peserta</div>
+                  <div style="font-size:12px; color:#A7F3D0; margin-top:4px;">Tunjukkan ke pengurus saat akhir sesi</div>
+
+                  <div class="qr-verified-stamp" id="qrVerifiedStamp">
+                    <div style="font-size:44px; margin-bottom:6px;">✅</div>
+                    <div style="font-size:20px; font-weight:800; color:#FFFFFF;">HADIR TERCATAT!</div>
+                    <div style="font-size:13px; font-weight:600; color:#A7F3D0; margin-top:4px;">Rekap otomatis diperbarui</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SCENE 3: Analytics Grafik + 4 Fitur Lainnya -->
+          <div class="scene-layer" id="bScene3">
+            <div class="chart-card">
+              <div class="chart-top">
+                <div>
+                  <div style="font-size:22px; font-weight:800; color:#0F172A;">Grafik Kehadiran &amp; Rekap Otomatis</div>
+                  <div style="font-size:13px; font-weight:600; color:#64748B;">Pantau tren keaktifan pembinaan &amp; ekspor laporan seketika</div>
+                </div>
+                <div class="dl-pill">⬇ Unduh Rekap PDF / Excel</div>
+              </div>
+
+              <svg width="100%" height="185" viewBox="0 0 820 185">
+                <defs>
+                  <linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#0D9488" stop-opacity="0.28"/>
+                    <stop offset="100%" stop-color="#0D9488" stop-opacity="0.0"/>
+                  </linearGradient>
+                </defs>
+                <line x1="20" y1="40" x2="800" y2="40" stroke="#F1F5F9" stroke-width="2"/>
+                <line x1="20" y1="90" x2="800" y2="90" stroke="#F1F5F9" stroke-width="2"/>
+                <line x1="20" y1="140" x2="800" y2="140" stroke="#F1F5F9" stroke-width="2"/>
+                <path id="chartArea" d="M30,132 C120,126 165,92 250,96 C340,100 390,54 480,62 C570,70 640,34 790,26 L790,165 L30,165 Z" fill="url(#chartFill)"/>
+                <path id="chartLine" d="M30,132 C120,126 165,92 250,96 C340,100 390,54 480,62 C570,70 640,34 790,26" fill="none" stroke="#0D9488" stroke-width="5" stroke-linecap="round" stroke-dasharray="900" stroke-dashoffset="900"/>
+                <circle cx="250" cy="96" r="7" fill="#FFFFFF" stroke="#0D9488" stroke-width="4"/>
+                <circle cx="480" cy="62" r="7" fill="#FFFFFF" stroke="#0D9488" stroke-width="4"/>
+                <circle cx="790" cy="26" r="8" fill="#10B981" stroke="#FFFFFF" stroke-width="3"/>
+              </svg>
+            </div>
+
+            <div class="feat-grid">
+              <div class="feat-pill-card" id="fCard1" style="background:linear-gradient(135deg,#FB923C,#EA580C);">
+                <div class="fp-icon">🔐</div>
+                <div><div class="fp-title">Login dengan Google</div><div class="fp-sub">Masuk praktis tanpa daftar akun baru</div></div>
+              </div>
+              <div class="feat-pill-card" id="fCard2" style="background:linear-gradient(135deg,#F43F5E,#E11D48);">
+                <div class="fp-icon">📜</div>
+                <div><div class="fp-title">Sertifikat Otomatis</div><div class="fp-sub">Terbit langsung saat syarat hadir terpenuhi</div></div>
+              </div>
+              <div class="feat-pill-card" id="fCard3" style="background:linear-gradient(135deg,#8B5CF6,#6D28D9);">
+                <div class="fp-icon">🏆</div>
+                <div><div class="fp-title">Pengajuan Prestasi</div><div class="fp-sub">Klaim capaian lomba &amp; portofolio terdata</div></div>
+              </div>
+              <div class="feat-pill-card" id="fCard4" style="background:linear-gradient(135deg,#3B82F6,#1D4ED8);">
+                <div class="fp-icon">📊</div>
+                <div><div class="fp-title">Grafik Garis &amp; Unduhan</div><div class="fp-sub">Monitoring tren &amp; laporan siap serah terima</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Companion 2.5D Smartphone Scanner (Slides in during Act 2) -->
+      <div class="phone-scanner" id="phoneScanner">
+        <div class="phone-screen">
+          <div class="phone-notch"></div>
+          <div class="scan-title">Scanner Pengurus</div>
+          <div class="scan-sub">Pindai QR pribadi di akhir sesi</div>
+          <div class="viewfinder">
+            <svg width="150" height="150" viewBox="0 0 21 21" opacity="0.88" shape-rendering="crispEdges">
+              <rect width="21" height="21" fill="none"/>
+              <path d="M1,1 h7 v7 h-7 z M2,2 v5 h5 v-5 z M3,3 h3 v3 h-3 z" fill="#E2E8F0"/>
+              <path d="M13,1 h7 v7 h-7 z M14,2 v5 h5 v-5 z M15,3 h3 v3 h-3 z" fill="#E2E8F0"/>
+              <path d="M1,13 h7 v7 h-7 z M2,14 v5 h5 v-5 z M3,15 h3 v3 h-3 z" fill="#E2E8F0"/>
+              <rect x="9" y="9" width="3" height="3" fill="#34D399"/>
+              <rect x="10" y="2" width="2" height="4" fill="#E2E8F0"/>
+              <rect x="13" y="13" width="5" height="5" fill="#E2E8F0"/>
+            </svg>
+            <div class="laser-line" id="laserLine"></div>
+          </div>
+          <div class="scan-pill" id="scanPill" style="background:rgba(255,255,255,0.10); color:#A7F3D0;">
+            Memindai QR...
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Closing Centered Lockup -->
+  <div class="closing-lockup" id="closingLockup">
+    <div class="cl-badge">02 / 14 · UKM ASC DAQ 2026</div>
+    <div class="cl-brand-row">
+      <div class="cl-logo">
+        <svg width="52" height="52" viewBox="0 0 40 40">
+          <rect x="6" y="6" width="28" height="28" rx="6" fill="none" stroke="#A7F3D0" stroke-width="2.5"/>
+          <rect x="6" y="6" width="28" height="28" rx="6" fill="none" stroke="#FDE68A" stroke-width="2" transform="rotate(45 20 20)"/>
+          <text x="20" y="24" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans" font-weight="800" font-size="11">DAQ</text>
+        </svg>
+      </div>
+      <div class="cl-title">DAQDaily</div>
+    </div>
+    <div class="cl-tagline">Pembinaan yang Tertata, dari Presensi hingga Sertifikat.</div>
+    <div class="cl-credit">Karya <b>Citra Nurmagumita Sani</b> · Website Operasional DAQ UKM ASC UM</div>
+  </div>
+
+  <div class="curtain" id="curtain"></div>
+</div>
+
+<script>
+const DUR = 6.50;
+const REFLEKSI_FULL = "Alhamdulillah hari ini belajar alur desain UI Qur'ani & kolaborasi tim lebih tertata.";
+
+function clamp(x, a = 0, b = 1) { return Math.max(a, Math.min(b, x)); }
+function prog(t, t0, t1) { return clamp((t - t0) / Math.max(1e-6, t1 - t0)); }
+function easeOutCubic(x) { return 1 - Math.pow(1 - clamp(x), 3); }
+function easeInOutCubic(x) {
+  x = clamp(x);
+  return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+}
+function easeOutBack(x) {
+  x = clamp(x);
+  const c1 = 1.70158, c3 = c1 + 1;
+  return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+}
+
+const el = id => document.getElementById(id);
+
+window.renderFrame = function(frameIdx, t) {
+  let cOp = 0;
+  if (t < 0.25) cOp = 1 - easeOutCubic(t / 0.25);
+  else if (t > 6.26) cOp = easeInOutCubic((t - 6.26) / 0.24);
+  el('curtain').style.opacity = cOp.toFixed(4);
+
+  el('dotGrid').style.transform = `translate(${(-t * 8).toFixed(2)}px, ${(-t * 5).toFixed(2)}px)`;
+  el('blob1').style.transform = `translate(${Math.sin(t * 0.9) * 24}px, ${Math.cos(t * 0.7) * 20}px)`;
+  el('blob2').style.transform = `translate(${Math.cos(t * 0.8) * 22}px, ${Math.sin(t * 0.6) * 18}px)`;
+  el('topProgress').style.width = `${(clamp(t / DUR) * 100).toFixed(2)}%`;
+
+  const topIn = easeOutCubic(prog(t, 0.02, 0.36));
+  el('topbar').style.opacity = topIn;
+  el('topbar').style.transform = `translateY(${(1 - topIn) * -18}px)`;
+
+  const bIn = easeOutBack(prog(t, 0.10, 0.48));
+  el('brandRow').style.opacity = clamp(prog(t, 0.10, 0.32));
+  el('brandRow').style.transform = `translateY(${(1 - bIn) * 20}px) scale(${0.92 + 0.08 * bIn})`;
+
+  const authIn = easeOutCubic(prog(t, 0.24, 0.60));
+  el('authorCard').style.opacity = authIn;
+  el('authorCard').style.transform = `translateY(${(1 - authIn) * 22}px)`;
+
+  // Act weights
+  const w12 = easeInOutCubic(prog(t, 1.56, 1.90));
+  const w23 = easeInOutCubic(prog(t, 4.10, 4.44));
+  const w4  = easeInOutCubic(prog(t, 5.56, 5.86));
+
+  el('mainGrid').style.opacity = (1 - w4).toFixed(4);
+  el('mainGrid').style.transform = `scale(${(1 - 0.04 * w4).toFixed(4)})`;
+
+  // Left Panels
+  const lp1In = easeOutCubic(prog(t, 0.18, 0.56));
+  el('leftPanel1').style.opacity = (lp1In * (1 - w12)).toFixed(4);
+  el('leftPanel1').style.transform = `translateY(${((1 - lp1In) * 24 - w12 * 28).toFixed(2)}px)`;
+
+  el('leftPanel2').style.opacity = (w12 * (1 - w23)).toFixed(4);
+  el('leftPanel2').style.transform = `translateY(${((1 - w12) * 28 - w23 * 28).toFixed(2)}px)`;
+
+  el('leftPanel3').style.opacity = (w23 * (1 - w4)).toFixed(4);
+  el('leftPanel3').style.transform = `translateY(${((1 - w23) * 28).toFixed(2)}px)`;
+
+  // Update Left Checklist states during Act 2
+  const step3Ready = t >= 2.82;
+  const step4Done  = t >= 3.66;
+  el('sc2').className = 'sc-row ' + (t >= 2.64 ? 'done' : 'active');
+  el('sc2s').textContent = t >= 2.64 ? '✓ Terisi' : 'Mengisi...';
+  el('sc3').className = 'sc-row ' + (step3Ready ? 'done' : (t >= 2.64 ? 'active' : ''));
+  el('sc3s').textContent = step3Ready ? '✓ QR Muncul' : (t >= 2.64 ? 'Membuat...' : 'Menunggu');
+  el('sc4').className = 'sc-row ' + (step4Done ? 'done' : (step3Ready ? 'active' : ''));
+  el('sc4s').textContent = step4Done ? '✓ Hadir' : (step3Ready ? 'Memindai...' : 'Scanner');
+
+  // Companion Phone Slide during 2.68 - 4.28s
+  const phIn = easeOutBack(prog(t, 2.68, 3.10));
+  const phOut = easeInOutCubic(prog(t, 4.02, 4.35));
+  const phVis = phIn * (1 - phOut);
+  el('phoneScanner').style.opacity = clamp(phVis).toFixed(3);
+  el('phoneScanner').style.transform = `translate(${((1 - phVis) * 140).toFixed(1)}px, ${((1 - phVis) * 30).toFixed(1)}px) rotateY(${(-6 + phVis * 2).toFixed(1)}deg)`;
+
+  // Browser scales cleanly from left-center when phone enters so zero overlap obscures QR / Verified badge!
+  const bEnter = easeOutCubic(prog(t, 0.04, 0.62));
+  const scalePhoneFit = 1 - phVis * 0.215;
+  const shiftLeft = phVis * -12;
+  const rotY = (1 - bEnter) * -9 + Math.sin(t * 0.8) * 0.9 - phVis * 2.5;
+  const rotX = (1 - bEnter) * 4 + Math.cos(t * 0.7) * 0.5;
+  el('browserWin').style.opacity = clamp(prog(t, 0.04, 0.28));
+  el('browserWin').style.transformOrigin = 'left center';
+  el('browserWin').style.transform = `translateX(${shiftLeft.toFixed(1)}px) translateY(${((1 - bEnter) * 42).toFixed(1)}px) rotateY(${rotY.toFixed(2)}deg) rotateX(${rotX.toFixed(2)}deg) scale(${((0.93 + 0.07 * bEnter) * scalePhoneFit).toFixed(4)})`;
+
+  // Scene 1: Masalah -> Solusi flips synced to 0.95, 1.15, 1.35s
+  el('bScene1').style.opacity = (1 - w12).toFixed(4);
+  el('bScene1').style.transform = `translateY(${(-w12 * 40).toFixed(1)}px)`;
+  [0.95, 1.15, 1.35].forEach((ft, idx) => {
+    const k = idx + 1;
+    const fp = easeOutBack(prog(t, ft, ft + 0.30));
+    el('msCard' + k).style.transform = `scale(${(0.96 + 0.04 * fp).toFixed(4)})`;
+    el('msBadge' + k).textContent = t >= ft ? `KEUNGGULAN 0${k}` : `MASALAH 0${k}`;
+    el('msIco' + k).textContent = t >= ft ? ['✅', '⚡', '🔄'][idx] : ['📲', '🗂️', '📈'][idx];
+  });
+
+  // Scene 2: Typing -> Click -> QR -> Laser Scan -> Verified!
+  el('bScene2').style.opacity = (w12 * (1 - w23)).toFixed(4);
+  el('bScene2').style.transform = `translateY(${((1 - w12) * 36 - w23 * 36).toFixed(1)}px)`;
+
+  const typeP = prog(t, 1.92, 2.54);
+  const chars = Math.floor(typeP * REFLEKSI_FULL.length);
+  el('typedText').textContent = REFLEKSI_FULL.slice(0, chars);
+  el('typeCursor').style.opacity = (t < 2.64 && Math.floor(t * 6) % 2 === 0) ? '1' : '0';
+
+  const clickPress = (t >= 2.60 && t <= 2.74) ? Math.sin(prog(t, 2.60, 2.74) * Math.PI) : 0;
+  el('qrGenBtn').style.transform = `scale(${(1 - 0.05 * clickPress).toFixed(3)})`;
+
+  const qrPop = easeOutBack(prog(t, 2.78, 3.08));
+  el('qrCardPanel').style.opacity = clamp(prog(t, 2.74, 2.94)).toFixed(3);
+  el('qrCardPanel').style.transform = `scale(${(0.86 + 0.14 * qrPop).toFixed(3)})`;
+
+  // Laser scan inside phone (3.10 - 3.62s)
+  const scanP = prog(t, 3.08, 3.62);
+  el('laserLine').style.opacity = (t >= 3.08 && t <= 3.64) ? '1' : '0';
+  el('laserLine').style.top = `${(12 + Math.sin(scanP * Math.PI * 2) * 92 + 92).toFixed(1)}px`;
+
+  // Verification snap at 3.66s
+  const verPop = easeOutBack(prog(t, 3.64, 3.92));
+  el('qrVerifiedStamp').style.opacity = clamp(prog(t, 3.64, 3.80)).toFixed(3);
+  el('qrVerifiedStamp').style.transform = `scale(${(0.82 + 0.18 * verPop).toFixed(3)})`;
+
+  if (t >= 3.66) {
+    el('scanPill').textContent = '✓ Presensi Terverifikasi!';
+    el('scanPill').style.background = '#10B981';
+    el('scanPill').style.color = '#FFFFFF';
+  } else {
+    el('scanPill').textContent = 'Memindai QR Peserta...';
+    el('scanPill').style.background = 'rgba(255,255,255,0.12)';
+    el('scanPill').style.color = '#A7F3D0';
+  }
+
+  // Scene 3: SVG Line Chart draw + 4 feature cards
+  el('bScene3').style.opacity = (w23 * (1 - w4)).toFixed(4);
+  el('bScene3').style.transform = `translateY(${((1 - w23) * 36).toFixed(1)}px)`;
+
+  const drawP = easeOutCubic(prog(t, 4.30, 5.10));
+  el('chartLine').setAttribute('stroke-dashoffset', (900 * (1 - drawP)).toFixed(1));
+  el('chartArea').style.opacity = drawP.toFixed(3);
+
+  [4.42, 4.57, 4.72, 4.87].forEach((ft, idx) => {
+    const fc = el('fCard' + (idx + 1));
+    const fp = easeOutBack(prog(t, ft, ft + 0.28));
+    fc.style.opacity = clamp(prog(t, ft, ft + 0.14)).toFixed(3);
+    fc.style.transform = `translateY(${((1 - fp) * 20).toFixed(1)}px) scale(${(0.92 + 0.08 * fp).toFixed(4)})`;
+  });
+
+  // Closing Lockup (5.56 - 6.50s)
+  const clScale = 0.94 + 0.06 * easeOutCubic(prog(t, 5.56, 5.96));
+  el('closingLockup').style.opacity = w4.toFixed(4);
+  el('closingLockup').style.transform = `scale(${clScale.toFixed(4)})`;
+};
+</script>
+</body>
+</html>

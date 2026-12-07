@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<title>DZIKR — 16:9 Isometric Lock-Screen Smart Reminder Showcase</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px; height: 1080px; overflow: hidden;
+    background: #FCF9F2;
+    font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+    color: #1A1F26;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .stage {
+    position: relative; width: 1920px; height: 1080px; overflow: hidden;
+    background: linear-gradient(135deg, #FCF9F2 0%, #FFF7E8 48%, #EEF7F6 100%);
+  }
+
+  .sun-glow-1 { position: absolute; width: 840px; height: 840px; border-radius: 50%; filter: blur(95px); background: rgba(251, 191, 36, 0.24); top: -240px; right: -120px; pointer-events: none; }
+  .sun-glow-2 { position: absolute; width: 720px; height: 720px; border-radius: 50%; filter: blur(95px); background: rgba(20, 184, 166, 0.16); bottom: -220px; left: -120px; pointer-events: none; }
+
+  /* Subtle background clock watermark */
+  .bg-clock-wm {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    font-size: 380px; font-weight: 800; letter-spacing: -0.04em;
+    color: rgba(180, 83, 9, 0.04); user-select: none; pointer-events: none;
+  }
+
+  /* Topbar */
+  .topbar {
+    position: absolute; top: 38px; left: 88px; right: 88px; height: 44px;
+    display: flex; align-items: center; justify-content: space-between; z-index: 60;
+  }
+  .tb-pill {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 8px 18px; border-radius: 999px;
+    background: rgba(255, 255, 255, 0.88);
+    border: 1.5px solid rgba(180, 83, 9, 0.22);
+    font-size: 14px; font-weight: 800; letter-spacing: 0.04em;
+    color: #92400E; text-transform: uppercase;
+  }
+  .tb-dot { width: 9px; height: 9px; border-radius: 50%; background: #D97706; }
+  .tb-right { display: flex; align-items: center; gap: 16px; font-size: 15px; font-weight: 700; color: #57534E; }
+  .progress-track { width: 145px; height: 7px; border-radius: 999px; background: rgba(180,83,9,0.12); overflow: hidden; }
+  .progress-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #D97706, #0D9488); }
+
+  /* SCENE 1: EDITORIAL HEADER + CASCADING 3D LOCK-SCREEN NOTIFICATIONS (0.00 - 1.70s) */
+  .scene1 {
+    position: absolute; inset: 100px 120px 64px 120px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    z-index: 30; perspective: 1600px;
+  }
+  .s1-brand {
+    display: flex; align-items: center; gap: 18px; margin-bottom: 18px;
+  }
+  .dz-logo {
+    width: 68px; height: 68px; border-radius: 22px;
+    background: linear-gradient(145deg, #D97706, #B45309);
+    box-shadow: 0 16px 34px rgba(180, 83, 9, 0.28);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .dz-word { font-size: 62px; font-weight: 800; letter-spacing: -0.04em; color: #1C1917; }
+  .s1-title {
+    text-align: center; font-size: 46px; font-weight: 800; line-height: 1.15;
+    letter-spacing: -0.03em; color: #1C1917; max-width: 1050px; margin-bottom: 12px;
+  }
+  .s1-title span { color: #B45309; }
+  .s1-author {
+    font-size: 19px; font-weight: 700; color: #0F766E;
+    padding: 7px 18px; border-radius: 999px; background: #CCFBF1; margin-bottom: 34px;
+  }
+
+  .notif-stack {
+    width: 820px; display: flex; flex-direction: column; gap: 14px;
+    transform-style: preserve-3d;
+  }
+  .notif-card {
+    background: rgba(255, 255, 255, 0.90);
+    border: 1.5px solid rgba(255, 255, 255, 0.95);
+    border-radius: 24px; padding: 20px 26px;
+    box-shadow: 0 22px 48px rgba(120, 53, 15, 0.10), 0 4px 12px rgba(0, 0, 0, 0.04);
+    backdrop-filter: blur(16px);
+    display: flex; align-items: center; gap: 20px;
+  }
+  .nc-ico {
+    width: 54px; height: 54px; border-radius: 16px;
+    display: flex; align-items: center; justify-content: center; font-size: 26px;
+    flex-shrink: 0;
+  }
+  .nc-main { flex: 1; }
+  .nc-top { display: flex; justify-content: space-between; font-size: 12px; font-weight: 800; color: #78716C; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 4px; }
+  .nc-title { font-size: 20px; font-weight: 800; color: #1C1917; }
+  .nc-ar { font-family: 'Amiri', serif; font-size: 28px; color: #0F766E; font-weight: 700; margin-left: auto; }
+
+  /* SCENE 2: 3D ISOMETRIC LOCK-SCREEN STAGE + TASBIH COUNTER (1.68 - 4.10s) */
+  .scene2 {
+    position: absolute; inset: 100px 88px 66px 88px;
+    display: flex; align-items: center; justify-content: center; gap: 76px;
+    z-index: 35; perspective: 2000px;
+  }
+
+  /* 3D Isometric Dawn Lock Screen Card */
+  .iso-phone {
+    width: 410px; height: 790px;
+    border-radius: 52px;
+    background: linear-gradient(155deg, #292524, #1C1917);
+    padding: 13px;
+    box-shadow:
+      -26px 36px 76px rgba(120, 53, 15, 0.22),
+      0 0 0 2px rgba(255, 255, 255, 0.55);
+    flex-shrink: 0;
+  }
+  .iso-screen {
+    width: 100%; height: 100%; border-radius: 40px;
+    background: linear-gradient(175deg, #FFFBEB 0%, #FEF3C7 45%, #CCFBF1 100%);
+    padding: 46px 24px 28px;
+    display: flex; flex-direction: column; align-items: center;
+    position: relative; overflow: hidden;
+  }
+  .lock-clock {
+    font-size: 76px; font-weight: 800; letter-spacing: -0.04em; color: #78350F; line-height: 1; margin-top: 8px;
+  }
+  .lock-date { font-size: 15px; font-weight: 700; color: #92400E; margin-bottom: 24px; }
+
+  .widget-dzikr {
+    width: 100%; border-radius: 28px;
+    background: rgba(255, 255, 255, 0.88);
+    border: 1.5px solid rgba(255, 255, 255, 0.95);
+    box-shadow: 0 22px 44px rgba(180, 83, 9, 0.12);
+    padding: 24px 20px; text-align: center;
+    backdrop-filter: blur(14px);
+    margin-bottom: 18px;
+    position: relative;
+  }
+  .wd-tag {
+    display: inline-block; padding: 5px 12px; border-radius: 999px;
+    background: #FEF3C7; color: #92400E; font-size: 11px; font-weight: 800; margin-bottom: 14px;
+  }
+  .wd-ar {
+    font-family: 'Amiri', serif; font-size: 36px; line-height: 1.5;
+    color: #0F766E; direction: rtl; margin-bottom: 6px;
+  }
+  .wd-tr { font-size: 13px; font-weight: 600; color: #57534E; font-style: italic; margin-bottom: 18px; }
+
+  /* Interactive Tasbih Tap Ring inside Widget */
+  .tap-ring-btn {
+    width: 120px; height: 120px; margin: 0 auto;
+    border-radius: 50%; background: linear-gradient(145deg, #D97706, #0F766E);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    color: #FFFFFF; box-shadow: 0 14px 28px rgba(15, 118, 110, 0.25);
+    position: relative;
+  }
+  .tap-count { font-size: 30px; font-weight: 800; line-height: 1; }
+  .tap-sub { font-size: 11px; font-weight: 700; opacity: 0.9; margin-top: 3px; }
+  .tap-ripple {
+    position: absolute; inset: -8px; border-radius: 50%;
+    border: 3px solid #D97706; opacity: 0;
+  }
+
+  .lock-bottom-hint {
+    margin-top: auto; width: 100%; border-radius: 18px;
+    background: rgba(255, 255, 255, 0.72); padding: 12px 16px;
+    font-size: 12.5px; font-weight: 700; color: #0F766E; text-align: center;
+  }
+
+  /* Right Isometric Glass Stack */
+  .iso-right-col {
+    width: 780px; display: flex; flex-direction: column; gap: 22px;
+  }
+  .iso-card {
+    background: rgba(255, 255, 255, 0.92);
+    border: 1.5px solid rgba(217, 119, 6, 0.16);
+    border-radius: 28px; padding: 28px 34px;
+    box-shadow: 0 24px 54px rgba(120, 53, 15, 0.08);
+  }
+  .ic-kicker { font-size: 13px; font-weight: 800; color: #B45309; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 8px; }
+  .ic-h2 { font-size: 32px; font-weight: 800; color: #1C1917; line-height: 1.15; margin-bottom: 10px; letter-spacing: -0.02em; }
+  .ic-p { font-size: 18px; line-height: 1.48; color: #57534E; font-weight: 500; }
+
+  .time-pills-row { display: flex; gap: 12px; margin-top: 16px; }
+  .tpill {
+    flex: 1; text-align: center; padding: 12px 10px; border-radius: 16px;
+    background: #FFFBEB; border: 1.5px solid #FDE68A;
+    font-size: 15px; font-weight: 800; color: #92400E;
+  }
+  .tpill.lit {
+    background: #0F766E; border-color: #0F766E; color: #FFFFFF;
+    box-shadow: 0 10px 22px rgba(15, 118, 110, 0.24);
+  }
+
+  /* SCENE 3: THREE TIME-OF-DAY LOCK SCREENS HORIZONTAL TRIO (4.05 - 5.58s) */
+  .scene3 {
+    position: absolute; inset: 108px 88px 66px 88px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    z-index: 40;
+  }
+  .s3-head { text-align: center; margin-bottom: 28px; }
+  .s3-h { font-size: 44px; font-weight: 800; letter-spacing: -0.03em; color: #1C1917; }
+  .s3-sub { font-size: 20px; font-weight: 600; color: #0F766E; margin-top: 6px; }
+
+  .trio-lock-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; width: 100%; max-width: 1580px;
+  }
+  .tl-card {
+    border-radius: 32px; padding: 34px 30px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    height: 520px;
+    box-shadow: 0 28px 60px rgba(120, 53, 15, 0.10);
+    border: 1.5px solid rgba(255,255,255,0.85);
+  }
+  .tl-morning { background: linear-gradient(160deg, #FFFBEB 0%, #FDE68A 100%); color: #78350F; }
+  .tl-midday  { background: linear-gradient(160deg, #ECFEFF 0%, #CCFBF1 100%); color: #134E4A; }
+  .tl-evening { background: linear-gradient(160deg, #EEF2FF 0%, #E0E7FF 100%); color: #312E81; }
+  .tl-time { font-size: 62px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
+  .tl-label { font-size: 16px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.78; margin-top: 6px; }
+  .tl-widget {
+    background: rgba(255, 255, 255, 0.90); border-radius: 22px; padding: 22px;
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.06);
+  }
+  .tl-ar { font-family: 'Amiri', serif; font-size: 32px; text-align: right; color: #0F172A; margin-bottom: 6px; }
+  .tl-desc { font-size: 15px; font-weight: 700; color: #334155; }
+
+  /* SCENE 4 LOCKUP (5.55 - 6.50s) */
+  .closing-lockup {
+    position: absolute; inset: 0; z-index: 70;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: radial-gradient(circle at center, rgba(252, 249, 242, 0.97) 0%, rgba(254, 243, 199, 0.98) 100%);
+    pointer-events: none; text-align: center;
+  }
+  .cl-badge {
+    padding: 10px 22px; border-radius: 999px; background: #FEF3C7; color: #92400E;
+    font-size: 16px; font-weight: 800; letter-spacing: 0.05em; margin-bottom: 22px;
+  }
+  .cl-brand-row { display: flex; align-items: center; gap: 22px; margin-bottom: 18px; }
+  .cl-logo {
+    width: 90px; height: 90px; border-radius: 26px;
+    background: linear-gradient(145deg, #D97706, #0F766E);
+    box-shadow: 0 20px 44px rgba(180, 83, 9, 0.30);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .cl-title { font-size: 80px; font-weight: 800; letter-spacing: -0.04em; color: #1C1917; }
+  .cl-tagline { font-size: 27px; font-weight: 700; color: #B45309; margin-bottom: 18px; max-width: 780px; line-height: 1.38; }
+  .cl-credit { font-size: 20px; font-weight: 600; color: #57534E; }
+
+  .curtain { position: absolute; inset: 0; background: #FCF9F2; z-index: 90; pointer-events: none; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="sun-glow-1" id="sg1"></div>
+  <div class="sun-glow-2" id="sg2"></div>
+  <div class="bg-clock-wm" id="bgClock">05:18</div>
+
+  <!-- Topbar -->
+  <div class="topbar" id="topbar">
+    <div class="tb-pill"><span class="tb-dot"></span> UKM ASC DAQ 2026 · SMART REMINDER LOCK SCREEN</div>
+    <div class="tb-right">
+      <span>05 / 14 · DZIKR</span>
+      <div class="progress-track"><div class="progress-fill" id="topProgress"></div></div>
+    </div>
+  </div>
+
+  <!-- SCENE 1: HEADER + STACKED LOCK-SCREEN NOTIFICATIONS -->
+  <div class="scene1" id="scene1">
+    <div class="s1-brand">
+      <div class="dz-logo">
+        <svg width="42" height="42" viewBox="0 0 42 42">
+          <path d="M26 8 C17 8 10 14.5 10 23 C10 31.5 17 36 25 34 C19 32 17 26.5 17 21.5 C17 15.5 21 10.5 26 8 Z" fill="#FEF3C7"/>
+          <circle cx="29" cy="14" r="3" fill="#FFFFFF"/>
+        </svg>
+      </div>
+      <div class="dz-word">DZIKR</div>
+    </div>
+    <div class="s1-title">Pengembangan <span>Smart Reminder Berbasis Lock Screen</span></div>
+    <div class="s1-author">Karya Shofiyyah Awwalur Rohmah</div>
+
+    <div class="notif-stack" id="notifStack">
+      <div class="notif-card" id="nc1">
+        <div class="nc-ico" style="background:#FEF3C7;">🌅</div>
+        <div class="nc-main">
+          <div class="nc-top"><span>DZIKR SMART REMINDER</span><span>Layar Terkunci</span></div>
+          <div class="nc-title">Waktunya Berhenti Sejenak &amp; Berdzikir</div>
+        </div>
+        <div class="nc-ar">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ</div>
+      </div>
+
+      <div class="notif-card" id="nc2">
+        <div class="nc-ico" style="background:#CCFBF1;">🔔</div>
+        <div class="nc-main">
+          <div class="nc-top"><span>PENGINGAT CERDAS</span><span>Otomatis</span></div>
+          <div class="nc-title">Mendorong Konsistensi Berdzikir di Era Digital</div>
+        </div>
+      </div>
+
+      <div class="notif-card" id="nc3">
+        <div class="nc-ico" style="background:#E0E7FF;">📿</div>
+        <div class="nc-main">
+          <div class="nc-top"><span>AKSES CEPAT</span><span>Tanpa Buka Aplikasi</span></div>
+          <div class="nc-title">Langsung dari Lock Screen Setiap Menyalakan Ponsel</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENE 2: 3D ISOMETRIC LOCK-SCREEN STAGE + TASBIH TAP -->
+  <div class="scene2" id="scene2">
+    <div class="iso-phone" id="isoPhone">
+      <div class="iso-screen">
+        <div style="font-size:12px; font-weight:800; color:#92400E; letter-spacing:0.06em;">🔒 SMART LOCK SCREEN</div>
+        <div class="lock-clock">05:18</div>
+        <div class="lock-date">Waktunya Dzikir Pagi</div>
+
+        <div class="widget-dzikr">
+          <div class="wd-tag">WIDGET DZIKIR HARIAN</div>
+          <div class="wd-ar">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ</div>
+          <div class="wd-tr">"Mahasuci Allah dan segala puji bagi-Nya"</div>
+
+          <div class="tap-ring-btn" id="tasbihBtn">
+            <div class="tap-ripple" id="tapRipple"></div>
+            <div class="tap-count" id="tasbihCount">0 / 33</div>
+            <div class="tap-sub">Ketuk Dzikir</div>
+          </div>
+        </div>
+
+        <div class="lock-bottom-hint">Konsistensi harian langsung di layar kunci ✓</div>
+      </div>
+    </div>
+
+    <div class="iso-right-col" id="isoRightCol">
+      <div class="iso-card" id="ic1">
+        <div class="ic-kicker">SOLUSI DI ERA DIGITAL</div>
+        <div class="ic-h2">Jadikan Momen Cek HP Sebagai Pengingat Hati</div>
+        <div class="ic-p">Alih-alih langsung tenggelam di notifikasi media sosial, DZIKR menghadirkan pengingat lembut tepat di layar kunci.</div>
+      </div>
+
+      <div class="iso-card" id="ic2">
+        <div class="ic-kicker">RITME PENGINGAT TERJADWAL</div>
+        <div class="ic-h2">Adaptif Mengikuti Waktu Harianmu</div>
+        <div class="time-pills-row">
+          <div class="tpill lit" id="tp1">🌅 Pagi</div>
+          <div class="tpill" id="tp2">🕰️ Jeda Layar</div>
+          <div class="tpill" id="tp3">🌇 Petang</div>
+          <div class="tpill" id="tp4">🌙 Malam</div>
+        </div>
+      </div>
+
+      <div class="iso-card" id="ic3" style="padding: 20px 30px; display:flex; align-items:center; justify-content:space-between;">
+        <div>
+          <div style="font-size:18px; font-weight:800; color:#1C1917;">Shofiyyah Awwalur Rohmah</div>
+          <div style="font-size:14px; font-weight:600; color:#0F766E;">Proposal DZIKR · UKM ASC DAQ 2026</div>
+        </div>
+        <div style="padding:8px 16px; border-radius:12px; background:#FEF3C7; color:#92400E; font-weight:800; font-size:13px;">Smart Lock Screen</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENE 3: THREE TIME-OF-DAY LOCK SCREENS HORIZONTAL TRIO -->
+  <div class="scene3" id="scene3">
+    <div class="s3-head">
+      <div class="s3-h">Mendorong Konsistensi Berdzikir di Era Digital</div>
+      <div class="s3-sub">Selalu hadir tepat waktu di layar kunci ponselmu dari fajar hingga senja</div>
+    </div>
+
+    <div class="trio-lock-grid">
+      <div class="tl-card tl-morning" id="tl1">
+        <div>
+          <div class="tl-time">05:30</div>
+          <div class="tl-label">🌅 Dzikir Pagi</div>
+        </div>
+        <div class="tl-widget">
+          <div class="tl-ar">أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ</div>
+          <div class="tl-desc">Memulai hari dengan pengingat penuh syukur.</div>
+        </div>
+      </div>
+
+      <div class="tl-card tl-midday" id="tl2">
+        <div>
+          <div class="tl-time">13:15</div>
+          <div class="tl-label">📿 Sela Aktivitas</div>
+        </div>
+        <div class="tl-widget">
+          <div class="tl-ar">أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ</div>
+          <div class="tl-desc">Pengingat ringan di tengah kesibukan layar digital.</div>
+        </div>
+      </div>
+
+      <div class="tl-card tl-evening" id="tl3">
+        <div>
+          <div class="tl-time">17:30</div>
+          <div class="tl-label">🌇 Dzikir Petang</div>
+        </div>
+        <div class="tl-widget">
+          <div class="tl-ar">لَا إِلَٰهَ إِلَّا اللَّهُ</div>
+          <div class="tl-desc">Penutup hari dengan ketenangan &amp; istiqamah.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENE 4: GOLDEN CLOSING LOCKUP -->
+  <div class="closing-lockup" id="closingLockup">
+    <div class="cl-badge">05 / 14 · UKM ASC DAQ 2026</div>
+    <div class="cl-brand-row">
+      <div class="cl-logo">
+        <svg width="52" height="52" viewBox="0 0 42 42">
+          <path d="M26 8 C17 8 10 14.5 10 23 C10 31.5 17 36 25 34 C19 32 17 26.5 17 21.5 C17 15.5 21 10.5 26 8 Z" fill="#FEF3C7"/>
+          <circle cx="29" cy="14" r="3" fill="#FFFFFF"/>
+        </svg>
+      </div>
+      <div class="cl-title">DZIKR</div>
+    </div>
+    <div class="cl-tagline">Smart Reminder Berbasis Lock Screen untuk Konsistensi Berdzikir di Era Digital</div>
+    <div class="cl-credit">Karya <b>Shofiyyah Awwalur Rohmah</b></div>
+  </div>
+
+  <div class="curtain" id="curtain"></div>
+</div>
+
+<script>
+const DUR = 6.50;
+function clamp(x, a = 0, b = 1) { return Math.max(a, Math.min(b, x)); }
+function prog(t, t0, t1) { return clamp((t - t0) / Math.max(1e-6, t1 - t0)); }
+function easeOutCubic(x) { return 1 - Math.pow(1 - clamp(x), 3); }
+function easeInOutCubic(x) {
+  x = clamp(x);
+  return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+}
+function easeOutBack(x) {
+  x = clamp(x);
+  const c1 = 1.70158, c3 = c1 + 1;
+  return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+}
+
+const el = id => document.getElementById(id);
+
+window.renderFrame = function(frameIdx, t) {
+  let cOp = 0;
+  if (t < 0.24) cOp = 1 - easeOutCubic(t / 0.24);
+  else if (t > 6.26) cOp = easeInOutCubic((t - 6.26) / 0.24);
+  el('curtain').style.opacity = cOp.toFixed(4);
+
+  el('sg1').style.transform = `translate(${Math.sin(t * 0.8) * 24}px, ${Math.cos(t * 0.7) * 18}px)`;
+  el('sg2').style.transform = `translate(${Math.cos(t * 0.9) * 24}px, ${Math.sin(t * 0.6) * 18}px)`;
+  el('topProgress').style.width = `${(clamp(t / DUR) * 100).toFixed(2)}%`;
+
+  // Act weights (zero overlap between Scene 2 exit & Scene 3 enter!)
+  const w12 = easeInOutCubic(prog(t, 1.56, 1.88));
+  const w2Exit = easeInOutCubic(prog(t, 3.88, 4.08));
+  const w3In = easeInOutCubic(prog(t, 4.06, 4.32));
+  const w34 = easeInOutCubic(prog(t, 5.48, 5.82));
+
+  el('topbar').style.opacity = (easeOutCubic(prog(t, 0.02, 0.34)) * (1 - w34)).toFixed(4);
+
+  // Scene 1: Notification Stack Cascade (0.48, 0.78, 1.08s)
+  el('scene1').style.opacity = (1 - w12).toFixed(4);
+  el('scene1').style.transform = `translateY(${(-w12 * 40).toFixed(1)}px) scale(${(1 - 0.04 * w12).toFixed(4)})`;
+  [0.45, 0.75, 1.05].forEach((nt, idx) => {
+    const p = easeOutBack(prog(t, nt, nt + 0.34));
+    const card = el('nc' + (idx + 1));
+    card.style.opacity = clamp(prog(t, nt, nt + 0.16)).toFixed(3);
+    card.style.transform = `translateY(${((1 - p) * 34).toFixed(1)}px) rotateX(${((1 - p) * 18).toFixed(1)}deg) scale(${(0.92 + 0.08 * p).toFixed(4)})`;
+  });
+
+  // Scene 2: 3D Isometric Lock Screen Stage (1.68 - 4.08s)
+  const s2Vis = w12 * (1 - w2Exit);
+  el('scene2').style.opacity = s2Vis.toFixed(4);
+  const isoAngle = 10 * (1 - w2Exit) + Math.sin(t * 1.4) * 1.4;
+  el('isoPhone').style.transform = `rotateY(${isoAngle.toFixed(2)}deg) rotateX(4deg) translateY(${((1 - w12) * 44).toFixed(1)}px)`;
+
+  // Right isometric cards stagger
+  [1.82, 2.22, 2.72].forEach((ct, idx) => {
+    const p = easeOutBack(prog(t, ct, ct + 0.34));
+    const ic = el('ic' + (idx + 1));
+    ic.style.opacity = clamp(prog(t, ct, ct + 0.16)).toFixed(3);
+    ic.style.transform = `translateX(${((1 - p) * 46).toFixed(1)}px) scale(${(0.94 + 0.06 * p).toFixed(4)})`;
+  });
+
+  // Interactive Tasbih Tap Counter: 2.30s, 2.72s, 3.14s -> 1/33, 2/33, 3/33!
+  const tapTimes = [2.30, 2.72, 3.14];
+  let count = 0;
+  let activeTapPulse = 0;
+  let activeRipple = 0;
+  tapTimes.forEach(tt => {
+    if (t >= tt) count++;
+    if (t >= tt && t <= tt + 0.28) {
+      const u = prog(t, tt, tt + 0.28);
+      activeTapPulse = Math.sin(u * Math.PI);
+      activeRipple = u;
+    }
+  });
+  el('tasbihCount').textContent = `${count} / 33`;
+  el('tasbihBtn').style.transform = `scale(${(1 - 0.10 * activeTapPulse).toFixed(3)})`;
+  el('tapRipple').style.opacity = activeRipple > 0 ? (1 - activeRipple).toFixed(3) : '0';
+  el('tapRipple').style.transform = `scale(${(1 + 0.65 * activeRipple).toFixed(3)})`;
+
+  // Schedule pills highlight sequentially in Sync
+  const activeTp = clamp(Math.floor((t - 2.30) / 0.40), 0, 3);
+  [1, 2, 3, 4].forEach(k => el('tp' + k).classList.toggle('lit', k - 1 <= activeTp));
+
+  // Scene 3: Horizontal Trio Day-Cycle Lock Screens (4.06 - 5.58s)
+  const s3Vis = w3In * (1 - w34);
+  el('scene3').style.opacity = s3Vis.toFixed(4);
+  el('scene3').style.transform = `translateY(${((1 - w3In) * 24).toFixed(1)}px)`;
+  [4.12, 4.30, 4.48].forEach((tt, idx) => {
+    const p = easeOutBack(prog(t, tt, tt + 0.34));
+    const tl = el('tl' + (idx + 1));
+    tl.style.opacity = clamp(prog(t, tt, tt + 0.16)).toFixed(3);
+    tl.style.transform = `translateY(${((1 - p) * 38).toFixed(1)}px) scale(${(0.92 + 0.08 * p).toFixed(4)})`;
+  });
+
+  // Scene 4: Golden Lockup
+  const clS = 0.94 + 0.06 * easeOutCubic(prog(t, 5.52, 5.94));
+  el('closingLockup').style.opacity = w34.toFixed(4);
+  el('closingLockup').style.transform = `scale(${clS.toFixed(4)})`;
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+# Focus repo on source code (HTML, JS, Python, Three.js 3D code & docs)
+# Exclude all video renders, screenshots/images, synthesized audio, and heavy local media.
+
+# --- Video & Clips ---
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.webm
+
+# --- Images, Stills & Screenshots ---
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp
+*.bmp
+*.tiff
+*.ico
+
+# --- Audio Renders ---
+*.wav
+*.mp3
+*.aac
+*.m4a
+
+# --- Documents / Proposals (local assets only) ---
+*.pdf
+*.docx
+proposal/
+
+# --- Local Raw Media & Output Directories ---
+Output_16x9/
+Portoppolio/
+tangkapan layar/
+referensi tangkapan layar/
+absar/
+Archive_Build_Scripts/captured_sources/
+Archive_Build_Scripts/master_audio_backups/
+
+# --- Temporary Preview & Build Caches ---
+_preview_tmp/
+__pycache__/
+*.py[cod]
+*.log
+daq*/
+tmp_*/
+
+# --- OS / Editor Artifacts ---
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
